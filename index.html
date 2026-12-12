@@ -175,6 +175,35 @@ transition:0.2s;
 .form-input:focus{
 border-color:#00d4ff;
 }
+.cat-group{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:22px;
+}
+.cat-check{
+flex:1;
+min-width:140px;
+display:flex;
+align-items:center;
+gap:10px;
+background:#0b0b0b;
+border:1px solid #333;
+padding:12px 16px;
+border-radius:10px;
+cursor:pointer;
+user-select:none;
+transition:0.2s;
+}
+.cat-check:hover{
+border-color:#8a4dff;
+}
+.cat-check input{
+width:18px;
+height:18px;
+accent-color:#8a4dff;
+cursor:pointer;
+}
 .submit-btn{
 width:100%;
 padding:16px;
@@ -374,6 +403,13 @@ TV ekranında görünen APO STREAM MAC adresini girin ve sunucu bilgilerinizi ta
 <input type="url" id="m3uUrl" class="form-input" placeholder="http://sunucuadresi.com/get.php?username=...">
 </div>
 
+<label class="form-label">Yüklenecek Kategoriler</label>
+<div class="cat-group">
+<label class="cat-check"><input type="checkbox" id="catLive" checked> <span>📺 Canlı TV</span></label>
+<label class="cat-check"><input type="checkbox" id="catMovies" checked> <span>🎬 Filmler</span></label>
+<label class="cat-check"><input type="checkbox" id="catSeries" checked> <span>📚 Diziler</span></label>
+</div>
+
 <button type="submit" id="submitBtn" class="submit-btn" data-tr="CİHAZA GÖNDER" data-en="SEND TO DEVICE" data-fr="ENVOYER À L'APPAREIL" data-ar="إرسال إلى الجهاز" data-ru="ОТПРАВИТЬ НА УСТРОЙСТВО">
 CİHAZA GÖNDER
 </button>
@@ -389,11 +425,11 @@ CİHAZA GÖNDER
 <div class="faq-box">
 <div class="faq-item">
 <h4>1. MAC adresimi nerede bulabilirim?</h4>
-<p>APO STREAM uygulamasını TV veya Android cihazınızda açtığınızda ana ekranda veya Ayarlar > Cihaz Bilgisi bölümünde MAC adresiniz otomatik olarak görünür.</p>
+<p>APO STREAM uygulamasını TV veya Android cihazınızda açtığınızda ana ekranda veya Ayarlar > Hesaplar ve listeler bölümünde MAC adresiniz otomatik olarak görünür.</p>
 </div>
 <div class="faq-item">
 <h4>2. Bilgileri gönderdikten sonra TV'de ne yapmalıyım?</h4>
-<p>Siteden "CİHAZA GÖNDER" butonuna bastıktan sonra TV'deki uygulamayı kapatıp tekrar açmanız veya "Listeyi Yenile" butonuna basmanız yeterlidir. Kanallarınız otomatik yüklenecektir.</p>
+<p>Siteden "CİHAZA GÖNDER" butonuna bastıktan sonra TV ekranında beliren onay penceresinden "ONAYLA VE YÜKLE" seçeneğine basmanız yeterlidir.</p>
 </div>
 <div class="faq-item">
 <h4>3. Uygulama içinde hazır kanal veya yayın var mı?</h4>
@@ -431,21 +467,47 @@ function toggleFormFields() {
   document.getElementById('m3uFields').style.display = type === 'm3u' ? 'block' : 'none';
 }
 
+function parseM3uToXtream(rawUrl) {
+  try {
+    const u = new URL(rawUrl.trim());
+    const user = u.searchParams.get('username');
+    const pass = u.searchParams.get('password');
+    if (user && pass) {
+      return {
+        isXtream: true,
+        host: u.origin,
+        user: user,
+        pass: pass
+      };
+    }
+  } catch (e) {}
+  return { isXtream: false };
+}
+
 async function savePlaylist(e) {
   e.preventDefault();
   const btn = document.getElementById('submitBtn');
   const statusDiv = document.getElementById('statusMessage');
   
   const mac = document.getElementById('macAddress').value.trim().toUpperCase();
-  const type = document.getElementById('playlistType').value;
+  let type = document.getElementById('playlistType').value;
   const name = document.getElementById('playlistName').value.trim() || 'APO STREAM';
-  const xtreamUrl = document.getElementById('xtreamUrl').value.trim();
-  const xtreamUser = document.getElementById('xtreamUser').value.trim();
-  const xtreamPass = document.getElementById('xtreamPass').value.trim();
-  const m3uUrl = document.getElementById('m3uUrl').value.trim();
+  let xtreamUrl = document.getElementById('xtreamUrl').value.trim();
+  let xtreamUser = document.getElementById('xtreamUser').value.trim();
+  let xtreamPass = document.getElementById('xtreamPass').value.trim();
+  let m3uUrl = document.getElementById('m3uUrl').value.trim();
+
+  const allowLive = document.getElementById('catLive').checked;
+  const allowMovies = document.getElementById('catMovies').checked;
+  const allowSeries = document.getElementById('catSeries').checked;
 
   if (mac.length < 17) {
     showStatus('Lütfen 12 haneli geçerli bir MAC adresi girin (Örn: 00:1A:E1:12:34:56).', false);
+    return;
+  }
+
+  if (!allowLive && !allowMovies && !allowSeries) {
+    showStatus('Lütfen en az bir kategori (Canlı TV, Filmler veya Diziler) seçin.', false);
     return;
   }
 
@@ -454,9 +516,19 @@ async function savePlaylist(e) {
     return;
   }
 
-  if (type === 'm3u' && !m3uUrl) {
-    showStatus('Lütfen geçerli bir M3U linki girin.', false);
-    return;
+  if (type === 'm3u') {
+    if (!m3uUrl) {
+      showStatus('Lütfen geçerli bir M3U linki girin.', false);
+      return;
+    }
+    const parsed = parseM3uToXtream(m3uUrl);
+    if (parsed.isXtream) {
+      type = 'xtream';
+      xtreamUrl = parsed.host;
+      xtreamUser = parsed.user;
+      xtreamPass = parsed.pass;
+      m3uUrl = '';
+    }
   }
 
   btn.disabled = true;
@@ -470,7 +542,11 @@ async function savePlaylist(e) {
     m3u_url: type === 'm3u' ? m3uUrl : null,
     xtream_url: type === 'xtream' ? xtreamUrl : null,
     xtream_user: type === 'xtream' ? xtreamUser : null,
-    xtream_pass: type === 'xtream' ? xtreamPass : null
+    xtream_pass: type === 'xtream' ? xtreamPass : null,
+    allow_live: allowLive,
+    allow_movies: allowMovies,
+    allow_series: allowSeries,
+    created_at: new Date().toISOString()
   };
 
   try {
