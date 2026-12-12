@@ -486,7 +486,7 @@ async function savePlaylist(e) {
     });
 
     if (response.ok) {
-      showStatus('✅ Başarılı! Oynatma listeniz ' + mac + ' cihazına tanımlandı. TV uygulamanızı yeniden başlatın.', true);
+      showStatus('✅ Başarılı! Oynatma listeniz ' + mac + ' cihazına tanımlandı. APO STREAM uygulamanızdan onay verin.', true);
     } else {
       const errData = await response.json();
       showStatus('❌ Kayıt sırasında hata oluştu: ' + (errData.message || 'Lütfen bilgileri kontrol edin.'), false);
