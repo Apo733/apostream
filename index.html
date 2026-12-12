@@ -761,46 +761,29 @@ async function goToCategoriesStep() {
   };
 
   try {
-    if (type === 'xtream') {
-      const base = `${xtreamUrl}/player_api.php?username=${encodeURIComponent(xtreamUser)}&password=${encodeURIComponent(xtreamPass)}`;
-      const [liveCats, vodCats, seriesCats] = await Promise.all([
-        fetchJsonFastRace(`${base}&action=get_live_categories`).catch(() => []),
-        fetchJsonFastRace(`${base}&action=get_vod_categories`).catch(() => []),
-        fetchJsonFastRace(`${base}&action=get_series_categories`).catch(() => [])
-      ]);
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/get-categories`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`
+      },
+      body: JSON.stringify({
+        type: type,
+        host: xtreamUrl,
+        user: xtreamUser,
+        pass: xtreamPass,
+        m3u_url: m3uUrl
+      })
+    });
 
-      fetchedCategories.live = extractCategoryNames(liveCats);
-      fetchedCategories.movies = extractCategoryNames(vodCats);
-      fetchedCategories.series = extractCategoryNames(seriesCats);
-
-      // Eğer dizi kategorisi boş döndüyse 1 kez daha doğrudan dene
-      if (fetchedCategories.series.length === 0) {
-        const retrySeries = await fetchJsonFastRace(`${base}&action=get_series_categories`).catch(() => []);
-        fetchedCategories.series = extractCategoryNames(retrySeries);
-      }
-    } else {
-      const encoded = encodeURIComponent(m3uUrl);
-      const res = await Promise.any([
-        fetchWithTimeout(m3uUrl, 4000),
-        fetchWithTimeout('https://corsproxy.io/?url=' + encoded, 5000),
-        fetchWithTimeout('https://api.allorigins.win/raw?url=' + encoded, 5000)
-      ]);
-      const text = await res.text();
-      const groups = new Set();
-      const regex = /group-title="([^"]+)"/gi;
-      let match;
-      while ((match = regex.exec(text)) !== null) {
-        if (match[1].trim()) groups.add(match[1].trim());
-      }
-      fetchedCategories.live = Array.from(groups);
-      fetchedCategories.movies = [];
-      fetchedCategories.series = [];
-    }
+    const data = await res.json();
+    fetchedCategories.live = data.live || [];
+    fetchedCategories.movies = data.movies || [];
+    fetchedCategories.series = data.series || [];
 
     if (fetchedCategories.live.length === 0 && fetchedCategories.movies.length === 0 && fetchedCategories.series.length === 0) {
       showMsg('step1Status', 'Sunucudan kategori alınamadı. Bilgilerinizi kontrol edip tekrar deneyin.', false);
-      nextBtn.disabled = false;
-      nextBtn.innerText = 'Devam →';
       return;
     }
 
@@ -819,7 +802,6 @@ async function goToCategoriesStep() {
     nextBtn.innerText = 'Devam →';
   }
 }
-
 function renderCategoryColumn(colKey, containerId) {
   const container = document.getElementById(containerId);
   container.innerHTML = '';
