@@ -675,16 +675,33 @@ function fetchWithTimeout(url, ms = 4500) {
   return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(id));
 }
 
+let bestProxyIdx = parseInt(localStorage.getItem('apo_best_proxy') || '0', 10);
+
 async function fetchJsonFastRace(targetUrl) {
   const encoded = encodeURIComponent(targetUrl);
-  // 4 farklı yolu aynı anda yarıştırır, ilk 0.5 saniyede dönen cevabı anında alır
-  const candidates = [
-    fetchWithTimeout(targetUrl, 3500).then(r => r.ok ? r.json() : Promise.reject()),
-    fetchWithTimeout('https://corsproxy.io/?url=' + encoded, 4500).then(r => r.ok ? r.json() : Promise.reject()),
-    fetchWithTimeout('https://api.codetabs.com/v1/proxy?quest=' + encoded, 4500).then(r => r.ok ? r.json() : Promise.reject()),
-    fetchWithTimeout('https://api.allorigins.win/raw?url=' + encoded, 5000).then(r => r.ok ? r.json() : Promise.reject())
+  const proxies = [
+    'https://corsproxy.io/?url=' + encoded,
+    'https://api.codetabs.com/v1/proxy?quest=' + encoded,
+    'https://api.allorigins.win/raw?url=' + encoded
   ];
-  return await Promise.any(candidates);
+
+  if (proxies[bestProxyIdx]) {
+    try {
+      const fastRes = await fetchWithTimeout(proxies[bestProxyIdx], 2000);
+      if (fastRes.ok) return await fastRes.json();
+    } catch (e) {}
+  }
+
+  const races = proxies.map((pUrl, idx) =>
+    fetchWithTimeout(pUrl, 3500).then(async r => {
+      if (!r.ok) throw new Error();
+      const data = await r.json();
+      bestProxyIdx = idx;
+      localStorage.setItem('apo_best_proxy', String(idx));
+      return data;
+    })
+  );
+  return await Promise.any(races);
 }
 
 function extractCategoryNames(rawData) {
