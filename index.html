@@ -3,445 +3,755 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APO STREAM IPTV PLAYER</title>
+<title>APO STREAM — Next-Gen IPTV Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;scroll-behavior:smooth}
-body{background:#070707;color:#fff}
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:20px 5%;
-background:#0b0b0b;
-border-bottom:1px solid #222;
-position:sticky;
-top:0;
-z-index:100;
-}
-header img{height:85px}
-nav{
-display:flex;
-align-items:center;
-gap:20px;
-}
-nav a{
-color:#fff;
-text-decoration:none;
-font-size:15px;
-transition:0.2s;
-}
-nav a:hover{
-color:#00d4ff;
-}
-.nav-connect{
-background:linear-gradient(90deg,#8a4dff,#00d4ff);
-padding:8px 16px;
-border-radius:8px;
-font-weight:bold;
-color:#fff !important;
-}
-.hero{
-padding:80px 5%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:40px;
-flex-wrap:wrap;
-}
-.hero-text{
-flex:1;
-min-width:300px;
-}
-.hero-text h1{
-font-size:58px;
-margin-bottom:20px;
-background:linear-gradient(90deg,#8a4dff,#00d4ff);
--webkit-background-clip:text;
--webkit-text-fill-color:transparent;
-}
-.hero-text p{
-font-size:20px;
-color:#ccc;
-line-height:1.6;
-}
-.hero-btns{
-display:flex;
-gap:15px;
-flex-wrap:wrap;
-margin-top:30px;
-}
-.btn{
-display:inline-block;
-padding:15px 35px;
-border-radius:12px;
-background:#8a4dff;
-color:#fff;
-text-decoration:none;
-font-weight:bold;
-transition:0.2s;
-}
-.btn:hover{
-opacity:0.9;
-transform:translateY(-2px);
-}
-.btn-outline{
-background:transparent;
-border:2px solid #00d4ff;
-color:#00d4ff;
-}
-.hero img{
-flex:1;
-max-width:600px;
-width:100%;
-border-radius:20px;
-box-shadow:0 0 30px rgba(138,77,255,.4);
-}
-.section{
-padding:80px 5%;
-}
-.section h2{
-font-size:40px;
-margin-bottom:35px;
-text-align:center;
-}
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
-}
-.card{
-background:#111;
-padding:25px;
-border-radius:15px;
-border:1px solid #222;
-transition:0.2s;
-}
-.card:hover{
-border-color:#8a4dff;
-}
-.card h3{
-color:#00d4ff;
-margin-bottom:12px;
-}
-.gallery{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-gap:25px;
-}
-.gallery a{
-display:block;
-overflow:hidden;
-border-radius:18px;
-border:1px solid #222;
-transition:0.3s;
-}
-.gallery a:hover{
-transform:scale(1.02);
-border-color:#00d4ff;
-}
-.gallery img{
-width:100%;
-display:block;
+:root {
+  --bg: #050508;
+  --surface: rgba(18, 16, 28, 0.72);
+  --surface-solid: #110f1d;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(168, 85, 247, 0.45);
+  --primary: #9333ea;
+  --secondary: #06b6d4;
+  --gradient: linear-gradient(135deg, #9333ea 0%, #3b82f6 50%, #06b6d4 100%);
+  --text: #f8fafc;
+  --muted: #94a3b8;
 }
 
-/* LivaStream Tarzı 3 Adımlı Cihaz Bağla Sihirbazı */
-.wizard-wrapper{
-max-width:1050px;
-margin:auto;
-}
-.wizard-header{
-text-align:center;
-margin-bottom:35px;
-}
-.wizard-badge{
-display:inline-block;
-background:rgba(138,77,255,0.18);
-color:#a855f7;
-border:1px solid rgba(138,77,255,0.4);
-padding:6px 14px;
-border-radius:20px;
-font-size:12px;
-font-weight:bold;
-letter-spacing:1px;
-margin-bottom:12px;
-}
-.wizard-steps{
-display:flex;
-justify-content:center;
-align-items:center;
-gap:24px;
-margin-top:20px;
-flex-wrap:wrap;
-}
-.step-item{
-display:flex;
-align-items:center;
-gap:10px;
-color:#666;
-font-weight:bold;
-font-size:15px;
-}
-.step-item.active{
-color:#fff;
-}
-.step-num{
-width:28px;
-height:28px;
-border-radius:50%;
-background:#222;
-color:#888;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:13px;
-}
-.step-item.active .step-num{
-background:linear-gradient(90deg,#8a4dff,#00d4ff);
-color:#fff;
-}
-.connect-box{
-max-width:680px;
-margin:auto;
-background:#111;
-padding:35px;
-border-radius:22px;
-border:1px solid #222;
-box-shadow:0 15px 50px rgba(0,0,0,0.7);
-}
-.mode-tabs{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
-margin-bottom:20px;
-background:#0b0b0b;
-padding:6px;
-border-radius:12px;
-border:1px solid #222;
-}
-.mode-tab{
-padding:12px;
-text-align:center;
-border-radius:9px;
-cursor:pointer;
-font-weight:bold;
-font-size:14px;
-color:#999;
-transition:0.2s;
-}
-.mode-tab.active{
-background:linear-gradient(90deg,#8a4dff,#00d4ff);
-color:#fff;
-}
-.form-label{
-display:block;
-color:#aaa;
-font-size:13px;
-margin-bottom:6px;
-margin-left:2px;
-}
-.form-input{
-width:100%;
-padding:14px;
-background:#0b0b0b;
-border:1px solid #333;
-border-radius:10px;
-color:white;
-margin-bottom:18px;
-font-size:15px;
-outline:none;
-transition:0.2s;
-}
-.form-input:focus{
-border-color:#00d4ff;
-}
-.row-2{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:14px;
-}
-.submit-btn{
-width:100%;
-padding:16px;
-background:linear-gradient(90deg,#8a4dff,#00d4ff);
-border:none;
-border-radius:12px;
-color:white;
-font-size:17px;
-font-weight:bold;
-cursor:pointer;
-transition:0.2s;
-}
-.submit-btn:hover{
-opacity:0.92;
-}
-.submit-btn:disabled{
-opacity:0.5;
-cursor:not-allowed;
-}
-.secondary-btn{
-padding:16px 24px;
-background:#1a1a1a;
-border:1px solid #333;
-border-radius:12px;
-color:#ccc;
-font-size:15px;
-font-weight:bold;
-cursor:pointer;
-transition:0.2s;
-}
-.secondary-btn:hover{
-border-color:#fff;
-color:#fff;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  scroll-behavior: smooth;
 }
 
-/* 2. Adım: 3 Sütunlu Kategori Seçim Ekranı */
-.cat-panel{
-background:#111;
-padding:30px;
-border-radius:22px;
-border:1px solid #222;
-box-shadow:0 15px 50px rgba(0,0,0,0.7);
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(147, 51, 234, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.10) 0%, transparent 50%);
 }
-.cat-columns{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:18px;
-margin-top:20px;
+
+/* Navbar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 6%;
+  background: rgba(5, 5, 8, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
-.cat-col{
-background:#0b0b0b;
-border:1px solid #222;
-border-radius:14px;
-padding:16px;
-display:flex;
-flex-direction:column;
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
 }
-.cat-col-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding-bottom:12px;
-border-bottom:1px solid #222;
-margin-bottom:10px;
+
+header img {
+  height: 54px;
+  border-radius: 10px;
 }
-.cat-col-title{
-font-weight:bold;
-font-size:16px;
-color:#00d4ff;
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
-.cat-count{
-font-size:12px;
-color:#888;
-background:#161616;
-padding:4px 8px;
-border-radius:6px;
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
 }
-.select-all-row{
-display:flex;
-align-items:center;
-gap:10px;
-padding:8px 6px;
-border-bottom:1px solid #1a1a1a;
-margin-bottom:8px;
-font-weight:bold;
-font-size:14px;
-cursor:pointer;
+
+nav a:hover {
+  color: #fff;
 }
-.cat-scroll{
-max-height:340px;
-overflow-y:auto;
-display:flex;
-flex-direction:column;
-gap:6px;
-padding-right:4px;
+
+.nav-connect {
+  background: var(--gradient);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #fff !important;
+  box-shadow: 0 4px 20px rgba(147, 51, 234, 0.35);
 }
-.cat-scroll::-webkit-scrollbar{width:6px}
-.cat-scroll::-webkit-scrollbar-thumb{background:#333;border-radius:4px}
-.cat-row{
-display:flex;
-align-items:center;
-gap:10px;
-padding:7px 6px;
-border-radius:8px;
-font-size:13px;
-color:#ddd;
-cursor:pointer;
-transition:0.15s;
+
+.nav-connect:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 25px rgba(6, 182, 212, 0.45);
 }
-.cat-row:hover{
-background:#161616;
+
+.lang-select {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
 }
-.cat-row input, .select-all-row input{
-width:17px;
-height:17px;
-accent-color:#8a4dff;
-cursor:pointer;
-flex-shrink:0;
+
+.lang-select option {
+  background: #110f1d;
+  color: #fff;
 }
-.cat-actions{
-display:flex;
-gap:14px;
-margin-top:24px;
+
+/* Hero Section */
+.hero {
+  padding: 70px 6% 90px;
+  max-width: 1320px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 50px;
 }
-.status-msg{
-margin-top:18px;
-padding:14px;
-border-radius:10px;
-text-align:center;
-font-weight:bold;
-display:none;
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(147, 51, 234, 0.14);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: #d8b4fe;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
 }
-.status-success{
-background:rgba(0, 212, 100, 0.15);
-border:1px solid #00d464;
-color:#00ff7b;
+
+.hero-pill span.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
 }
-.status-error{
-background:rgba(255, 60, 60, 0.15);
-border:1px solid #ff3c3c;
-color:#ff6b6b;
+
+.hero-text h1 {
+  font-size: 56px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 22px;
+  background: linear-gradient(135deg, #ffffff 30%, #c084fc 70%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
-.faq-box{
-max-width:800px;
-margin:auto;
-display:flex;
-flex-direction:column;
-gap:15px;
+
+.hero-text p {
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 32px;
+  max-width: 540px;
 }
-.faq-item{
-background:#111;
-padding:20px 25px;
-border-radius:14px;
-border:1px solid #222;
+
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
 }
-.faq-item h4{
-color:#00d4ff;
-margin-bottom:8px;
-font-size:18px;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 14px;
+  background: var(--gradient);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 8px 30px rgba(147, 51, 234, 0.35);
+  transition: 0.25s;
 }
-.faq-item p{
-color:#bbb;
-line-height:1.5;
-font-size:15px;
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(6, 182, 212, 0.45);
 }
-.download{
-text-align:center;
-background:#111;
-padding:80px 20px;
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
 }
-footer{
-padding:35px;
-text-align:center;
-border-top:1px solid #222;
-color:#999;
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: #38bdf8;
 }
-@media(max-width:900px){
-.hero-text h1{font-size:40px}
-nav a:not(.nav-connect){display:none}
-header img{height:60px}
-.cat-columns{grid-template-columns:1fr}
-.row-2{grid-template-columns:1fr}
+
+.hero-showcase {
+  position: relative;
+}
+
+.hero-showcase::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  background: var(--gradient);
+  border-radius: 28px;
+  filter: blur(28px);
+  opacity: 0.32;
+  z-index: 0;
+}
+
+.hero-showcase img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+}
+
+/* Sections */
+.section {
+  padding: 85px 6%;
+  max-width: 1320px;
+  margin: auto;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.section-head h2 {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin-bottom: 12px;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Feature Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glow);
+  box-shadow: 0 15px 40px rgba(147, 51, 234, 0.15);
+}
+
+.card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(147, 51, 234, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Connect Wizard */
+.wizard-wrapper {
+  max-width: 1080px;
+  margin: auto;
+}
+
+.wizard-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 10px 22px;
+  border-radius: 999px;
+  margin-top: 18px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.step-item.active {
+  color: #fff;
+}
+
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.step-item.active .step-num {
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(147, 51, 234, 0.5);
+}
+
+.connect-box {
+  max-width: 640px;
+  margin: auto;
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  padding: 36px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 22px;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.mode-tab {
+  padding: 12px;
+  text-align: center;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--muted);
+  transition: 0.2s;
+}
+
+.mode-tab.active {
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(147, 51, 234, 0.35);
+}
+
+.form-label {
+  display: block;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(5, 5, 10, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-input:focus {
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+}
+
+.mac-input {
+  font-family: monospace;
+  font-size: 17px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  padding-right: 95px;
+}
+
+.input-action-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.input-action-btn:hover {
+  background: rgba(168, 85, 247, 0.3);
+  border-color: #a855f7;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--gradient);
+  border: none;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(147, 51, 234, 0.38);
+  transition: 0.25s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 34px rgba(6, 182, 212, 0.45);
+}
+
+.submit-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.secondary-btn {
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: #e2e8f0;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+
+/* Step 2: Category Selector */
+.cat-panel {
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  padding: 32px;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+}
+
+.cat-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.cat-col {
+  background: rgba(6, 6, 12, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cat-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.cat-col-title {
+  font-weight: 800;
+  font-size: 15px;
+  color: #38bdf8;
+}
+
+.cat-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.cat-search {
+  width: 100%;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 12px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.cat-search:focus {
+  border-color: #38bdf8;
+}
+
+.select-all-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cat-scroll {
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 4px;
+}
+
+.cat-scroll::-webkit-scrollbar { width: 5px; }
+.cat-scroll::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.45); border-radius: 4px; }
+
+.cat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.cat-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cat-row input, .select-all-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: #9333ea;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cat-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.status-msg {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  display: none;
+}
+
+.status-success {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  color: #4ade80;
+}
+
+.status-error {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #f87171;
+}
+
+/* Gallery + Lightbox */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 22px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+  transition: 0.3s;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+}
+
+.gallery-item img {
+  width: 100%;
+  display: block;
+  transition: 0.35s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.lightbox img {
+  max-width: 92%;
+  max-height: 90vh;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.95);
+}
+
+/* FAQ */
+.faq-box {
+  max-width: 820px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background: var(--surface);
+  padding: 22px 26px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+}
+
+.faq-item h4 {
+  color: #fff;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.faq-item p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Download Banner */
+.download-box {
+  max-width: 1080px;
+  margin: 0 auto 80px;
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.22) 0%, rgba(6, 182, 212, 0.18) 100%);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  border-radius: 28px;
+  padding: 55px 30px;
+  text-align: center;
+}
+
+footer {
+  padding: 40px 6%;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 920px) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 45px; }
+  .hero-text h1 { font-size: 38px; }
+  .hero-text p { margin: 0 auto 28px; }
+  .hero-btns { justify-content: center; }
+  nav a:not(.nav-connect) { display: none; }
+  .cat-columns { grid-template-columns: 1fr; }
+  .row-2 { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -449,190 +759,237 @@ header img{height:60px}
 <body>
 
 <header>
-<a href="#"><img src="banner.webp" alt="APO STREAM"></a>
-<nav>
-<a href="#ozellikler" data-tr="Özellikler" data-en="Features">Özellikler</a>
-<a href="#gorseller" data-tr="Görseller" data-en="Screenshots">Görseller</a>
-<a href="#sss" data-tr="SSS" data-en="FAQ">SSS</a>
-<a href="#baglan" class="nav-connect" data-tr="Cihaz Bağla" data-en="Connect Device">Cihaz Bağla</a>
-<select id="langSelect" onchange="changeLang(this.value)" style="background:#111;color:white;border:1px solid #333;padding:8px;border-radius:8px;cursor:pointer;">
-<option value="tr">Türkçe</option>
-<option value="en">English</option>
-</select>
-</nav>
+  <a href="#" class="brand-wrap"><img src="banner.webp" alt="APO STREAM"></a>
+  <nav>
+    <a href="#ozellikler" data-tr="Özellikler" data-en="Features" data-de="Funktionen">Özellikler</a>
+    <a href="#gorseller" data-tr="Görseller" data-en="Screenshots" data-de="Galerie">Görseller</a>
+    <a href="#sss" data-tr="SSS" data-en="FAQ" data-de="FAQ">SSS</a>
+    <a href="#baglan" class="nav-connect" data-tr="Cihaz Bağla" data-en="Connect Device" data-de="Gerät verbinden">Cihaz Bağla</a>
+    <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
+      <option value="tr">🇹🇷 Türkçe</option>
+      <option value="en">🇺🇸 English</option>
+      <option value="de">🇩🇪 Deutsch</option>
+    </select>
+  </nav>
 </header>
 
 <section class="hero">
-<div class="hero-text">
-<h1 data-tr="Oynatma listeniz, her ekranda." data-en="Your playlist, on every screen.">Oynatma listeniz, her ekranda.</h1>
-<p data-tr="APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteğiyle Google TV, Android TV, Fire TV, telefon ve tabletlerde çalışan modern IPTV oynatıcısıdır." data-en="APO STREAM IPTV PLAYER is a modern IPTV player working on Google TV, Android TV, Fire TV, phones and tablets.">
-APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteğiyle Google TV, Android TV, Fire TV, telefon ve tabletlerde çalışan modern IPTV oynatıcısıdır.
-</p>
-<div class="hero-btns">
-<a class="btn" href="#indir">APK İNDİR</a>
-<a class="btn btn-outline" href="#baglan">LİSTE EKLE (MAC)</a>
-</div>
-</div>
-<img src="anasayfa.png" alt="APO STREAM Ana Ekran">
-</section>
-
-<section class="section" id="ozellikler">
-<h2>Öne Çıkan Özellikler</h2>
-<div class="cards">
-<div class="card"><h3>📺 Canlı TV</h3><p>EPG, favoriler ve hızlı kanal geçişleri.</p></div>
-<div class="card"><h3>🎬 Filmler</h3><p>IMDb puanları, fragmanlar ve kategoriler.</p></div>
-<div class="card"><h3>📚 Diziler</h3><p>Sezon ve bölüm desteği.</p></div>
-<div class="card"><h3>📡 Xtream Codes</h3><p>Kolay hesap ekleme.</p></div>
-<div class="card"><h3>📂 M3U</h3><p>M3U ve M3U8 çalma listeleri.</p></div>
-<div class="card"><h3>🕒 EPG</h3><p>TV rehberi desteği.</p></div>
-</div>
-</section>
-
-<section class="section" id="gorseller">
-<h2>Uygulama Görselleri</h2>
-<div class="gallery">
-<a href="canlitv.png" target="_blank"><img src="canlitv.png" alt="Canlı TV"></a>
-<a href="film-kategori.png" target="_blank"><img src="film-kategori.png" alt="Film Kategorileri"></a>
-<a href="film-detay.png" target="_blank"><img src="film-detay.png" alt="Film Detay"></a>
-<a href="dizi-kategori.png" target="_blank"><img src="dizi-kategori.png" alt="Dizi Kategorileri"></a>
-<a href="dizi-detay.png" target="_blank"><img src="dizi-detay.png" alt="Dizi Detay"></a>
-<a href="anasayfa.png" target="_blank"><img src="anasayfa.png" alt="Ana Sayfa"></a>
-</div>
+  <div class="hero-text">
+    <div class="hero-pill"><span class="dot"></span> <span data-tr="GOOGLE TV & ANDROID TV İÇİN TASARLANDI" data-en="BUILT FOR GOOGLE TV & ANDROID TV" data-de="ENTWICKELT FÜR GOOGLE TV & ANDROID TV">GOOGLE TV & ANDROID TV İÇİN TASARLANDI</span></div>
+    <h1 data-tr="Oynatma listeniz, sinema kalitesinde." data-en="Your playlist, in cinema quality." data-de="Deine Playlist, in Kinoqualität.">Oynatma listeniz, sinema kalitesinde.</h1>
+    <p data-tr="APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteği, hızlı kategori filtreleme ve tek tıkla uzaktan cihaz kurulumu sunan yeni nesil medya oynatıcısıdır." data-en="APO STREAM IPTV PLAYER is a next-gen media player with Xtream Codes, M3U & EPG support, fast category filtering and one-click remote device setup." data-de="APO STREAM IPTV PLAYER ist ein moderner Media-Player mit Xtream Codes, M3U & EPG sowie schneller Fern-Einrichtung.">
+      APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteği, hızlı kategori filtreleme ve tek tıkla uzaktan cihaz kurulumu sunan yeni nesil medya oynatıcısıdır.
+    </p>
+    <div class="hero-btns">
+      <a class="btn" href="#baglan" data-tr="⚡ LİSTE EKLE (MAC)" data-en="⚡ ADD PLAYLIST (MAC)" data-de="⚡ PLAYLIST HINZUFÜGEN">⚡ LİSTE EKLE (MAC)</a>
+      <a class="btn btn-outline" href="#indir" data-tr="APK İNDİR" data-en="DOWNLOAD APK" data-de="APK HERUNTERLADEN">APK İNDİR</a>
+    </div>
+  </div>
+  <div class="hero-showcase">
+    <img src="anasayfa.png" alt="APO STREAM Ana Ekran">
+  </div>
 </section>
 
 <section class="section" id="baglan">
-<div class="wizard-wrapper">
-  <div class="wizard-header">
-    <div class="wizard-badge">KUMANDAYLA YAZMADAN</div>
-    <h2 style="margin-bottom:10px;">Cihazınıza bağlanın</h2>
-    <p style="color:#aaa;font-size:15px;">Cihazınızın APO STREAM MAC adresini girin, çalma listenizi ekleyin, istediğiniz kategorileri seçin ve TV'de onaylayın.</p>
-    
-    <div class="wizard-steps">
-      <div class="step-item active" id="stepInd1"><span class="step-num">1</span> Playlist</div>
-      <div style="color:#333;">—</div>
-      <div class="step-item" id="stepInd2"><span class="step-num">2</span> Kategoriler</div>
-      <div style="color:#333;">—</div>
-      <div class="step-item" id="stepInd3"><span class="step-num">3</span> Gönder</div>
-    </div>
-  </div>
-
-  <!-- ADIM 1: PLAYLIST BİLGİLERİ -->
-  <div class="connect-box" id="step1Box">
-    <label class="form-label">Cihazın APO STREAM MAC adresi *</label>
-    <input type="text" id="macAddress" class="form-input" placeholder="00:1A:E1:XX:XX:XX" maxlength="17" oninput="formatMac(this)">
-    <p style="color:#666;font-size:12px;margin-top:-12px;margin-bottom:18px;">Uygulamada görünür: Ayarlar > Hesaplar ve listeler. Cihazın donanım MAC adresi değildir.</p>
-
-    <label class="form-label">Çalma listeniz</label>
-    <div class="mode-tabs">
-      <div class="mode-tab active" id="tabXtream" onclick="selectMode('xtream')">Xtream Codes</div>
-      <div class="mode-tab" id="tabM3u" onclick="selectMode('m3u')">M3U Link</div>
+  <div class="wizard-wrapper">
+    <div class="section-head" style="margin-bottom:28px;">
+      <div class="hero-pill" style="margin-bottom:10px;" data-tr="KUMANDAYLA YAZMAYA SON" data-en="NO MORE TYPING WITH REMOTE" data-de="KEIN TIPPEN MIT DER FERNBEDIENUNG">KUMANDAYLA YAZMAYA SON</div>
+      <h2 data-tr="Cihazınıza 1 dakikada bağlanın" data-en="Connect your device in 1 minute" data-de="Verbinde dein Gerät in 1 Minute">Cihazınıza 1 dakikada bağlanın</h2>
+      <p data-tr="TV ekranındaki APO STREAM MAC adresini girin, sunucunuzu bağlayın, istediğiniz kategorileri seçip tek tıkla gönderin." data-en="Enter your APO STREAM MAC address, connect your server, filter categories and send to your TV." data-de="Gib deine APO STREAM MAC-Adresse ein, wähle Kategorien und sende sie an deinen TV.">
+        TV ekranındaki APO STREAM MAC adresini girin, sunucunuzu bağlayın, istediğiniz kategorileri seçip tek tıkla gönderin.
+      </p>
+      
+      <div class="wizard-steps">
+        <div class="step-item active" id="stepInd1"><span class="step-num">1</span> <span data-tr="Playlist" data-en="Playlist" data-de="Playlist">Playlist</span></div>
+        <div style="color:var(--border);">—</div>
+        <div class="step-item" id="stepInd2"><span class="step-num">2</span> <span data-tr="Kategoriler" data-en="Categories" data-de="Kategorien">Kategoriler</span></div>
+        <div style="color:var(--border);">—</div>
+        <div class="step-item" id="stepInd3"><span class="step-num">3</span> <span data-tr="Gönder" data-en="Send" data-de="Senden">Gönder</span></div>
+      </div>
     </div>
 
-    <label class="form-label">Ad (isteğe bağlı)</label>
-    <input type="text" id="playlistName" class="form-input" placeholder="Örn: Ev TV">
+    <!-- ADIM 1 -->
+    <div class="connect-box" id="step1Box">
+      <label class="form-label" data-tr="Cihazın APO STREAM MAC adresi *" data-en="Device APO STREAM MAC address *" data-de="APO STREAM MAC-Adresse *">Cihazın APO STREAM MAC adresi *</label>
+      <div class="input-group">
+        <input type="text" id="macAddress" class="form-input mac-input" placeholder="00:1A:E1:XX:XX:XX" maxlength="17" oninput="formatMac(this)">
+        <button type="button" class="input-action-btn" onclick="pasteMac()" data-tr="Yapıştır" data-en="Paste" data-de="Einfügen">Yapıştır</button>
+      </div>
+      <p style="color:var(--muted);font-size:12px;margin-top:-12px;margin-bottom:20px;">Uygulamada görünür: Ayarlar > Hesaplar ve listeler.</p>
 
-    <div id="xtreamFields">
-      <label class="form-label">Sunucu adresi *</label>
-      <input type="url" id="xtreamUrl" class="form-input" placeholder="http://sunucuadresi.com:8080">
-      <div class="row-2">
+      <label class="form-label" data-tr="Bağlantı Türü" data-en="Connection Type" data-de="Verbindungstyp">Bağlantı Türü</label>
+      <div class="mode-tabs">
+        <div class="mode-tab active" id="tabXtream" onclick="selectMode('xtream')">Xtream Codes</div>
+        <div class="mode-tab" id="tabM3u" onclick="selectMode('m3u')">M3U Link</div>
+      </div>
+
+      <label class="form-label" data-tr="Liste Adı (İsteğe Bağlı)" data-en="Playlist Name (Optional)" data-de="Name (Optional)">Liste Adı (İsteğe Bağlı)</label>
+      <div class="input-group">
+        <input type="text" id="playlistName" class="form-input" placeholder="Örn: Ev TV">
+      </div>
+
+      <div id="xtreamFields">
+        <label class="form-label" data-tr="Sunucu Adresi *" data-en="Server URL *" data-de="Server-Adresse *">Sunucu Adresi *</label>
+        <div class="input-group">
+          <input type="url" id="xtreamUrl" class="form-input" placeholder="http://sunucuadresi.com:8080">
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="form-label" data-tr="Kullanıcı Adı *" data-en="Username *" data-de="Benutzername *">Kullanıcı Adı *</label>
+            <div class="input-group">
+              <input type="text" id="xtreamUser" class="form-input" placeholder="Kullanıcı adı">
+            </div>
+          </div>
+          <div>
+            <label class="form-label" data-tr="Şifre *" data-en="Password *" data-de="Passwort *">Şifre *</label>
+            <div class="input-group">
+              <input type="password" id="xtreamPass" class="form-input" style="padding-right:55px;" placeholder="Şifre">
+              <button type="button" class="input-action-btn" onclick="togglePassVisibility()">👁</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="m3uFields" style="display:none;">
+        <label class="form-label" data-tr="M3U Bağlantısı (http://...) *" data-en="M3U URL (http://...) *" data-de="M3U-Link *">M3U Bağlantısı (http://...) *</label>
+        <div class="input-group">
+          <input type="url" id="m3uUrl" class="form-input" placeholder="http://sunucuadresi.com/get.php?username=...">
+        </div>
+      </div>
+
+      <button type="button" id="nextBtn" class="submit-btn" onclick="goToCategoriesStep()" data-tr="Devam →" data-en="Continue →" data-de="Weiter →">Devam →</button>
+      <div id="step1Status" class="status-msg"></div>
+    </div>
+
+    <!-- ADIM 2 -->
+    <div class="cat-panel" id="step2Box" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <label class="form-label">Kullanıcı adı *</label>
-          <input type="text" id="xtreamUser" class="form-input" placeholder="Kullanıcı adı">
-        </div>
-        <div>
-          <label class="form-label">Şifre *</label>
-          <input type="text" id="xtreamPass" class="form-input" placeholder="Şifre">
+          <h3 style="font-size:22px;font-weight:800;margin-bottom:4px;" data-tr="Kategorileri Özelleştir" data-en="Customize Categories" data-de="Kategorien anpassen">Kategorileri Özelleştir</h3>
+          <p style="color:var(--muted);font-size:13px;" data-tr="Yalnızca işaretli kategoriler TV'de görünür. İstediğiniz zaman uygulama ayarlarından değiştirebilirsiniz." data-en="Only checked categories appear on your TV. You can change this anytime in app settings." data-de="Nur ausgewählte Kategorien erscheinen auf dem TV.">
+            Yalnızca işaretli kategoriler TV'de görünür. İstediğiniz zaman uygulama ayarlarından değiştirebilirsiniz.
+          </p>
         </div>
       </div>
-    </div>
 
-    <div id="m3uFields" style="display:none;">
-      <label class="form-label">M3U bağlantısı (http://...) *</label>
-      <input type="url" id="m3uUrl" class="form-input" placeholder="http://sunucuadresi.com/get.php?username=...">
-    </div>
+      <div class="cat-columns">
+        <!-- Canlı TV -->
+        <div class="cat-col">
+          <div class="cat-col-head">
+            <span class="cat-col-title">📺 Canlı TV</span>
+            <span class="cat-count" id="countLive">0 / 0</span>
+          </div>
+          <input type="text" class="cat-search" placeholder="Kategori ara..." oninput="filterColumn('live', this.value)">
+          <label class="select-all-row">
+            <input type="checkbox" id="allLive" checked onchange="toggleAllInCol('live', this.checked)">
+            <span>Tümünü seç</span>
+          </label>
+          <div class="cat-scroll" id="listLive"></div>
+        </div>
 
-    <button type="button" id="nextBtn" class="submit-btn" onclick="goToCategoriesStep()">Devam →</button>
-    <div id="step1Status" class="status-msg"></div>
+        <!-- Filmler -->
+        <div class="cat-col">
+          <div class="cat-col-head">
+            <span class="cat-col-title">🎬 Filmler</span>
+            <span class="cat-count" id="countMovies">0 / 0</span>
+          </div>
+          <input type="text" class="cat-search" placeholder="Kategori ara..." oninput="filterColumn('movies', this.value)">
+          <label class="select-all-row">
+            <input type="checkbox" id="allMovies" checked onchange="toggleAllInCol('movies', this.checked)">
+            <span>Tümünü seç</span>
+          </label>
+          <div class="cat-scroll" id="listMovies"></div>
+        </div>
+
+        <!-- Diziler -->
+        <div class="cat-col">
+          <div class="cat-col-head">
+            <span class="cat-col-title">📚 Diziler</span>
+            <span class="cat-count" id="countSeries">0 / 0</span>
+          </div>
+          <input type="text" class="cat-search" placeholder="Kategori ara..." oninput="filterColumn('series', this.value)">
+          <label class="select-all-row">
+            <input type="checkbox" id="allSeries" checked onchange="toggleAllInCol('series', this.checked)">
+            <span>Tümünü seç</span>
+          </label>
+          <div class="cat-scroll" id="listSeries"></div>
+        </div>
+      </div>
+
+      <div class="cat-actions">
+        <button type="button" class="secondary-btn" onclick="backToStep1()">← Düzenle</button>
+        <button type="button" id="sendFinalBtn" class="submit-btn" onclick="sendFinalToDevice()">Cihaza gönder</button>
+      </div>
+      <div id="step2Status" class="status-msg"></div>
+    </div>
   </div>
-
-  <!-- ADIM 2: KATEGORİ SEÇİM EKRANI -->
-  <div class="cat-panel" id="step2Box" style="display:none;">
-    <h3 style="font-size:22px;margin-bottom:6px;">Kategoriler</h3>
-    <p style="color:#999;font-size:13px;">Yalnızca işaretli kategoriler cihazda görünür. Daha sonra uygulama ayarlarından değiştirilebilir.</p>
-
-    <div class="cat-columns">
-      <!-- Canlı TV -->
-      <div class="cat-col">
-        <div class="cat-col-head">
-          <span class="cat-col-title">Canlı TV</span>
-          <span class="cat-count" id="countLive">0 / 0</span>
-        </div>
-        <label class="select-all-row">
-          <input type="checkbox" id="allLive" checked onchange="toggleAllInCol('live', this.checked)">
-          <span>Tümünü seç</span>
-        </label>
-        <div class="cat-scroll" id="listLive"></div>
-      </div>
-
-      <!-- Filmler -->
-      <div class="cat-col">
-        <div class="cat-col-head">
-          <span class="cat-col-title">Filmler</span>
-          <span class="cat-count" id="countMovies">0 / 0</span>
-        </div>
-        <label class="select-all-row">
-          <input type="checkbox" id="allMovies" checked onchange="toggleAllInCol('movies', this.checked)">
-          <span>Tümünü seç</span>
-        </label>
-        <div class="cat-scroll" id="listMovies"></div>
-      </div>
-
-      <!-- Diziler -->
-      <div class="cat-col">
-        <div class="cat-col-head">
-          <span class="cat-col-title">Diziler</span>
-          <span class="cat-count" id="countSeries">0 / 0</span>
-        </div>
-        <label class="select-all-row">
-          <input type="checkbox" id="allSeries" checked onchange="toggleAllInCol('series', this.checked)">
-          <span>Tümünü seç</span>
-        </label>
-        <div class="cat-scroll" id="listSeries"></div>
-      </div>
-    </div>
-
-    <div class="cat-actions">
-      <button type="button" class="secondary-btn" onclick="backToStep1()">← Düzenle</button>
-      <button type="button" id="sendFinalBtn" class="submit-btn" onclick="sendFinalToDevice()">Cihaza gönder</button>
-    </div>
-    <div id="step2Status" class="status-msg"></div>
-  </div>
-</div>
 </section>
+
+<section class="section" id="ozellikler">
+  <div class="section-head">
+    <h2>Neden APO STREAM?</h2>
+    <p>Büyük ekranlar ve TV kumandaları için sıfırdan tasarlanmış yüksek performanslı deneyim.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">⚡</div><h3>Anında Kanal Geçişi</h3><p>Donanım hızlandırmalı oynatıcı motoru ile canlı yayınlarda sıfır bekleme.</p></div>
+    <div class="card"><div class="card-icon">🎬</div><h3>Sinema & Dizi Arşivi</h3><p>IMDb puanları, sezon/bölüm takibi ve kaldığınız yerden devam etme özelliği.</p></div>
+    <div class="card"><div class="card-icon">🎯</div><h3>Akıllı Kategori Filtresi</h3><p>İstemediğiniz ülke veya içerik gruplarını web panelinden tek tıkla gizleyin.</p></div>
+    <div class="card"><div class="card-icon">📺</div><h3>Çoklu Ekran (Multi-Screen)</h3><p>Aynı anda birden fazla canlı maçı veya yayını bölünmüş ekranda takip edin.</p></div>
+    <div class="card"><div class="card-icon">🕒</div><h3>Canlı TV Rehberi (EPG)</h3><p>Anlık ve sonraki program akışlarını ilerleme çubuğu ile takip edin.</p></div>
+    <div class="card"><div class="card-icon">🔒</div><h3>Gizlilik & Güvenlik</h3><p>Oynatma listeleriniz yalnızca kendi cihazınızda saklanır ve güvenle şifrelenir.</p></div>
+  </div>
+</section>
+
+<section class="section" id="gorseller">
+  <div class="section-head">
+    <h2>Uygulama Arayüzü</h2>
+    <p>Büyütmek için görsellerin üzerine tıklayın.</p>
+  </div>
+  <div class="gallery">
+    <div class="gallery-item" onclick="openLightbox('anasayfa.png')"><img src="anasayfa.png" alt="Ana Sayfa"></div>
+    <div class="gallery-item" onclick="openLightbox('canlitv.png')"><img src="canlitv.png" alt="Canlı TV"></div>
+    <div class="gallery-item" onclick="openLightbox('film-kategori.png')"><img src="film-kategori.png" alt="Film Kategorileri"></div>
+    <div class="gallery-item" onclick="openLightbox('film-detay.png')"><img src="film-detay.png" alt="Film Detay"></div>
+    <div class="gallery-item" onclick="openLightbox('dizi-kategori.png')"><img src="dizi-kategori.png" alt="Dizi Kategorileri"></div>
+    <div class="gallery-item" onclick="openLightbox('dizi-detay.png')"><img src="dizi-detay.png" alt="Dizi Detay"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="Önizleme">
+</div>
 
 <section class="section" id="sss">
-<h2>Sıkça Sorulan Sorular</h2>
-<div class="faq-box">
-<div class="faq-item">
-<h4>1. MAC adresimi nerede bulabilirim?</h4>
-<p>APO STREAM uygulamasını TV veya Android cihazınızda açtığınızda Ayarlar > Hesaplar ve listeler bölümünde MAC adresiniz otomatik olarak görünür.</p>
-</div>
-<div class="faq-item">
-<h4>2. Bilgileri gönderdikten sonra TV'de ne yapmalıyım?</h4>
-<p>Siteden "Cihaza gönder" butonuna bastıktan sonra TV ekranında beliren onay penceresinden "ONAYLA VE YÜKLE" seçeneğine basmanız yeterlidir.</p>
-</div>
-</div>
+  <div class="section-head">
+    <h2>Sıkça Sorulan Sorular</h2>
+  </div>
+  <div class="faq-box">
+    <div class="faq-item">
+      <h4>1. APO STREAM MAC adresimi nerede bulabilirim?</h4>
+      <p>APO STREAM uygulamasını TV veya Android cihazınızda açtığınızda Ayarlar > Hesaplar ve listeler bölümünde cihazınıza özel oluşturulan sanal MAC adresiniz görünür.</p>
+    </div>
+    <div class="faq-item">
+      <h4>2. Bilgileri gönderdikten sonra TV'de ne yapmalıyım?</h4>
+      <p>Siteden "Cihaza gönder" butonuna bastıktan 1-2 saniye sonra TV ekranında onay penceresi açılır. Kumandadan "ONAYLA VE YÜKLE" tuşuna basmanız yeterlidir.</p>
+    </div>
+    <div class="faq-item">
+      <h4>3. Uygulama içinde hazır kanal veya abonelik satışı var mı?</h4>
+      <p>Hayır. APO STREAM yalnızca bir medya oynatıcıdır. Herhangi bir yayın sağlamaz; yalnızca kendi yasal M3U veya Xtream Codes listenizi oynatmanızı sağlar.</p>
+    </div>
+  </div>
 </section>
 
-<section class="download" id="indir">
-<h2>APO STREAM IPTV PLAYER</h2>
-<p style="margin:20px 0;color:#bbb">Android 7.0+, Google TV, Android TV ve Fire TV desteği.</p>
-<a class="btn" href="#">APK İNDİR</a>
+<section class="section" id="indir" style="padding-top:20px;">
+  <div class="download-box">
+    <h2 style="font-size:34px;font-weight:800;margin-bottom:14px;">APO STREAM IPTV PLAYER</h2>
+    <p style="color:#cbd5e1;font-size:16px;margin-bottom:28px;">Google TV, Android TV, Fire TV ve Android 7.0+ cihazlarla tam uyumlu.</p>
+    <a class="btn" href="#">⬇ APK İNDİR (v1.0)</a>
+  </div>
 </section>
 
 <footer>
-© 2026 APO STREAM IPTV PLAYER<br>
-Xtream Codes • M3U • EPG • Google TV • Android TV • Fire TV
+  © 2026 APO STREAM IPTV PLAYER • Tüm Hakları Saklıdır.<br>
+  Xtream Codes • M3U • EPG • Google TV • Android TV • Fire TV
 </footer>
 
 <script>
@@ -643,10 +1000,30 @@ let currentMode = 'xtream';
 let preparedConfig = null;
 let fetchedCategories = { live: [], movies: [], series: [] };
 
+// Sayfa açıldığında en son girilen MAC adresini otomatik hatırla
+window.addEventListener('DOMContentLoaded', () => {
+  const savedMac = localStorage.getItem('apo_last_mac');
+  if (savedMac) document.getElementById('macAddress').value = savedMac;
+});
+
 function formatMac(input) {
   let val = input.value.replace(/[^a-fA-F0-9]/g, '').toUpperCase();
   let formatted = val.match(/.{1,2}/g);
   input.value = formatted ? formatted.join(':').substring(0, 17) : '';
+}
+
+async function pasteMac() {
+  try {
+    const text = await navigator.clipboard.readText();
+    const el = document.getElementById('macAddress');
+    el.value = text;
+    formatMac(el);
+  } catch (e) {}
+}
+
+function togglePassVisibility() {
+  const inp = document.getElementById('xtreamPass');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
 }
 
 function selectMode(mode) {
@@ -669,48 +1046,6 @@ function parseM3uToXtream(rawUrl) {
   return { isXtream: false };
 }
 
-function fetchWithTimeout(url, ms = 4500) {
-  const controller = new AbortController();
-  const id = setTimeout(() => controller.abort(), ms);
-  return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(id));
-}
-
-let bestProxyIdx = parseInt(localStorage.getItem('apo_best_proxy') || '0', 10);
-
-async function fetchJsonFastRace(targetUrl) {
-  const encoded = encodeURIComponent(targetUrl);
-  const proxies = [
-    'https://corsproxy.io/?url=' + encoded,
-    'https://api.codetabs.com/v1/proxy?quest=' + encoded,
-    'https://api.allorigins.win/raw?url=' + encoded
-  ];
-
-  if (proxies[bestProxyIdx]) {
-    try {
-      const fastRes = await fetchWithTimeout(proxies[bestProxyIdx], 2000);
-      if (fastRes.ok) return await fastRes.json();
-    } catch (e) {}
-  }
-
-  const races = proxies.map((pUrl, idx) =>
-    fetchWithTimeout(pUrl, 3500).then(async r => {
-      if (!r.ok) throw new Error();
-      const data = await r.json();
-      bestProxyIdx = idx;
-      localStorage.setItem('apo_best_proxy', String(idx));
-      return data;
-    })
-  );
-  return await Promise.any(races);
-}
-
-function extractCategoryNames(rawData) {
-  if (!Array.isArray(rawData)) return [];
-  return rawData
-    .map(c => (c && (c.category_name || c.name || c.title)) ? String(c.category_name || c.name || c.title).trim() : '')
-    .filter(Boolean);
-}
-
 async function goToCategoriesStep() {
   const mac = document.getElementById('macAddress').value.trim().toUpperCase();
   const name = document.getElementById('playlistName').value.trim() || 'APO STREAM';
@@ -724,6 +1059,8 @@ async function goToCategoriesStep() {
     showMsg('step1Status', 'Lütfen 12 haneli geçerli bir MAC adresi girin.', false);
     return;
   }
+
+  localStorage.setItem('apo_last_mac', mac);
 
   if (type === 'xtream') {
     if (!xtreamUrl || !xtreamUser || !xtreamPass) {
@@ -802,6 +1139,7 @@ async function goToCategoriesStep() {
     nextBtn.innerText = 'Devam →';
   }
 }
+
 function renderCategoryColumn(colKey, containerId) {
   const container = document.getElementById(containerId);
   container.innerHTML = '';
@@ -810,6 +1148,8 @@ function renderCategoryColumn(colKey, containerId) {
   items.forEach((catName) => {
     const label = document.createElement('label');
     label.className = 'cat-row';
+    label.dataset.name = catName.toLowerCase();
+
     const cb = document.createElement('input');
     cb.type = 'checkbox';
     cb.checked = true;
@@ -828,9 +1168,19 @@ function renderCategoryColumn(colKey, containerId) {
   updateColCounter(colKey);
 }
 
+function filterColumn(colKey, query) {
+  const q = query.trim().toLowerCase();
+  const containerId = colKey === 'live' ? 'listLive' : (colKey === 'movies' ? 'listMovies' : 'listSeries');
+  document.querySelectorAll(`#${containerId} .cat-row`).forEach(row => {
+    row.style.display = row.dataset.name.includes(q) ? 'flex' : 'none';
+  });
+}
+
 function toggleAllInCol(colKey, isChecked) {
   document.querySelectorAll(`input[data-col="${colKey}"]`).forEach(cb => {
-    cb.checked = isChecked;
+    if (cb.parentElement.style.display !== 'none') {
+      cb.checked = isChecked;
+    }
   });
   updateColCounter(colKey);
 }
@@ -923,6 +1273,15 @@ function showMsg(elId, msg, isSuccess) {
   el.innerText = msg;
   el.className = 'status-msg ' + (isSuccess ? 'status-success' : 'status-error');
   el.style.display = 'block';
+}
+
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
 }
 
 function changeLang(lang) {
