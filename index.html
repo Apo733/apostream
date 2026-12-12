@@ -6,7 +6,7 @@
 <title>APO STREAM IPTV PLAYER</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;scroll-behavior:smooth}
 body{background:#070707;color:#fff}
 header{
 display:flex;
@@ -19,11 +19,27 @@ position:sticky;
 top:0;
 z-index:100;
 }
-header img{height:95px}
+header img{height:85px}
+nav{
+display:flex;
+align-items:center;
+gap:20px;
+}
 nav a{
 color:#fff;
 text-decoration:none;
-margin-left:20px;
+font-size:15px;
+transition:0.2s;
+}
+nav a:hover{
+color:#00d4ff;
+}
+.nav-connect{
+background:linear-gradient(90deg,#8a4dff,#00d4ff);
+padding:8px 16px;
+border-radius:8px;
+font-weight:bold;
+color:#fff !important;
 }
 .hero{
 padding:80px 5%;
@@ -38,7 +54,7 @@ flex:1;
 min-width:300px;
 }
 .hero-text h1{
-font-size:60px;
+font-size:58px;
 margin-bottom:20px;
 background:linear-gradient(90deg,#8a4dff,#00d4ff);
 -webkit-background-clip:text;
@@ -49,15 +65,30 @@ font-size:20px;
 color:#ccc;
 line-height:1.6;
 }
+.hero-btns{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-top:30px;
+}
 .btn{
 display:inline-block;
-margin-top:30px;
 padding:15px 35px;
 border-radius:12px;
 background:#8a4dff;
 color:#fff;
 text-decoration:none;
 font-weight:bold;
+transition:0.2s;
+}
+.btn:hover{
+opacity:0.9;
+transform:translateY(-2px);
+}
+.btn-outline{
+background:transparent;
+border:2px solid #00d4ff;
+color:#00d4ff;
 }
 .hero img{
 flex:1;
@@ -71,7 +102,7 @@ padding:80px 5%;
 }
 .section h2{
 font-size:40px;
-margin-bottom:30px;
+margin-bottom:35px;
 text-align:center;
 }
 .cards{
@@ -84,6 +115,10 @@ background:#111;
 padding:25px;
 border-radius:15px;
 border:1px solid #222;
+transition:0.2s;
+}
+.card:hover{
+border-color:#8a4dff;
 }
 .card h3{
 color:#00d4ff;
@@ -91,13 +126,114 @@ margin-bottom:12px;
 }
 .gallery{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
 gap:25px;
+}
+.gallery a{
+display:block;
+overflow:hidden;
+border-radius:18px;
+border:1px solid #222;
+transition:0.3s;
+}
+.gallery a:hover{
+transform:scale(1.02);
+border-color:#00d4ff;
 }
 .gallery img{
 width:100%;
-border-radius:18px;
+display:block;
+}
+.connect-box{
+max-width:750px;
+margin:auto;
+background:#111;
+padding:35px;
+border-radius:20px;
 border:1px solid #222;
+box-shadow:0 10px 40px rgba(0,0,0,0.6);
+}
+.form-label{
+display:block;
+color:#aaa;
+font-size:13px;
+margin-bottom:6px;
+margin-left:2px;
+}
+.form-input{
+width:100%;
+padding:14px;
+background:#0b0b0b;
+border:1px solid #333;
+border-radius:10px;
+color:white;
+margin-bottom:18px;
+font-size:15px;
+outline:none;
+transition:0.2s;
+}
+.form-input:focus{
+border-color:#00d4ff;
+}
+.submit-btn{
+width:100%;
+padding:16px;
+background:linear-gradient(90deg,#8a4dff,#00d4ff);
+border:none;
+border-radius:12px;
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+}
+.submit-btn:hover{
+opacity:0.92;
+}
+.submit-btn:disabled{
+opacity:0.5;
+cursor:not-allowed;
+}
+.status-msg{
+margin-top:18px;
+padding:14px;
+border-radius:10px;
+text-align:center;
+font-weight:bold;
+display:none;
+}
+.status-success{
+background:rgba(0, 212, 100, 0.15);
+border:1px solid #00d464;
+color:#00ff7b;
+}
+.status-error{
+background:rgba(255, 60, 60, 0.15);
+border:1px solid #ff3c3c;
+color:#ff6b6b;
+}
+.faq-box{
+max-width:800px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+.faq-item{
+background:#111;
+padding:20px 25px;
+border-radius:14px;
+border:1px solid #222;
+}
+.faq-item h4{
+color:#00d4ff;
+margin-bottom:8px;
+font-size:18px;
+}
+.faq-item p{
+color:#bbb;
+line-height:1.5;
+font-size:15px;
 }
 .download{
 text-align:center;
@@ -112,7 +248,8 @@ color:#999;
 }
 @media(max-width:900px){
 .hero-text h1{font-size:40px}
-nav{display:none}
+nav a:not(.nav-connect){display:none}
+header img{height:60px}
 }
 </style>
 </head>
@@ -120,145 +257,156 @@ nav{display:none}
 <body>
 
 <header>
-<img src="banner.webp" alt="APO STREAM">
+<a href="#"><img src="banner.webp" alt="APO STREAM"></a>
 <nav>
-<a href="#">Özellikler</a>
-<a href="#">Cihazlar</a>
-<a href="#">SSS</a>
-<a href="#">Destek</a>
-<select style="background:#111;color:white;border:1px solid #333;padding:8px;border-radius:8px;">
-<option>Türkçe</option>
-<option>English</option>
-<option>Français</option>
-<option>العربية</option>
-<option>Русский</option>
+<a href="#ozellikler" data-tr="Özellikler" data-en="Features" data-fr="Fonctionnalités" data-ar="المميزات" data-ru="Функции">Özellikler</a>
+<a href="#gorseller" data-tr="Görseller" data-en="Screenshots" data-fr="Captures" data-ar="لقطات الشاشة" data-ru="Скриншоты">Görseller</a>
+<a href="#sss" data-tr="SSS" data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة" data-ru="Вопросы">SSS</a>
+<a href="#baglan" class="nav-connect" data-tr="Cihaz Bağla" data-en="Connect Device" data-fr="Connecter" data-ar="ربط الجهاز" data-ru="Подключить">Cihaz Bağla</a>
+<select id="langSelect" onchange="changeLang(this.value)" style="background:#111;color:white;border:1px solid #333;padding:8px;border-radius:8px;cursor:pointer;">
+<option value="tr">Türkçe</option>
+<option value="en">English</option>
+<option value="fr">Français</option>
+<option value="ar">العربية</option>
+<option value="ru">Русский</option>
 </select>
 </nav>
 </header>
 
 <section class="hero">
 <div class="hero-text">
-<h1>Oynatma listeniz, her ekranda.</h1>
+<h1 data-tr="Oynatma listeniz, her ekranda." data-en="Your playlist, on every screen." data-fr="Votre playlist, sur chaque écran." data-ar="قائمة التشغيل الخاصة بك على كل شاشة." data-ru="Ваш плейлист на каждом экране.">Oynatma listeniz, her ekranda.</h1>
 
-<p>
+<p data-tr="APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteğiyle Google TV, Android TV, Fire TV, telefon ve tabletlerde çalışan modern IPTV oynatıcısıdır." data-en="APO STREAM IPTV PLAYER is a modern IPTV player working on Google TV, Android TV, Fire TV, phones and tablets with Xtream Codes, M3U and EPG support." data-fr="APO STREAM IPTV PLAYER est un lecteur IPTV moderne compatible avec Google TV, Android TV, Fire TV, téléphones et tablettes." data-ar="APO STREAM IPTV PLAYER هو مشغل IPTV حديث يعمل على Google TV و Android TV و Fire TV والهواتف والأجهزة اللوحية." data-ru="APO STREAM IPTV PLAYER — современный IPTV-плеер для Google TV, Android TV, Fire TV, смартфонов и планшетов.">
 APO STREAM IPTV PLAYER;
 Xtream Codes, M3U ve EPG desteğiyle
 Google TV, Android TV, Fire TV,
 telefon ve tabletlerde çalışan modern IPTV oynatıcısıdır.
 </p>
 
-<a class="btn" href="#">APK İNDİR</a>
+<div class="hero-btns">
+<a class="btn" href="#indir" data-tr="APK İNDİR" data-en="DOWNLOAD APK" data-fr="TÉLÉCHARGER APK" data-ar="تحميل APK" data-ru="СКАЧАТЬ APK">APK İNDİR</a>
+<a class="btn btn-outline" href="#baglan" data-tr="LİSTE EKLE (MAC)" data-en="ADD PLAYLIST (MAC)" data-fr="AJOUTER PLAYLIST" data-ar="إضافة قائمة" data-ru="ДОБАВИТЬ ПЛЕЙЛИСТ">LİSTE EKLE (MAC)</a>
+</div>
 </div>
 
-<img src="anasayfa.png" alt="">
+<img src="anasayfa.png" alt="APO STREAM Ana Ekran">
 </section>
 
-<section class="section">
-<h2>Öne Çıkan Özellikler</h2>
+<section class="section" id="ozellikler">
+<h2 data-tr="Öne Çıkan Özellikler" data-en="Key Features" data-fr="Fonctionnalités Clés" data-ar="المميزات الرئيسية" data-ru="Основные функции">Öne Çıkan Özellikler</h2>
 
 <div class="cards">
-
 <div class="card">
 <h3>📺 Canlı TV</h3>
 <p>EPG, favoriler ve hızlı kanal geçişleri.</p>
 </div>
-
 <div class="card">
 <h3>🎬 Filmler</h3>
 <p>IMDb puanları, fragmanlar ve kategoriler.</p>
 </div>
-
 <div class="card">
 <h3>📚 Diziler</h3>
 <p>Sezon ve bölüm desteği.</p>
 </div>
-
 <div class="card">
 <h3>📡 Xtream Codes</h3>
 <p>Kolay hesap ekleme.</p>
 </div>
-
 <div class="card">
 <h3>📂 M3U</h3>
 <p>M3U ve M3U8 çalma listeleri.</p>
 </div>
-
 <div class="card">
 <h3>🕒 EPG</h3>
 <p>TV rehberi desteği.</p>
 </div>
-
 </div>
 </section>
 
-<section class="section">
-<h2>Uygulama Görselleri</h2>
+<section class="section" id="gorseller">
+<h2 data-tr="Uygulama Görselleri" data-en="App Screenshots" data-fr="Captures d'écran" data-ar="صور التطبيق" data-ru="Скриншоты приложения">Uygulama Görselleri</h2>
 
 <div class="gallery">
-
-<a href="canlitv.png" target="_blank">
-<img src="canlitv.png">
-</a>
-<a href="film-kategori.png" target="_blank">
-<img src="film-kategori.png">
-</a>
-<a href="film-detay.png" target="_blank">
-<img src="film-detay.png">
-</a>
-<a href="dizi-kategori.png" target="_blank">
-<img src="dizi-kategori.png">
-</a>
-<a href="dizi-detay.png" target="_blank">
-<img src="dizi-detay.png">
-</a>
-
+<a href="canlitv.png" target="_blank"><img src="canlitv.png" alt="Canlı TV"></a>
+<a href="film-kategori.png" target="_blank"><img src="film-kategori.png" alt="Film Kategorileri"></a>
+<a href="film-detay.png" target="_blank"><img src="film-detay.png" alt="Film Detay"></a>
+<a href="dizi-kategori.png" target="_blank"><img src="dizi-kategori.png" alt="Dizi Kategorileri"></a>
+<a href="dizi-detay.png" target="_blank"><img src="dizi-detay.png" alt="Dizi Detay"></a>
+<a href="anasayfa.png" target="_blank"><img src="anasayfa.png" alt="Ana Sayfa"></a>
 </div>
 </section>
-<section class="section">
-<h2>Cihaz Bağla</h2>
 
-<div style="max-width:800px;margin:auto;background:#111;padding:30px;border-radius:20px;border:1px solid #222;">
+<section class="section" id="baglan">
+<h2 data-tr="Cihaz Bağla" data-en="Connect Device" data-fr="Connecter l'appareil" data-ar="ربط الجهاز" data-ru="Подключить устройство">Cihaz Bağla</h2>
 
-<p style="color:#bbb;margin-bottom:25px;">
-TV ekranında görünen APO STREAM MAC adresini girin.
+<div class="connect-box">
+<p style="color:#bbb;margin-bottom:25px;text-align:center;" data-tr="TV ekranında görünen APO STREAM MAC adresini girin ve sunucu bilgilerinizi tanımlayın." data-en="Enter the APO STREAM MAC address shown on your TV screen and configure your server details." data-fr="Entrez l'adresse MAC affichée sur votre téléviseur." data-ar="أدخل عنوان MAC الظاهر على شاشة التلفزيون." data-ru="Введите MAC-адрес, отображаемый на экране телевизора.">
+TV ekranında görünen APO STREAM MAC adresini girin ve sunucu bilgilerinizi tanımlayın.
 </p>
 
-<input type="text"
-placeholder="00:1A:E1:XX:XX:XX"
-style="width:100%;padding:14px;background:#0b0b0b;border:1px solid #333;border-radius:10px;color:white;margin-bottom:15px;">
+<form id="playlistForm" onsubmit="savePlaylist(event)">
+<label class="form-label">MAC Adresi *</label>
+<input type="text" id="macAddress" class="form-input" placeholder="00:1A:E1:XX:XX:XX" maxlength="17" required oninput="formatMac(this)">
 
-<select
-style="width:100%;padding:14px;background:#0b0b0b;border:1px solid #333;border-radius:10px;color:white;margin-bottom:15px;">
-<option>Xtream Codes</option>
-<option>M3U URL</option>
+<label class="form-label">Bağlantı Türü</label>
+<select id="playlistType" class="form-input" onchange="toggleFormFields()">
+<option value="xtream">Xtream Codes</option>
+<option value="m3u">M3U URL</option>
 </select>
 
-<input type="text"
-placeholder="Sunucu Adresi"
-style="width:100%;padding:14px;background:#0b0b0b;border:1px solid #333;border-radius:10px;color:white;margin-bottom:15px;">
+<label class="form-label">Liste Adı (İsteğe Bağlı)</label>
+<input type="text" id="playlistName" class="form-input" placeholder="Örn: Ev TV veya Sunucum">
 
-<input type="text"
-placeholder="Kullanıcı Adı"
-style="width:100%;padding:14px;background:#0b0b0b;border:1px solid #333;border-radius:10px;color:white;margin-bottom:15px;">
+<div id="xtreamFields">
+<label class="form-label">Sunucu Adresi (URL) *</label>
+<input type="url" id="xtreamUrl" class="form-input" placeholder="http://sunucuadresi.com:8080">
 
-<input type="password"
-placeholder="Şifre"
-style="width:100%;padding:14px;background:#0b0b0b;border:1px solid #333;border-radius:10px;color:white;margin-bottom:15px;">
+<label class="form-label">Kullanıcı Adı *</label>
+<input type="text" id="xtreamUser" class="form-input" placeholder="Kullanıcı Adı">
 
-<button
-style="width:100%;padding:16px;background:linear-gradient(90deg,#8a4dff,#00d4ff);border:none;border-radius:12px;color:white;font-size:18px;font-weight:bold;cursor:pointer;">
+<label class="form-label">Şifre *</label>
+<input type="text" id="xtreamPass" class="form-input" placeholder="Şifre">
+</div>
+
+<div id="m3uFields" style="display:none;">
+<label class="form-label">M3U / M3U8 Linki *</label>
+<input type="url" id="m3uUrl" class="form-input" placeholder="http://sunucuadresi.com/get.php?username=...">
+</div>
+
+<button type="submit" id="submitBtn" class="submit-btn" data-tr="CİHAZA GÖNDER" data-en="SEND TO DEVICE" data-fr="ENVOYER À L'APPAREIL" data-ar="إرسال إلى الجهاز" data-ru="ОТПРАВИТЬ НА УСТРОЙСТВО">
 CİHAZA GÖNDER
 </button>
+</form>
 
+<div id="statusMessage" class="status-msg"></div>
 </div>
 </section>
-<section class="download">
-<h2>APO STREAM IPTV PLAYER</h2>
 
+<section class="section" id="sss">
+<h2 data-tr="Sıkça Sorulan Sorular" data-en="Frequently Asked Questions" data-fr="Questions Fréquentes" data-ar="الأسئلة الشائعة" data-ru="Часто задаваемые вопросы">Sıkça Sorulan Sorular</h2>
+
+<div class="faq-box">
+<div class="faq-item">
+<h4>1. MAC adresimi nerede bulabilirim?</h4>
+<p>APO STREAM uygulamasını TV veya Android cihazınızda açtığınızda ana ekranda veya Ayarlar > Cihaz Bilgisi bölümünde MAC adresiniz otomatik olarak görünür.</p>
+</div>
+<div class="faq-item">
+<h4>2. Bilgileri gönderdikten sonra TV'de ne yapmalıyım?</h4>
+<p>Siteden "CİHAZA GÖNDER" butonuna bastıktan sonra TV'deki uygulamayı kapatıp tekrar açmanız veya "Listeyi Yenile" butonuna basmanız yeterlidir. Kanallarınız otomatik yüklenecektir.</p>
+</div>
+<div class="faq-item">
+<h4>3. Uygulama içinde hazır kanal veya yayın var mı?</h4>
+<p>Hayır. APO STREAM yalnızca bir medya oynatıcıdır. Herhangi bir kanal, film veya abonelik satışı yapmaz; kendi yasal M3U veya Xtream Codes listenizi oynatmanızı sağlar.</p>
+</div>
+</div>
+</section>
+
+<section class="download" id="indir">
+<h2>APO STREAM IPTV PLAYER</h2>
 <p style="margin:20px 0;color:#bbb">
 Android 7.0+, Google TV, Android TV ve Fire TV desteği.
 </p>
-
 <a class="btn" href="#">APK İNDİR</a>
 </section>
 
@@ -266,6 +414,104 @@ Android 7.0+, Google TV, Android TV ve Fire TV desteği.
 © 2026 APO STREAM IPTV PLAYER<br>
 Xtream Codes • M3U • EPG • Google TV • Android TV • Fire TV
 </footer>
+
+<script>
+const SUPABASE_URL = 'https://lbrzdejeujvyeyutuwrw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_enE2PMS8aVyG__yPWEZ4Fg_DM3sfoet';
+
+function formatMac(input) {
+  let val = input.value.replace(/[^a-fA-F0-9]/g, '').toUpperCase();
+  let formatted = val.match(/.{1,2}/g);
+  input.value = formatted ? formatted.join(':').substring(0, 17) : '';
+}
+
+function toggleFormFields() {
+  const type = document.getElementById('playlistType').value;
+  document.getElementById('xtreamFields').style.display = type === 'xtream' ? 'block' : 'none';
+  document.getElementById('m3uFields').style.display = type === 'm3u' ? 'block' : 'none';
+}
+
+async function savePlaylist(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const statusDiv = document.getElementById('statusMessage');
+  
+  const mac = document.getElementById('macAddress').value.trim().toUpperCase();
+  const type = document.getElementById('playlistType').value;
+  const name = document.getElementById('playlistName').value.trim() || 'APO STREAM';
+  const xtreamUrl = document.getElementById('xtreamUrl').value.trim();
+  const xtreamUser = document.getElementById('xtreamUser').value.trim();
+  const xtreamPass = document.getElementById('xtreamPass').value.trim();
+  const m3uUrl = document.getElementById('m3uUrl').value.trim();
+
+  if (mac.length < 17) {
+    showStatus('Lütfen 12 haneli geçerli bir MAC adresi girin (Örn: 00:1A:E1:12:34:56).', false);
+    return;
+  }
+
+  if (type === 'xtream' && (!xtreamUrl || !xtreamUser || !xtreamPass)) {
+    showStatus('Lütfen Sunucu Adresi, Kullanıcı Adı ve Şifre alanlarını eksiksiz doldurun.', false);
+    return;
+  }
+
+  if (type === 'm3u' && !m3uUrl) {
+    showStatus('Lütfen geçerli bir M3U linki girin.', false);
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerText = 'GÖNDERİLİYOR...';
+  statusDiv.style.display = 'none';
+
+  const payload = {
+    mac_address: mac,
+    playlist_type: type,
+    playlist_name: name,
+    m3u_url: type === 'm3u' ? m3uUrl : null,
+    xtream_url: type === 'xtream' ? xtreamUrl : null,
+    xtream_user: type === 'xtream' ? xtreamUser : null,
+    xtream_pass: type === 'xtream' ? xtreamPass : null
+  };
+
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/playlists?on_conflict=mac_address`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=minimal'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (response.ok) {
+      showStatus('✅ Başarılı! Oynatma listeniz ' + mac + ' cihazına tanımlandı. TV uygulamanızı yeniden başlatın.', true);
+    } else {
+      const errData = await response.json();
+      showStatus('❌ Kayıt sırasında hata oluştu: ' + (errData.message || 'Lütfen bilgileri kontrol edin.'), false);
+    }
+  } catch (err) {
+    showStatus('❌ Bağlantı hatası oluştu. İnternet bağlantınızı kontrol edin.', false);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = 'CİHAZA GÖNDER';
+  }
+}
+
+function showStatus(msg, isSuccess) {
+  const statusDiv = document.getElementById('statusMessage');
+  statusDiv.innerText = msg;
+  statusDiv.className = 'status-msg ' + (isSuccess ? 'status-success' : 'status-error');
+  statusDiv.style.display = 'block';
+}
+
+function changeLang(lang) {
+  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+    el.innerText = el.getAttribute('data-' + lang);
+  });
+}
+</script>
 
 </body>
 </html>
