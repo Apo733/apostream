@@ -144,14 +144,94 @@ border-color:#00d4ff;
 width:100%;
 display:block;
 }
+
+/* LivaStream Tarzı 3 Adımlı Cihaz Bağla Sihirbazı */
+.wizard-wrapper{
+max-width:1050px;
+margin:auto;
+}
+.wizard-header{
+text-align:center;
+margin-bottom:35px;
+}
+.wizard-badge{
+display:inline-block;
+background:rgba(138,77,255,0.18);
+color:#a855f7;
+border:1px solid rgba(138,77,255,0.4);
+padding:6px 14px;
+border-radius:20px;
+font-size:12px;
+font-weight:bold;
+letter-spacing:1px;
+margin-bottom:12px;
+}
+.wizard-steps{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:24px;
+margin-top:20px;
+flex-wrap:wrap;
+}
+.step-item{
+display:flex;
+align-items:center;
+gap:10px;
+color:#666;
+font-weight:bold;
+font-size:15px;
+}
+.step-item.active{
+color:#fff;
+}
+.step-num{
+width:28px;
+height:28px;
+border-radius:50%;
+background:#222;
+color:#888;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:13px;
+}
+.step-item.active .step-num{
+background:linear-gradient(90deg,#8a4dff,#00d4ff);
+color:#fff;
+}
 .connect-box{
-max-width:750px;
+max-width:680px;
 margin:auto;
 background:#111;
 padding:35px;
-border-radius:20px;
+border-radius:22px;
 border:1px solid #222;
-box-shadow:0 10px 40px rgba(0,0,0,0.6);
+box-shadow:0 15px 50px rgba(0,0,0,0.7);
+}
+.mode-tabs{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-bottom:20px;
+background:#0b0b0b;
+padding:6px;
+border-radius:12px;
+border:1px solid #222;
+}
+.mode-tab{
+padding:12px;
+text-align:center;
+border-radius:9px;
+cursor:pointer;
+font-weight:bold;
+font-size:14px;
+color:#999;
+transition:0.2s;
+}
+.mode-tab.active{
+background:linear-gradient(90deg,#8a4dff,#00d4ff);
+color:#fff;
 }
 .form-label{
 display:block;
@@ -175,34 +255,10 @@ transition:0.2s;
 .form-input:focus{
 border-color:#00d4ff;
 }
-.cat-group{
-display:flex;
-gap:12px;
-flex-wrap:wrap;
-margin-bottom:22px;
-}
-.cat-check{
-flex:1;
-min-width:140px;
-display:flex;
-align-items:center;
-gap:10px;
-background:#0b0b0b;
-border:1px solid #333;
-padding:12px 16px;
-border-radius:10px;
-cursor:pointer;
-user-select:none;
-transition:0.2s;
-}
-.cat-check:hover{
-border-color:#8a4dff;
-}
-.cat-check input{
-width:18px;
-height:18px;
-accent-color:#8a4dff;
-cursor:pointer;
+.row-2{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
 }
 .submit-btn{
 width:100%;
@@ -211,7 +267,7 @@ background:linear-gradient(90deg,#8a4dff,#00d4ff);
 border:none;
 border-radius:12px;
 color:white;
-font-size:18px;
+font-size:17px;
 font-weight:bold;
 cursor:pointer;
 transition:0.2s;
@@ -222,6 +278,111 @@ opacity:0.92;
 .submit-btn:disabled{
 opacity:0.5;
 cursor:not-allowed;
+}
+.secondary-btn{
+padding:16px 24px;
+background:#1a1a1a;
+border:1px solid #333;
+border-radius:12px;
+color:#ccc;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+}
+.secondary-btn:hover{
+border-color:#fff;
+color:#fff;
+}
+
+/* 2. Adım: 3 Sütunlu Kategori Seçim Ekranı */
+.cat-panel{
+background:#111;
+padding:30px;
+border-radius:22px;
+border:1px solid #222;
+box-shadow:0 15px 50px rgba(0,0,0,0.7);
+}
+.cat-columns{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+margin-top:20px;
+}
+.cat-col{
+background:#0b0b0b;
+border:1px solid #222;
+border-radius:14px;
+padding:16px;
+display:flex;
+flex-direction:column;
+}
+.cat-col-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding-bottom:12px;
+border-bottom:1px solid #222;
+margin-bottom:10px;
+}
+.cat-col-title{
+font-weight:bold;
+font-size:16px;
+color:#00d4ff;
+}
+.cat-count{
+font-size:12px;
+color:#888;
+background:#161616;
+padding:4px 8px;
+border-radius:6px;
+}
+.select-all-row{
+display:flex;
+align-items:center;
+gap:10px;
+padding:8px 6px;
+border-bottom:1px solid #1a1a1a;
+margin-bottom:8px;
+font-weight:bold;
+font-size:14px;
+cursor:pointer;
+}
+.cat-scroll{
+max-height:340px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:6px;
+padding-right:4px;
+}
+.cat-scroll::-webkit-scrollbar{width:6px}
+.cat-scroll::-webkit-scrollbar-thumb{background:#333;border-radius:4px}
+.cat-row{
+display:flex;
+align-items:center;
+gap:10px;
+padding:7px 6px;
+border-radius:8px;
+font-size:13px;
+color:#ddd;
+cursor:pointer;
+transition:0.15s;
+}
+.cat-row:hover{
+background:#161616;
+}
+.cat-row input, .select-all-row input{
+width:17px;
+height:17px;
+accent-color:#8a4dff;
+cursor:pointer;
+flex-shrink:0;
+}
+.cat-actions{
+display:flex;
+gap:14px;
+margin-top:24px;
 }
 .status-msg{
 margin-top:18px;
@@ -279,6 +440,8 @@ color:#999;
 .hero-text h1{font-size:40px}
 nav a:not(.nav-connect){display:none}
 header img{height:60px}
+.cat-columns{grid-template-columns:1fr}
+.row-2{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -288,74 +451,45 @@ header img{height:60px}
 <header>
 <a href="#"><img src="banner.webp" alt="APO STREAM"></a>
 <nav>
-<a href="#ozellikler" data-tr="Özellikler" data-en="Features" data-fr="Fonctionnalités" data-ar="المميزات" data-ru="Функции">Özellikler</a>
-<a href="#gorseller" data-tr="Görseller" data-en="Screenshots" data-fr="Captures" data-ar="لقطات الشاشة" data-ru="Скриншоты">Görseller</a>
-<a href="#sss" data-tr="SSS" data-en="FAQ" data-fr="FAQ" data-ar="الأسئلة الشائعة" data-ru="Вопросы">SSS</a>
-<a href="#baglan" class="nav-connect" data-tr="Cihaz Bağla" data-en="Connect Device" data-fr="Connecter" data-ar="ربط الجهاز" data-ru="Подключить">Cihaz Bağla</a>
+<a href="#ozellikler" data-tr="Özellikler" data-en="Features">Özellikler</a>
+<a href="#gorseller" data-tr="Görseller" data-en="Screenshots">Görseller</a>
+<a href="#sss" data-tr="SSS" data-en="FAQ">SSS</a>
+<a href="#baglan" class="nav-connect" data-tr="Cihaz Bağla" data-en="Connect Device">Cihaz Bağla</a>
 <select id="langSelect" onchange="changeLang(this.value)" style="background:#111;color:white;border:1px solid #333;padding:8px;border-radius:8px;cursor:pointer;">
 <option value="tr">Türkçe</option>
 <option value="en">English</option>
-<option value="fr">Français</option>
-<option value="ar">العربية</option>
-<option value="ru">Русский</option>
 </select>
 </nav>
 </header>
 
 <section class="hero">
 <div class="hero-text">
-<h1 data-tr="Oynatma listeniz, her ekranda." data-en="Your playlist, on every screen." data-fr="Votre playlist, sur chaque écran." data-ar="قائمة التشغيل الخاصة بك على كل شاشة." data-ru="Ваш плейлист на каждом экране.">Oynatma listeniz, her ekranda.</h1>
-
-<p data-tr="APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteğiyle Google TV, Android TV, Fire TV, telefon ve tabletlerde çalışan modern IPTV oynatıcısıdır." data-en="APO STREAM IPTV PLAYER is a modern IPTV player working on Google TV, Android TV, Fire TV, phones and tablets with Xtream Codes, M3U and EPG support." data-fr="APO STREAM IPTV PLAYER est un lecteur IPTV moderne compatible avec Google TV, Android TV, Fire TV, téléphones et tablettes." data-ar="APO STREAM IPTV PLAYER هو مشغل IPTV حديث يعمل على Google TV و Android TV و Fire TV والهواتف والأجهزة اللوحية." data-ru="APO STREAM IPTV PLAYER — современный IPTV-плеер для Google TV, Android TV, Fire TV, смартфонов и планшетов.">
-APO STREAM IPTV PLAYER;
-Xtream Codes, M3U ve EPG desteğiyle
-Google TV, Android TV, Fire TV,
-telefon ve tabletlerde çalışan modern IPTV oynatıcısıdır.
+<h1 data-tr="Oynatma listeniz, her ekranda." data-en="Your playlist, on every screen.">Oynatma listeniz, her ekranda.</h1>
+<p data-tr="APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteğiyle Google TV, Android TV, Fire TV, telefon ve tabletlerde çalışan modern IPTV oynatıcısıdır." data-en="APO STREAM IPTV PLAYER is a modern IPTV player working on Google TV, Android TV, Fire TV, phones and tablets.">
+APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteğiyle Google TV, Android TV, Fire TV, telefon ve tabletlerde çalışan modern IPTV oynatıcısıdır.
 </p>
-
 <div class="hero-btns">
-<a class="btn" href="#indir" data-tr="APK İNDİR" data-en="DOWNLOAD APK" data-fr="TÉLÉCHARGER APK" data-ar="تحميل APK" data-ru="СКАЧАТЬ APK">APK İNDİR</a>
-<a class="btn btn-outline" href="#baglan" data-tr="LİSTE EKLE (MAC)" data-en="ADD PLAYLIST (MAC)" data-fr="AJOUTER PLAYLIST" data-ar="إضافة قائمة" data-ru="ДОБАВИТЬ ПЛЕЙЛИСТ">LİSTE EKLE (MAC)</a>
+<a class="btn" href="#indir">APK İNDİR</a>
+<a class="btn btn-outline" href="#baglan">LİSTE EKLE (MAC)</a>
 </div>
 </div>
-
 <img src="anasayfa.png" alt="APO STREAM Ana Ekran">
 </section>
 
 <section class="section" id="ozellikler">
-<h2 data-tr="Öne Çıkan Özellikler" data-en="Key Features" data-fr="Fonctionnalités Clés" data-ar="المميزات الرئيسية" data-ru="Основные функции">Öne Çıkan Özellikler</h2>
-
+<h2>Öne Çıkan Özellikler</h2>
 <div class="cards">
-<div class="card">
-<h3>📺 Canlı TV</h3>
-<p>EPG, favoriler ve hızlı kanal geçişleri.</p>
-</div>
-<div class="card">
-<h3>🎬 Filmler</h3>
-<p>IMDb puanları, fragmanlar ve kategoriler.</p>
-</div>
-<div class="card">
-<h3>📚 Diziler</h3>
-<p>Sezon ve bölüm desteği.</p>
-</div>
-<div class="card">
-<h3>📡 Xtream Codes</h3>
-<p>Kolay hesap ekleme.</p>
-</div>
-<div class="card">
-<h3>📂 M3U</h3>
-<p>M3U ve M3U8 çalma listeleri.</p>
-</div>
-<div class="card">
-<h3>🕒 EPG</h3>
-<p>TV rehberi desteği.</p>
-</div>
+<div class="card"><h3>📺 Canlı TV</h3><p>EPG, favoriler ve hızlı kanal geçişleri.</p></div>
+<div class="card"><h3>🎬 Filmler</h3><p>IMDb puanları, fragmanlar ve kategoriler.</p></div>
+<div class="card"><h3>📚 Diziler</h3><p>Sezon ve bölüm desteği.</p></div>
+<div class="card"><h3>📡 Xtream Codes</h3><p>Kolay hesap ekleme.</p></div>
+<div class="card"><h3>📂 M3U</h3><p>M3U ve M3U8 çalma listeleri.</p></div>
+<div class="card"><h3>🕒 EPG</h3><p>TV rehberi desteği.</p></div>
 </div>
 </section>
 
 <section class="section" id="gorseller">
-<h2 data-tr="Uygulama Görselleri" data-en="App Screenshots" data-fr="Captures d'écran" data-ar="صور التطبيق" data-ru="Скриншоты приложения">Uygulama Görselleri</h2>
-
+<h2>Uygulama Görselleri</h2>
 <div class="gallery">
 <a href="canlitv.png" target="_blank"><img src="canlitv.png" alt="Canlı TV"></a>
 <a href="film-kategori.png" target="_blank"><img src="film-kategori.png" alt="Film Kategorileri"></a>
@@ -367,82 +501,132 @@ telefon ve tabletlerde çalışan modern IPTV oynatıcısıdır.
 </section>
 
 <section class="section" id="baglan">
-<h2 data-tr="Cihaz Bağla" data-en="Connect Device" data-fr="Connecter l'appareil" data-ar="ربط الجهاز" data-ru="Подключить устройство">Cihaz Bağla</h2>
+<div class="wizard-wrapper">
+  <div class="wizard-header">
+    <div class="wizard-badge">KUMANDAYLA YAZMADAN</div>
+    <h2 style="margin-bottom:10px;">Cihazınıza bağlanın</h2>
+    <p style="color:#aaa;font-size:15px;">Cihazınızın APO STREAM MAC adresini girin, çalma listenizi ekleyin, istediğiniz kategorileri seçin ve TV'de onaylayın.</p>
+    
+    <div class="wizard-steps">
+      <div class="step-item active" id="stepInd1"><span class="step-num">1</span> Playlist</div>
+      <div style="color:#333;">—</div>
+      <div class="step-item" id="stepInd2"><span class="step-num">2</span> Kategoriler</div>
+      <div style="color:#333;">—</div>
+      <div class="step-item" id="stepInd3"><span class="step-num">3</span> Gönder</div>
+    </div>
+  </div>
 
-<div class="connect-box">
-<p style="color:#bbb;margin-bottom:25px;text-align:center;" data-tr="TV ekranında görünen APO STREAM MAC adresini girin ve sunucu bilgilerinizi tanımlayın." data-en="Enter the APO STREAM MAC address shown on your TV screen and configure your server details." data-fr="Entrez l'adresse MAC affichée sur votre téléviseur." data-ar="أدخل عنوان MAC الظاهر على شاشة التلفزيون." data-ru="Введите MAC-адрес, отображаемый на экране телевизора.">
-TV ekranında görünen APO STREAM MAC adresini girin ve sunucu bilgilerinizi tanımlayın.
-</p>
+  <!-- ADIM 1: PLAYLIST BİLGİLERİ -->
+  <div class="connect-box" id="step1Box">
+    <label class="form-label">Cihazın APO STREAM MAC adresi *</label>
+    <input type="text" id="macAddress" class="form-input" placeholder="00:1A:E1:XX:XX:XX" maxlength="17" oninput="formatMac(this)">
+    <p style="color:#666;font-size:12px;margin-top:-12px;margin-bottom:18px;">Uygulamada görünür: Ayarlar > Hesaplar ve listeler. Cihazın donanım MAC adresi değildir.</p>
 
-<form id="playlistForm" onsubmit="savePlaylist(event)">
-<label class="form-label">MAC Adresi *</label>
-<input type="text" id="macAddress" class="form-input" placeholder="00:1A:E1:XX:XX:XX" maxlength="17" required oninput="formatMac(this)">
+    <label class="form-label">Çalma listeniz</label>
+    <div class="mode-tabs">
+      <div class="mode-tab active" id="tabXtream" onclick="selectMode('xtream')">Xtream Codes</div>
+      <div class="mode-tab" id="tabM3u" onclick="selectMode('m3u')">M3U Link</div>
+    </div>
 
-<label class="form-label">Bağlantı Türü</label>
-<select id="playlistType" class="form-input" onchange="toggleFormFields()">
-<option value="xtream">Xtream Codes</option>
-<option value="m3u">M3U URL</option>
-</select>
+    <label class="form-label">Ad (isteğe bağlı)</label>
+    <input type="text" id="playlistName" class="form-input" placeholder="Örn: Ev TV">
 
-<label class="form-label">Liste Adı (İsteğe Bağlı)</label>
-<input type="text" id="playlistName" class="form-input" placeholder="Örn: Ev TV veya Sunucum">
+    <div id="xtreamFields">
+      <label class="form-label">Sunucu adresi *</label>
+      <input type="url" id="xtreamUrl" class="form-input" placeholder="http://sunucuadresi.com:8080">
+      <div class="row-2">
+        <div>
+          <label class="form-label">Kullanıcı adı *</label>
+          <input type="text" id="xtreamUser" class="form-input" placeholder="Kullanıcı adı">
+        </div>
+        <div>
+          <label class="form-label">Şifre *</label>
+          <input type="text" id="xtreamPass" class="form-input" placeholder="Şifre">
+        </div>
+      </div>
+    </div>
 
-<div id="xtreamFields">
-<label class="form-label">Sunucu Adresi (URL) *</label>
-<input type="url" id="xtreamUrl" class="form-input" placeholder="http://sunucuadresi.com:8080">
+    <div id="m3uFields" style="display:none;">
+      <label class="form-label">M3U bağlantısı (http://...) *</label>
+      <input type="url" id="m3uUrl" class="form-input" placeholder="http://sunucuadresi.com/get.php?username=...">
+    </div>
 
-<label class="form-label">Kullanıcı Adı *</label>
-<input type="text" id="xtreamUser" class="form-input" placeholder="Kullanıcı Adı">
+    <button type="button" id="nextBtn" class="submit-btn" onclick="goToCategoriesStep()">Devam →</button>
+    <div id="step1Status" class="status-msg"></div>
+  </div>
 
-<label class="form-label">Şifre *</label>
-<input type="text" id="xtreamPass" class="form-input" placeholder="Şifre">
-</div>
+  <!-- ADIM 2: KATEGORİ SEÇİM EKRANI -->
+  <div class="cat-panel" id="step2Box" style="display:none;">
+    <h3 style="font-size:22px;margin-bottom:6px;">Kategoriler</h3>
+    <p style="color:#999;font-size:13px;">Yalnızca işaretli kategoriler cihazda görünür. Daha sonra uygulama ayarlarından değiştirilebilir.</p>
 
-<div id="m3uFields" style="display:none;">
-<label class="form-label">M3U / M3U8 Linki *</label>
-<input type="url" id="m3uUrl" class="form-input" placeholder="http://sunucuadresi.com/get.php?username=...">
-</div>
+    <div class="cat-columns">
+      <!-- Canlı TV -->
+      <div class="cat-col">
+        <div class="cat-col-head">
+          <span class="cat-col-title">Canlı TV</span>
+          <span class="cat-count" id="countLive">0 / 0</span>
+        </div>
+        <label class="select-all-row">
+          <input type="checkbox" id="allLive" checked onchange="toggleAllInCol('live', this.checked)">
+          <span>Tümünü seç</span>
+        </label>
+        <div class="cat-scroll" id="listLive"></div>
+      </div>
 
-<label class="form-label">Yüklenecek Kategoriler</label>
-<div class="cat-group">
-<label class="cat-check"><input type="checkbox" id="catLive" checked> <span>📺 Canlı TV</span></label>
-<label class="cat-check"><input type="checkbox" id="catMovies" checked> <span>🎬 Filmler</span></label>
-<label class="cat-check"><input type="checkbox" id="catSeries" checked> <span>📚 Diziler</span></label>
-</div>
+      <!-- Filmler -->
+      <div class="cat-col">
+        <div class="cat-col-head">
+          <span class="cat-col-title">Filmler</span>
+          <span class="cat-count" id="countMovies">0 / 0</span>
+        </div>
+        <label class="select-all-row">
+          <input type="checkbox" id="allMovies" checked onchange="toggleAllInCol('movies', this.checked)">
+          <span>Tümünü seç</span>
+        </label>
+        <div class="cat-scroll" id="listMovies"></div>
+      </div>
 
-<button type="submit" id="submitBtn" class="submit-btn" data-tr="CİHAZA GÖNDER" data-en="SEND TO DEVICE" data-fr="ENVOYER À L'APPAREIL" data-ar="إرسال إلى الجهاز" data-ru="ОТПРАВИТЬ НА УСТРОЙСТВО">
-CİHAZA GÖNDER
-</button>
-</form>
+      <!-- Diziler -->
+      <div class="cat-col">
+        <div class="cat-col-head">
+          <span class="cat-col-title">Diziler</span>
+          <span class="cat-count" id="countSeries">0 / 0</span>
+        </div>
+        <label class="select-all-row">
+          <input type="checkbox" id="allSeries" checked onchange="toggleAllInCol('series', this.checked)">
+          <span>Tümünü seç</span>
+        </label>
+        <div class="cat-scroll" id="listSeries"></div>
+      </div>
+    </div>
 
-<div id="statusMessage" class="status-msg"></div>
+    <div class="cat-actions">
+      <button type="button" class="secondary-btn" onclick="backToStep1()">← Düzenle</button>
+      <button type="button" id="sendFinalBtn" class="submit-btn" onclick="sendFinalToDevice()">Cihaza gönder</button>
+    </div>
+    <div id="step2Status" class="status-msg"></div>
+  </div>
 </div>
 </section>
 
 <section class="section" id="sss">
-<h2 data-tr="Sıkça Sorulan Sorular" data-en="Frequently Asked Questions" data-fr="Questions Fréquentes" data-ar="الأسئلة الشائعة" data-ru="Часто задаваемые вопросы">Sıkça Sorulan Sorular</h2>
-
+<h2>Sıkça Sorulan Sorular</h2>
 <div class="faq-box">
 <div class="faq-item">
 <h4>1. MAC adresimi nerede bulabilirim?</h4>
-<p>APO STREAM uygulamasını TV veya Android cihazınızda açtığınızda ana ekranda veya Ayarlar > Hesaplar ve listeler bölümünde MAC adresiniz otomatik olarak görünür.</p>
+<p>APO STREAM uygulamasını TV veya Android cihazınızda açtığınızda Ayarlar > Hesaplar ve listeler bölümünde MAC adresiniz otomatik olarak görünür.</p>
 </div>
 <div class="faq-item">
 <h4>2. Bilgileri gönderdikten sonra TV'de ne yapmalıyım?</h4>
-<p>Siteden "CİHAZA GÖNDER" butonuna bastıktan sonra TV ekranında beliren onay penceresinden "ONAYLA VE YÜKLE" seçeneğine basmanız yeterlidir.</p>
-</div>
-<div class="faq-item">
-<h4>3. Uygulama içinde hazır kanal veya yayın var mı?</h4>
-<p>Hayır. APO STREAM yalnızca bir medya oynatıcıdır. Herhangi bir kanal, film veya abonelik satışı yapmaz; kendi yasal M3U veya Xtream Codes listenizi oynatmanızı sağlar.</p>
+<p>Siteden "Cihaza gönder" butonuna bastıktan sonra TV ekranında beliren onay penceresinden "ONAYLA VE YÜKLE" seçeneğine basmanız yeterlidir.</p>
 </div>
 </div>
 </section>
 
 <section class="download" id="indir">
 <h2>APO STREAM IPTV PLAYER</h2>
-<p style="margin:20px 0;color:#bbb">
-Android 7.0+, Google TV, Android TV ve Fire TV desteği.
-</p>
+<p style="margin:20px 0;color:#bbb">Android 7.0+, Google TV, Android TV ve Fire TV desteği.</p>
 <a class="btn" href="#">APK İNDİR</a>
 </section>
 
@@ -455,16 +639,22 @@ Xtream Codes • M3U • EPG • Google TV • Android TV • Fire TV
 const SUPABASE_URL = 'https://lbrzdejeujvyeyutuwrw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_enE2PMS8aVyG__yPWEZ4Fg_DM3sfoet';
 
+let currentMode = 'xtream';
+let preparedConfig = null;
+let fetchedCategories = { live: [], movies: [], series: [] };
+
 function formatMac(input) {
   let val = input.value.replace(/[^a-fA-F0-9]/g, '').toUpperCase();
   let formatted = val.match(/.{1,2}/g);
   input.value = formatted ? formatted.join(':').substring(0, 17) : '';
 }
 
-function toggleFormFields() {
-  const type = document.getElementById('playlistType').value;
-  document.getElementById('xtreamFields').style.display = type === 'xtream' ? 'block' : 'none';
-  document.getElementById('m3uFields').style.display = type === 'm3u' ? 'block' : 'none';
+function selectMode(mode) {
+  currentMode = mode;
+  document.getElementById('tabXtream').classList.toggle('active', mode === 'xtream');
+  document.getElementById('tabM3u').classList.toggle('active', mode === 'm3u');
+  document.getElementById('xtreamFields').style.display = mode === 'xtream' ? 'block' : 'none';
+  document.getElementById('m3uFields').style.display = mode === 'm3u' ? 'block' : 'none';
 }
 
 function parseM3uToXtream(rawUrl) {
@@ -473,52 +663,46 @@ function parseM3uToXtream(rawUrl) {
     const user = u.searchParams.get('username');
     const pass = u.searchParams.get('password');
     if (user && pass) {
-      return {
-        isXtream: true,
-        host: u.origin,
-        user: user,
-        pass: pass
-      };
+      return { isXtream: true, host: u.origin, user: user, pass: pass };
     }
   } catch (e) {}
   return { isXtream: false };
 }
 
-async function savePlaylist(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submitBtn');
-  const statusDiv = document.getElementById('statusMessage');
-  
+async function fetchJsonWithFallback(targetUrl) {
+  // Önce doğrudan dener, HTTPS/CORS engeli olursa ücretsiz CORS köprüsü üzerinden çeker
+  try {
+    const r = await fetch(targetUrl);
+    if (r.ok) return await r.json();
+  } catch (e) {}
+  const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl);
+  const r2 = await fetch(proxyUrl);
+  if (!r2.ok) throw new Error('Sunucuya bağlanılamadı');
+  return await r2.json();
+}
+
+async function goToCategoriesStep() {
   const mac = document.getElementById('macAddress').value.trim().toUpperCase();
-  let type = document.getElementById('playlistType').value;
   const name = document.getElementById('playlistName').value.trim() || 'APO STREAM';
-  let xtreamUrl = document.getElementById('xtreamUrl').value.trim();
+  let type = currentMode;
+  let xtreamUrl = document.getElementById('xtreamUrl').value.trim().replace(/\/+$/, '');
   let xtreamUser = document.getElementById('xtreamUser').value.trim();
   let xtreamPass = document.getElementById('xtreamPass').value.trim();
   let m3uUrl = document.getElementById('m3uUrl').value.trim();
 
-  const allowLive = document.getElementById('catLive').checked;
-  const allowMovies = document.getElementById('catMovies').checked;
-  const allowSeries = document.getElementById('catSeries').checked;
-
   if (mac.length < 17) {
-    showStatus('Lütfen 12 haneli geçerli bir MAC adresi girin (Örn: 00:1A:E1:12:34:56).', false);
+    showMsg('step1Status', 'Lütfen 12 haneli geçerli bir MAC adresi girin.', false);
     return;
   }
 
-  if (!allowLive && !allowMovies && !allowSeries) {
-    showStatus('Lütfen en az bir kategori (Canlı TV, Filmler veya Diziler) seçin.', false);
-    return;
-  }
-
-  if (type === 'xtream' && (!xtreamUrl || !xtreamUser || !xtreamPass)) {
-    showStatus('Lütfen Sunucu Adresi, Kullanıcı Adı ve Şifre alanlarını eksiksiz doldurun.', false);
-    return;
-  }
-
-  if (type === 'm3u') {
+  if (type === 'xtream') {
+    if (!xtreamUrl || !xtreamUser || !xtreamPass) {
+      showMsg('step1Status', 'Lütfen Sunucu Adresi, Kullanıcı Adı ve Şifre alanlarını doldurun.', false);
+      return;
+    }
+  } else {
     if (!m3uUrl) {
-      showStatus('Lütfen geçerli bir M3U linki girin.', false);
+      showMsg('step1Status', 'Lütfen geçerli bir M3U linki girin.', false);
       return;
     }
     const parsed = parseM3uToXtream(m3uUrl);
@@ -531,21 +715,156 @@ async function savePlaylist(e) {
     }
   }
 
-  btn.disabled = true;
-  btn.innerText = 'GÖNDERİLİYOR...';
-  statusDiv.style.display = 'none';
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = true;
+  nextBtn.innerText = 'Kategoriler yükleniyor...';
+  document.getElementById('step1Status').style.display = 'none';
 
-  const payload = {
+  preparedConfig = {
     mac_address: mac,
     playlist_type: type,
     playlist_name: name,
     m3u_url: type === 'm3u' ? m3uUrl : null,
     xtream_url: type === 'xtream' ? xtreamUrl : null,
     xtream_user: type === 'xtream' ? xtreamUser : null,
-    xtream_pass: type === 'xtream' ? xtreamPass : null,
+    xtream_pass: type === 'xtream' ? xtreamPass : null
+  };
+
+  try {
+    if (type === 'xtream') {
+      const base = `${xtreamUrl}/player_api.php?username=${encodeURIComponent(xtreamUser)}&password=${encodeURIComponent(xtreamPass)}`;
+      const [liveCats, vodCats, seriesCats] = await Promise.all([
+        fetchJsonWithFallback(`${base}&action=get_live_categories`).catch(() => []),
+        fetchJsonWithFallback(`${base}&action=get_vod_categories`).catch(() => []),
+        fetchJsonWithFallback(`${base}&action=get_series_categories`).catch(() => [])
+      ]);
+
+      fetchedCategories.live = Array.isArray(liveCats) ? liveCats.map(c => c.category_name).filter(Boolean) : [];
+      fetchedCategories.movies = Array.isArray(vodCats) ? vodCats.map(c => c.category_name).filter(Boolean) : [];
+      fetchedCategories.series = Array.isArray(seriesCats) ? seriesCats.map(c => c.category_name).filter(Boolean) : [];
+    } else {
+      // Saf M3U dosyasıysa group-title etiketlerini ayıkla
+      const res = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(m3uUrl));
+      const text = await res.text();
+      const groups = new Set();
+      const regex = /group-title="([^"]+)"/gi;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[1].trim()) groups.add(match[1].trim());
+      }
+      fetchedCategories.live = Array.from(groups);
+      fetchedCategories.movies = [];
+      fetchedCategories.series = [];
+    }
+
+    if (fetchedCategories.live.length === 0 && fetchedCategories.movies.length === 0 && fetchedCategories.series.length === 0) {
+      showMsg('step1Status', 'Sunucudan kategori alınamadı. Bilgilerinizi kontrol edip tekrar deneyin.', false);
+      nextBtn.disabled = false;
+      nextBtn.innerText = 'Devam →';
+      return;
+    }
+
+    renderCategoryColumn('live', 'listLive');
+    renderCategoryColumn('movies', 'listMovies');
+    renderCategoryColumn('series', 'listSeries');
+
+    document.getElementById('step1Box').style.display = 'none';
+    document.getElementById('step2Box').style.display = 'block';
+    document.getElementById('stepInd1').classList.remove('active');
+    document.getElementById('stepInd2').classList.add('active');
+  } catch (err) {
+    showMsg('step1Status', 'Sunucuya bağlanırken hata oluştu. Adresi ve internetinizi kontrol edin.', false);
+  } finally {
+    nextBtn.disabled = false;
+    nextBtn.innerText = 'Devam →';
+  }
+}
+
+function renderCategoryColumn(colKey, containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  const items = fetchedCategories[colKey];
+
+  items.forEach((catName) => {
+    const label = document.createElement('label');
+    label.className = 'cat-row';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = true;
+    cb.dataset.col = colKey;
+    cb.value = catName;
+    cb.onchange = () => updateColCounter(colKey);
+
+    const span = document.createElement('span');
+    span.innerText = catName;
+
+    label.appendChild(cb);
+    label.appendChild(span);
+    container.appendChild(label);
+  });
+
+  updateColCounter(colKey);
+}
+
+function toggleAllInCol(colKey, isChecked) {
+  document.querySelectorAll(`input[data-col="${colKey}"]`).forEach(cb => {
+    cb.checked = isChecked;
+  });
+  updateColCounter(colKey);
+}
+
+function updateColCounter(colKey) {
+  const all = document.querySelectorAll(`input[data-col="${colKey}"]`);
+  const checked = document.querySelectorAll(`input[data-col="${colKey}"]:checked`);
+  const countId = colKey === 'live' ? 'countLive' : (colKey === 'movies' ? 'countMovies' : 'countSeries');
+  const allId = colKey === 'live' ? 'allLive' : (colKey === 'movies' ? 'allMovies' : 'allSeries');
+  document.getElementById(countId).innerText = `${checked.length} / ${all.length}`;
+  document.getElementById(allId).checked = all.length > 0 && checked.length === all.length;
+}
+
+function backToStep1() {
+  document.getElementById('step2Box').style.display = 'none';
+  document.getElementById('step1Box').style.display = 'block';
+  document.getElementById('stepInd2').classList.remove('active');
+  document.getElementById('stepInd1').classList.add('active');
+}
+
+async function sendFinalToDevice() {
+  if (!preparedConfig) return;
+
+  const hiddenList = [];
+  let totalChecked = 0;
+
+  ['live', 'movies', 'series'].forEach(colKey => {
+    document.querySelectorAll(`input[data-col="${colKey}"]`).forEach(cb => {
+      if (cb.checked) {
+        totalChecked++;
+      } else {
+        hiddenList.push(cb.value);
+      }
+    });
+  });
+
+  if (totalChecked === 0) {
+    showMsg('step2Status', 'Lütfen en az bir kategori seçin.', false);
+    return;
+  }
+
+  const sendBtn = document.getElementById('sendFinalBtn');
+  sendBtn.disabled = true;
+  sendBtn.innerText = 'Cihaza gönderiliyor...';
+  document.getElementById('step2Status').style.display = 'none';
+
+  const allowLive = document.querySelectorAll('input[data-col="live"]:checked').length > 0;
+  const allowMovies = document.querySelectorAll('input[data-col="movies"]:checked').length > 0;
+  const allowSeries = document.querySelectorAll('input[data-col="series"]:checked').length > 0;
+
+  const payload = {
+    ...preparedConfig,
     allow_live: allowLive,
     allow_movies: allowMovies,
     allow_series: allowSeries,
+    hidden_categories: hiddenList,
     created_at: new Date().toISOString()
   };
 
@@ -562,24 +881,26 @@ async function savePlaylist(e) {
     });
 
     if (response.ok) {
-      showStatus('✅ Başarılı! Oynatma listeniz ' + mac + ' cihazına tanımlandı. APO STREAM uygulamanızdan onay verin.', true);
+      document.getElementById('stepInd2').classList.remove('active');
+      document.getElementById('stepInd3').classList.add('active');
+      showMsg('step2Status', '✅ Başarılı! Oynatma listeniz ' + preparedConfig.mac_address + ' cihazına tanımlandı. APO STREAM uygulamanızdan onay verin.', true);
     } else {
       const errData = await response.json();
-      showStatus('❌ Kayıt sırasında hata oluştu: ' + (errData.message || 'Lütfen bilgileri kontrol edin.'), false);
+      showMsg('step2Status', '❌ Kayıt hatası: ' + (errData.message || 'Lütfen tekrar deneyin.'), false);
     }
   } catch (err) {
-    showStatus('❌ Bağlantı hatası oluştu. İnternet bağlantınızı kontrol edin.', false);
+    showMsg('step2Status', '❌ Bağlantı hatası oluştu.', false);
   } finally {
-    btn.disabled = false;
-    btn.innerText = 'CİHAZA GÖNDER';
+    sendBtn.disabled = false;
+    sendBtn.innerText = 'Cihaza gönder';
   }
 }
 
-function showStatus(msg, isSuccess) {
-  const statusDiv = document.getElementById('statusMessage');
-  statusDiv.innerText = msg;
-  statusDiv.className = 'status-msg ' + (isSuccess ? 'status-success' : 'status-error');
-  statusDiv.style.display = 'block';
+function showMsg(elId, msg, isSuccess) {
+  const el = document.getElementById(elId);
+  el.innerText = msg;
+  el.className = 'status-msg ' + (isSuccess ? 'status-success' : 'status-error');
+  el.style.display = 'block';
 }
 
 function changeLang(lang) {
