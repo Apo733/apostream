@@ -669,16 +669,29 @@ function parseM3uToXtream(rawUrl) {
   return { isXtream: false };
 }
 
-async function fetchJsonWithFallback(targetUrl) {
-  // Önce doğrudan dener, HTTPS/CORS engeli olursa ücretsiz CORS köprüsü üzerinden çeker
-  try {
-    const r = await fetch(targetUrl);
-    if (r.ok) return await r.json();
-  } catch (e) {}
-  const proxyUrl = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl);
-  const r2 = await fetch(proxyUrl);
-  if (!r2.ok) throw new Error('Sunucuya bağlanılamadı');
-  return await r2.json();
+function fetchWithTimeout(url, ms = 4500) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), ms);
+  return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(id));
+}
+
+async function fetchJsonFastRace(targetUrl) {
+  const encoded = encodeURIComponent(targetUrl);
+  // 4 farklı yolu aynı anda yarıştırır, ilk 0.5 saniyede dönen cevabı anında alır
+  const candidates = [
+    fetchWithTimeout(targetUrl, 3500).then(r => r.ok ? r.json() : Promise.reject()),
+    fetchWithTimeout('https://corsproxy.io/?url=' + encoded, 4500).then(r => r.ok ? r.json() : Promise.reject()),
+    fetchWithTimeout('https://api.codetabs.com/v1/proxy?quest=' + encoded, 4500).then(r => r.ok ? r.json() : Promise.reject()),
+    fetchWithTimeout('https://api.allorigins.win/raw?url=' + encoded, 5000).then(r => r.ok ? r.json() : Promise.reject())
+  ];
+  return await Promise.any(candidates);
+}
+
+function extractCategoryNames(rawData) {
+  if (!Array.isArray(rawData)) return [];
+  return rawData
+    .map(c => (c && (c.category_name || c.name || c.title)) ? String(c.category_name || c.name || c.title).trim() : '')
+    .filter(Boolean);
 }
 
 async function goToCategoriesStep() {
@@ -734,17 +747,27 @@ async function goToCategoriesStep() {
     if (type === 'xtream') {
       const base = `${xtreamUrl}/player_api.php?username=${encodeURIComponent(xtreamUser)}&password=${encodeURIComponent(xtreamPass)}`;
       const [liveCats, vodCats, seriesCats] = await Promise.all([
-        fetchJsonWithFallback(`${base}&action=get_live_categories`).catch(() => []),
-        fetchJsonWithFallback(`${base}&action=get_vod_categories`).catch(() => []),
-        fetchJsonWithFallback(`${base}&action=get_series_categories`).catch(() => [])
+        fetchJsonFastRace(`${base}&action=get_live_categories`).catch(() => []),
+        fetchJsonFastRace(`${base}&action=get_vod_categories`).catch(() => []),
+        fetchJsonFastRace(`${base}&action=get_series_categories`).catch(() => [])
       ]);
 
-      fetchedCategories.live = Array.isArray(liveCats) ? liveCats.map(c => c.category_name).filter(Boolean) : [];
-      fetchedCategories.movies = Array.isArray(vodCats) ? vodCats.map(c => c.category_name).filter(Boolean) : [];
-      fetchedCategories.series = Array.isArray(seriesCats) ? seriesCats.map(c => c.category_name).filter(Boolean) : [];
+      fetchedCategories.live = extractCategoryNames(liveCats);
+      fetchedCategories.movies = extractCategoryNames(vodCats);
+      fetchedCategories.series = extractCategoryNames(seriesCats);
+
+      // Eğer dizi kategorisi boş döndüyse 1 kez daha doğrudan dene
+      if (fetchedCategories.series.length === 0) {
+        const retrySeries = await fetchJsonFastRace(`${base}&action=get_series_categories`).catch(() => []);
+        fetchedCategories.series = extractCategoryNames(retrySeries);
+      }
     } else {
-      // Saf M3U dosyasıysa group-title etiketlerini ayıkla
-      const res = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(m3uUrl));
+      const encoded = encodeURIComponent(m3uUrl);
+      const res = await Promise.any([
+        fetchWithTimeout(m3uUrl, 4000),
+        fetchWithTimeout('https://corsproxy.io/?url=' + encoded, 5000),
+        fetchWithTimeout('https://api.allorigins.win/raw?url=' + encoded, 5000)
+      ]);
       const text = await res.text();
       const groups = new Set();
       const regex = /group-title="([^"]+)"/gi;
