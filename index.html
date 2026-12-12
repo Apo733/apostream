@@ -40,13 +40,14 @@ body {
     radial-gradient(circle at 50% 80%, rgba(59, 130, 246, 0.10) 0%, transparent 50%);
 }
 
-/* Navbar */
+/* Navbar - Sabit yükseklik, sadece logo büyük */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 6%;
-  background: rgba(5, 5, 8, 0.78);
+  height: 76px;
+  padding: 0 6%;
+  background: rgba(5, 5, 8, 0.85);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border);
@@ -58,23 +59,25 @@ header {
 .brand-wrap {
   display: flex;
   align-items: center;
-  gap: 12px;
+  height: 100%;
   text-decoration: none;
+  overflow: visible;
 }
 
-header img {
-  height: 78px;
+header img.site-logo {
+  height: 54px;
   width: auto;
-  transform: scale(1.22);
+  transform: scale(1.85);
   transform-origin: left center;
   object-fit: contain;
-  filter: drop-shadow(0 0 12px rgba(147, 51, 234, 0.35));
+  filter: drop-shadow(0 0 14px rgba(147, 51, 234, 0.4));
+  pointer-events: none;
 }
 
 nav {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 22px;
 }
 
 nav a {
@@ -91,32 +94,87 @@ nav a:hover {
 
 .nav-connect {
   background: var(--gradient);
-  padding: 10px 20px;
+  padding: 9px 18px;
   border-radius: 10px;
+  font-size: 14px;
   font-weight: 700;
   color: #fff !important;
-  box-shadow: 0 4px 20px rgba(147, 51, 234, 0.35);
+  box-shadow: 0 4px 18px rgba(147, 51, 234, 0.35);
 }
 
 .nav-connect:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 25px rgba(6, 182, 212, 0.45);
+  box-shadow: 0 6px 24px rgba(6, 182, 212, 0.45);
 }
 
-.lang-select {
-  background: rgba(255, 255, 255, 0.05);
+/* Özel Bayraklı Dil Menüsü */
+.lang-dropdown {
+  position: relative;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255, 255, 255, 0.06);
   color: #fff;
-  border: 1px solid var(--border);
-  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 8px 13px;
   border-radius: 10px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  outline: none;
+  transition: 0.2s;
 }
 
-.lang-select option {
-  background: #110f1d;
+.lang-btn:hover {
+  border-color: #a855f7;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.lang-btn img, .lang-option img {
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 175px;
+  background: #12101f;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 200;
+}
+
+.lang-menu.open {
+  display: flex;
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.lang-option:hover, .lang-option.active {
+  background: rgba(147, 51, 234, 0.25);
   color: #fff;
 }
 
@@ -155,7 +213,7 @@ nav a:hover {
 }
 
 .hero-text h1 {
-  font-size: 56px;
+  font-size: 54px;
   line-height: 1.12;
   font-weight: 800;
   letter-spacing: -1.5px;
@@ -749,6 +807,7 @@ footer {
 }
 
 @media (max-width: 920px) {
+  header img.site-logo { height: 42px; transform: scale(1.45); }
   .hero { grid-template-columns: 1fr; text-align: center; padding-top: 45px; }
   .hero-text h1 { font-size: 38px; }
   .hero-text p { margin: 0 auto 28px; }
@@ -763,30 +822,39 @@ footer {
 <body>
 
 <header>
-  <a href="#" class="brand-wrap"><img src="banner.webp" alt="APO STREAM"></a>
+  <a href="#" class="brand-wrap"><img src="banner.webp" alt="APO STREAM" class="site-logo"></a>
   <nav>
-    <a href="#ozellikler" data-tr="Özellikler" data-en="Features" data-de="Funktionen">Özellikler</a>
-    <a href="#gorseller" data-tr="Görseller" data-en="Screenshots" data-de="Galerie">Görseller</a>
-    <a href="#sss" data-tr="SSS" data-en="FAQ" data-de="FAQ">SSS</a>
-    <a href="#baglan" class="nav-connect" data-tr="Cihaz Bağla" data-en="Connect Device" data-de="Gerät verbinden">Cihaz Bağla</a>
-    <select id="langSelect" class="lang-select" onchange="changeLang(this.value)">
-      <option value="tr">🇹🇷 Türkçe</option>
-      <option value="en">🇺🇸 English</option>
-      <option value="de">🇩🇪 Deutsch</option>
-    </select>
+    <a href="#ozellikler" data-i18n="nav_features">Özellikler</a>
+    <a href="#gorseller" data-i18n="nav_gallery">Görseller</a>
+    <a href="#sss" data-i18n="nav_faq">SSS</a>
+    <a href="#baglan" class="nav-connect" data-i18n="nav_connect">Cihaz Bağla</a>
+
+    <div class="lang-dropdown" id="langDropdown">
+      <button type="button" class="lang-btn" onclick="toggleLangMenu(event)">
+        <img id="currentFlag" src="https://flagcdn.com/w40/tr.png" alt="TR">
+        <span id="currentLangLabel">Türkçe</span>
+        <span style="font-size:10px;opacity:0.7;">▼</span>
+      </button>
+      <div class="lang-menu" id="langMenu">
+        <div class="lang-option active" onclick="setLanguage('tr')"><img src="https://flagcdn.com/w40/tr.png" alt="TR"> Türkçe</div>
+        <div class="lang-option" onclick="setLanguage('de')"><img src="https://flagcdn.com/w40/de.png" alt="DE"> Deutsch</div>
+        <div class="lang-option" onclick="setLanguage('en')"><img src="https://flagcdn.com/w40/gb.png" alt="EN"> English</div>
+        <div class="lang-option" onclick="setLanguage('fr')"><img src="https://flagcdn.com/w40/fr.png" alt="FR"> Français</div>
+        <div class="lang-option" onclick="setLanguage('ar')"><img src="https://flagcdn.com/w40/sa.png" alt="AR"> العربية</div>
+        <div class="lang-option" onclick="setLanguage('ru')"><img src="https://flagcdn.com/w40/ru.png" alt="RU"> Русский</div>
+      </div>
+    </div>
   </nav>
 </header>
 
 <section class="hero">
   <div class="hero-text">
-    <div class="hero-pill"><span class="dot"></span> <span data-tr="GOOGLE TV & ANDROID TV İÇİN TASARLANDI" data-en="BUILT FOR GOOGLE TV & ANDROID TV" data-de="ENTWICKELT FÜR GOOGLE TV & ANDROID TV">GOOGLE TV & ANDROID TV İÇİN TASARLANDI</span></div>
-    <h1 data-tr="Oynatma listeniz, sinema kalitesinde." data-en="Your playlist, in cinema quality." data-de="Deine Playlist, in Kinoqualität.">Oynatma listeniz, sinema kalitesinde.</h1>
-    <p data-tr="APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteği, hızlı kategori filtreleme ve tek tıkla uzaktan cihaz kurulumu sunan yeni nesil medya oynatıcısıdır." data-en="APO STREAM IPTV PLAYER is a next-gen media player with Xtream Codes, M3U & EPG support, fast category filtering and one-click remote device setup." data-de="APO STREAM IPTV PLAYER ist ein moderner Media-Player mit Xtream Codes, M3U & EPG sowie schneller Fern-Einrichtung.">
-      APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteği, hızlı kategori filtreleme ve tek tıkla uzaktan cihaz kurulumu sunan yeni nesil medya oynatıcısıdır.
-    </p>
+    <div class="hero-pill"><span class="dot"></span> <span data-i18n="hero_pill">GOOGLE TV & ANDROID TV İÇİN TASARLANDI</span></div>
+    <h1 data-i18n="hero_title">Oynatma listeniz, sinema kalitesinde.</h1>
+    <p data-i18n="hero_desc">APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteği, hızlı kategori filtreleme ve tek tıkla uzaktan cihaz kurulumu sunan yeni nesil medya oynatıcısıdır.</p>
     <div class="hero-btns">
-      <a class="btn" href="#baglan" data-tr="⚡ LİSTE EKLE (MAC)" data-en="⚡ ADD PLAYLIST (MAC)" data-de="⚡ PLAYLIST HINZUFÜGEN">⚡ LİSTE EKLE (MAC)</a>
-      <a class="btn btn-outline" href="#indir" data-tr="APK İNDİR" data-en="DOWNLOAD APK" data-de="APK HERUNTERLADEN">APK İNDİR</a>
+      <a class="btn" href="#baglan" data-i18n="btn_add_list">⚡ LİSTE EKLE (MAC)</a>
+      <a class="btn btn-outline" href="#indir" data-i18n="btn_download">APK İNDİR</a>
     </div>
   </div>
   <div class="hero-showcase">
@@ -797,57 +865,55 @@ footer {
 <section class="section" id="baglan">
   <div class="wizard-wrapper">
     <div class="section-head" style="margin-bottom:28px;">
-      <div class="hero-pill" style="margin-bottom:10px;" data-tr="KUMANDAYLA YAZMAYA SON" data-en="NO MORE TYPING WITH REMOTE" data-de="KEIN TIPPEN MIT DER FERNBEDIENUNG">KUMANDAYLA YAZMAYA SON</div>
-      <h2 data-tr="Cihazınıza 1 dakikada bağlanın" data-en="Connect your device in 1 minute" data-de="Verbinde dein Gerät in 1 Minute">Cihazınıza 1 dakikada bağlanın</h2>
-      <p data-tr="TV ekranındaki APO STREAM MAC adresini girin, sunucunuzu bağlayın, istediğiniz kategorileri seçip tek tıkla gönderin." data-en="Enter your APO STREAM MAC address, connect your server, filter categories and send to your TV." data-de="Gib deine APO STREAM MAC-Adresse ein, wähle Kategorien und sende sie an deinen TV.">
-        TV ekranındaki APO STREAM MAC adresini girin, sunucunuzu bağlayın, istediğiniz kategorileri seçip tek tıkla gönderin.
-      </p>
+      <div class="hero-pill" style="margin-bottom:10px;" data-i18n="wiz_badge">KUMANDAYLA YAZMAYA SON</div>
+      <h2 data-i18n="wiz_title">Cihazınıza 1 dakikada bağlanın</h2>
+      <p data-i18n="wiz_desc">TV ekranındaki APO STREAM MAC adresini girin, sunucunuzu bağlayın, istediğiniz kategorileri seçip tek tıkla gönderin.</p>
       
       <div class="wizard-steps">
-        <div class="step-item active" id="stepInd1"><span class="step-num">1</span> <span data-tr="Playlist" data-en="Playlist" data-de="Playlist">Playlist</span></div>
+        <div class="step-item active" id="stepInd1"><span class="step-num">1</span> <span data-i18n="step_1">Playlist</span></div>
         <div style="color:var(--border);">—</div>
-        <div class="step-item" id="stepInd2"><span class="step-num">2</span> <span data-tr="Kategoriler" data-en="Categories" data-de="Kategorien">Kategoriler</span></div>
+        <div class="step-item" id="stepInd2"><span class="step-num">2</span> <span data-i18n="step_2">Kategoriler</span></div>
         <div style="color:var(--border);">—</div>
-        <div class="step-item" id="stepInd3"><span class="step-num">3</span> <span data-tr="Gönder" data-en="Send" data-de="Senden">Gönder</span></div>
+        <div class="step-item" id="stepInd3"><span class="step-num">3</span> <span data-i18n="step_3">Gönder</span></div>
       </div>
     </div>
 
     <!-- ADIM 1 -->
     <div class="connect-box" id="step1Box">
-      <label class="form-label" data-tr="Cihazın APO STREAM MAC adresi *" data-en="Device APO STREAM MAC address *" data-de="APO STREAM MAC-Adresse *">Cihazın APO STREAM MAC adresi *</label>
+      <label class="form-label" data-i18n="lbl_mac">Cihazın APO STREAM MAC adresi *</label>
       <div class="input-group">
         <input type="text" id="macAddress" class="form-input mac-input" placeholder="00:1A:E1:XX:XX:XX" maxlength="17" oninput="formatMac(this)">
-        <button type="button" class="input-action-btn" onclick="pasteMac()" data-tr="Yapıştır" data-en="Paste" data-de="Einfügen">Yapıştır</button>
+        <button type="button" class="input-action-btn" onclick="pasteMac()" data-i18n="btn_paste">Yapıştır</button>
       </div>
-      <p style="color:var(--muted);font-size:12px;margin-top:-12px;margin-bottom:20px;">Uygulamada görünür: Ayarlar > Hesaplar ve listeler.</p>
+      <p style="color:var(--muted);font-size:12px;margin-top:-12px;margin-bottom:20px;" data-i18n="mac_hint">Uygulamada görünür: Ayarlar > Hesaplar ve listeler.</p>
 
-      <label class="form-label" data-tr="Bağlantı Türü" data-en="Connection Type" data-de="Verbindungstyp">Bağlantı Türü</label>
+      <label class="form-label" data-i18n="lbl_conn_type">Bağlantı Türü</label>
       <div class="mode-tabs">
         <div class="mode-tab active" id="tabXtream" onclick="selectMode('xtream')">Xtream Codes</div>
         <div class="mode-tab" id="tabM3u" onclick="selectMode('m3u')">M3U Link</div>
       </div>
 
-      <label class="form-label" data-tr="Liste Adı (İsteğe Bağlı)" data-en="Playlist Name (Optional)" data-de="Name (Optional)">Liste Adı (İsteğe Bağlı)</label>
+      <label class="form-label" data-i18n="lbl_name">Liste Adı (İsteğe Bağlı)</label>
       <div class="input-group">
         <input type="text" id="playlistName" class="form-input" placeholder="Örn: Ev TV">
       </div>
 
       <div id="xtreamFields">
-        <label class="form-label" data-tr="Sunucu Adresi *" data-en="Server URL *" data-de="Server-Adresse *">Sunucu Adresi *</label>
+        <label class="form-label" data-i18n="lbl_host">Sunucu Adresi *</label>
         <div class="input-group">
           <input type="url" id="xtreamUrl" class="form-input" placeholder="http://sunucuadresi.com:8080">
         </div>
         <div class="row-2">
           <div>
-            <label class="form-label" data-tr="Kullanıcı Adı *" data-en="Username *" data-de="Benutzername *">Kullanıcı Adı *</label>
+            <label class="form-label" data-i18n="lbl_user">Kullanıcı Adı *</label>
             <div class="input-group">
-              <input type="text" id="xtreamUser" class="form-input" placeholder="Kullanıcı adı">
+              <input type="text" id="xtreamUser" class="form-input" placeholder="Username">
             </div>
           </div>
           <div>
-            <label class="form-label" data-tr="Şifre *" data-en="Password *" data-de="Passwort *">Şifre *</label>
+            <label class="form-label" data-i18n="lbl_pass">Şifre *</label>
             <div class="input-group">
-              <input type="password" id="xtreamPass" class="form-input" style="padding-right:55px;" placeholder="Şifre">
+              <input type="password" id="xtreamPass" class="form-input" style="padding-right:55px;" placeholder="Password">
               <button type="button" class="input-action-btn" onclick="togglePassVisibility()">👁</button>
             </div>
           </div>
@@ -855,74 +921,65 @@ footer {
       </div>
 
       <div id="m3uFields" style="display:none;">
-        <label class="form-label" data-tr="M3U Bağlantısı (http://...) *" data-en="M3U URL (http://...) *" data-de="M3U-Link *">M3U Bağlantısı (http://...) *</label>
+        <label class="form-label" data-i18n="lbl_m3u">M3U Bağlantısı (http://...) *</label>
         <div class="input-group">
           <input type="url" id="m3uUrl" class="form-input" placeholder="http://sunucuadresi.com/get.php?username=...">
         </div>
       </div>
 
-      <button type="button" id="nextBtn" class="submit-btn" onclick="goToCategoriesStep()" data-tr="Devam →" data-en="Continue →" data-de="Weiter →">Devam →</button>
+      <button type="button" id="nextBtn" class="submit-btn" onclick="goToCategoriesStep()" data-i18n="btn_next">Devam →</button>
       <div id="step1Status" class="status-msg"></div>
     </div>
 
     <!-- ADIM 2 -->
     <div class="cat-panel" id="step2Box" style="display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div>
-          <h3 style="font-size:22px;font-weight:800;margin-bottom:4px;" data-tr="Kategorileri Özelleştir" data-en="Customize Categories" data-de="Kategorien anpassen">Kategorileri Özelleştir</h3>
-          <p style="color:var(--muted);font-size:13px;" data-tr="Yalnızca işaretli kategoriler TV'de görünür. İstediğiniz zaman uygulama ayarlarından değiştirebilirsiniz." data-en="Only checked categories appear on your TV. You can change this anytime in app settings." data-de="Nur ausgewählte Kategorien erscheinen auf dem TV.">
-            Yalnızca işaretli kategoriler TV'de görünür. İstediğiniz zaman uygulama ayarlarından değiştirebilirsiniz.
-          </p>
-        </div>
-      </div>
+      <h3 style="font-size:22px;font-weight:800;margin-bottom:4px;" data-i18n="cat_title">Kategorileri Özelleştir</h3>
+      <p style="color:var(--muted);font-size:13px;" data-i18n="cat_desc">Yalnızca işaretli kategoriler TV'de görünür. İstediğiniz zaman uygulama ayarlarından değiştirebilirsiniz.</p>
 
       <div class="cat-columns">
-        <!-- Canlı TV -->
         <div class="cat-col">
           <div class="cat-col-head">
-            <span class="cat-col-title">📺 Canlı TV</span>
+            <span class="cat-col-title" data-i18n="col_live">📺 Canlı TV</span>
             <span class="cat-count" id="countLive">0 / 0</span>
           </div>
-          <input type="text" class="cat-search" placeholder="Kategori ara..." oninput="filterColumn('live', this.value)">
+          <input type="text" class="cat-search" placeholder="🔍 ..." oninput="filterColumn('live', this.value)">
           <label class="select-all-row">
             <input type="checkbox" id="allLive" checked onchange="toggleAllInCol('live', this.checked)">
-            <span>Tümünü seç</span>
+            <span data-i18n="select_all">Tümünü seç</span>
           </label>
           <div class="cat-scroll" id="listLive"></div>
         </div>
 
-        <!-- Filmler -->
         <div class="cat-col">
           <div class="cat-col-head">
-            <span class="cat-col-title">🎬 Filmler</span>
+            <span class="cat-col-title" data-i18n="col_movies">🎬 Filmler</span>
             <span class="cat-count" id="countMovies">0 / 0</span>
           </div>
-          <input type="text" class="cat-search" placeholder="Kategori ara..." oninput="filterColumn('movies', this.value)">
+          <input type="text" class="cat-search" placeholder="🔍 ..." oninput="filterColumn('movies', this.value)">
           <label class="select-all-row">
             <input type="checkbox" id="allMovies" checked onchange="toggleAllInCol('movies', this.checked)">
-            <span>Tümünü seç</span>
+            <span data-i18n="select_all">Tümünü seç</span>
           </label>
           <div class="cat-scroll" id="listMovies"></div>
         </div>
 
-        <!-- Diziler -->
         <div class="cat-col">
           <div class="cat-col-head">
-            <span class="cat-col-title">📚 Diziler</span>
+            <span class="cat-col-title" data-i18n="col_series">📚 Diziler</span>
             <span class="cat-count" id="countSeries">0 / 0</span>
           </div>
-          <input type="text" class="cat-search" placeholder="Kategori ara..." oninput="filterColumn('series', this.value)">
+          <input type="text" class="cat-search" placeholder="🔍 ..." oninput="filterColumn('series', this.value)">
           <label class="select-all-row">
             <input type="checkbox" id="allSeries" checked onchange="toggleAllInCol('series', this.checked)">
-            <span>Tümünü seç</span>
+            <span data-i18n="select_all">Tümünü seç</span>
           </label>
           <div class="cat-scroll" id="listSeries"></div>
         </div>
       </div>
 
       <div class="cat-actions">
-        <button type="button" class="secondary-btn" onclick="backToStep1()">← Düzenle</button>
-        <button type="button" id="sendFinalBtn" class="submit-btn" onclick="sendFinalToDevice()">Cihaza gönder</button>
+        <button type="button" class="secondary-btn" onclick="backToStep1()" data-i18n="btn_back">← Düzenle</button>
+        <button type="button" id="sendFinalBtn" class="submit-btn" onclick="sendFinalToDevice()" data-i18n="btn_send">Cihaza gönder</button>
       </div>
       <div id="step2Status" class="status-msg"></div>
     </div>
@@ -931,23 +988,23 @@ footer {
 
 <section class="section" id="ozellikler">
   <div class="section-head">
-    <h2>Neden APO STREAM?</h2>
-    <p>Büyük ekranlar ve TV kumandaları için sıfırdan tasarlanmış yüksek performanslı deneyim.</p>
+    <h2 data-i18n="feat_title">Neden APO STREAM?</h2>
+    <p data-i18n="feat_sub">Büyük ekranlar ve TV kumandaları için sıfırdan tasarlanmış yüksek performanslı deneyim.</p>
   </div>
   <div class="cards">
-    <div class="card"><div class="card-icon">⚡</div><h3>Anında Kanal Geçişi</h3><p>Donanım hızlandırmalı oynatıcı motoru ile canlı yayınlarda sıfır bekleme.</p></div>
-    <div class="card"><div class="card-icon">🎬</div><h3>Sinema & Dizi Arşivi</h3><p>IMDb puanları, sezon/bölüm takibi ve kaldığınız yerden devam etme özelliği.</p></div>
-    <div class="card"><div class="card-icon">🎯</div><h3>Akıllı Kategori Filtresi</h3><p>İstemediğiniz ülke veya içerik gruplarını web panelinden tek tıkla gizleyin.</p></div>
-    <div class="card"><div class="card-icon">📺</div><h3>Çoklu Ekran (Multi-Screen)</h3><p>Aynı anda birden fazla canlı maçı veya yayını bölünmüş ekranda takip edin.</p></div>
-    <div class="card"><div class="card-icon">🕒</div><h3>Canlı TV Rehberi (EPG)</h3><p>Anlık ve sonraki program akışlarını ilerleme çubuğu ile takip edin.</p></div>
-    <div class="card"><div class="card-icon">🔒</div><h3>Gizlilik & Güvenlik</h3><p>Oynatma listeleriniz yalnızca kendi cihazınızda saklanır ve güvenle şifrelenir.</p></div>
+    <div class="card"><div class="card-icon">⚡</div><h3 data-i18n="f1_t">Anında Kanal Geçişi</h3><p data-i18n="f1_d">Donanım hızlandırmalı oynatıcı motoru ile canlı yayınlarda sıfır bekleme.</p></div>
+    <div class="card"><div class="card-icon">🎬</div><h3 data-i18n="f2_t">Sinema & Dizi Arşivi</h3><p data-i18n="f2_d">IMDb puanları, sezon/bölüm takibi ve kaldığınız yerden devam etme özelliği.</p></div>
+    <div class="card"><div class="card-icon">🎯</div><h3 data-i18n="f3_t">Akıllı Kategori Filtresi</h3><p data-i18n="f3_d">İstemediğiniz ülke veya içerik gruplarını web panelinden tek tıkla gizleyin.</p></div>
+    <div class="card"><div class="card-icon">📺</div><h3 data-i18n="f4_t">Çoklu Ekran (Multi-Screen)</h3><p data-i18n="f4_d">Aynı anda birden fazla canlı maçı veya yayını bölünmüş ekranda takip edin.</p></div>
+    <div class="card"><div class="card-icon">🕒</div><h3 data-i18n="f5_t">Canlı TV Rehberi (EPG)</h3><p data-i18n="f5_d">Anlık ve sonraki program akışlarını ilerleme çubuğu ile takip edin.</p></div>
+    <div class="card"><div class="card-icon">🔒</div><h3 data-i18n="f6_t">Gizlilik & Güvenlik</h3><p data-i18n="f6_d">Oynatma listeleriniz yalnızca kendi cihazınızda saklanır ve güvenle şifrelenir.</p></div>
   </div>
 </section>
 
 <section class="section" id="gorseller">
   <div class="section-head">
-    <h2>Uygulama Arayüzü</h2>
-    <p>Büyütmek için görsellerin üzerine tıklayın.</p>
+    <h2 data-i18n="gal_title">Uygulama Arayüzü</h2>
+    <p data-i18n="gal_sub">Büyütmek için görsellerin üzerine tıklayın.</p>
   </div>
   <div class="gallery">
     <div class="gallery-item" onclick="openLightbox('anasayfa.png')"><img src="anasayfa.png" alt="Ana Sayfa"></div>
@@ -965,20 +1022,20 @@ footer {
 
 <section class="section" id="sss">
   <div class="section-head">
-    <h2>Sıkça Sorulan Sorular</h2>
+    <h2 data-i18n="faq_title">Sıkça Sorulan Sorular</h2>
   </div>
   <div class="faq-box">
     <div class="faq-item">
-      <h4>1. APO STREAM MAC adresimi nerede bulabilirim?</h4>
-      <p>APO STREAM uygulamasını TV veya Android cihazınızda açtığınızda Ayarlar > Hesaplar ve listeler bölümünde cihazınıza özel oluşturulan sanal MAC adresiniz görünür.</p>
+      <h4 data-i18n="q1_t">1. APO STREAM MAC adresimi nerede bulabilirim?</h4>
+      <p data-i18n="q1_d">APO STREAM uygulamasını TV veya Android cihazınızda açtığınızda Ayarlar > Hesaplar ve listeler bölümünde cihazınıza özel oluşturulan sanal MAC adresiniz görünür.</p>
     </div>
     <div class="faq-item">
-      <h4>2. Bilgileri gönderdikten sonra TV'de ne yapmalıyım?</h4>
-      <p>Siteden "Cihaza gönder" butonuna bastıktan 1-2 saniye sonra TV ekranında onay penceresi açılır. Kumandadan "ONAYLA VE YÜKLE" tuşuna basmanız yeterlidir.</p>
+      <h4 data-i18n="q2_t">2. Bilgileri gönderdikten sonra TV'de ne yapmalıyım?</h4>
+      <p data-i18n="q2_d">Siteden "Cihaza gönder" butonuna bastıktan 1-2 saniye sonra TV ekranında onay penceresi açılır. Kumandadan "ONAYLA VE YÜKLE" tuşuna basmanız yeterlidir.</p>
     </div>
     <div class="faq-item">
-      <h4>3. Uygulama içinde hazır kanal veya abonelik satışı var mı?</h4>
-      <p>Hayır. APO STREAM yalnızca bir medya oynatıcıdır. Herhangi bir yayın sağlamaz; yalnızca kendi yasal M3U veya Xtream Codes listenizi oynatmanızı sağlar.</p>
+      <h4 data-i18n="q3_t">3. Uygulama içinde hazır kanal veya abonelik satışı var mı?</h4>
+      <p data-i18n="q3_d">Hayır. APO STREAM yalnızca bir medya oynatıcıdır. Herhangi bir yayın sağlamaz; yalnızca kendi yasal M3U veya Xtream Codes listenizi oynatmanızı sağlar.</p>
     </div>
   </div>
 </section>
@@ -986,13 +1043,13 @@ footer {
 <section class="section" id="indir" style="padding-top:20px;">
   <div class="download-box">
     <h2 style="font-size:34px;font-weight:800;margin-bottom:14px;">APO STREAM IPTV PLAYER</h2>
-    <p style="color:#cbd5e1;font-size:16px;margin-bottom:28px;">Google TV, Android TV, Fire TV ve Android 7.0+ cihazlarla tam uyumlu.</p>
-    <a class="btn" href="#">⬇ APK İNDİR (v1.0)</a>
+    <p style="color:#cbd5e1;font-size:16px;margin-bottom:28px;" data-i18n="dl_desc">Google TV, Android TV, Fire TV ve Android 7.0+ cihazlarla tam uyumlu.</p>
+    <a class="btn" href="#" data-i18n="dl_btn">⬇ APK İNDİR (v1.0)</a>
   </div>
 </section>
 
 <footer>
-  © 2026 APO STREAM IPTV PLAYER • Tüm Hakları Saklıdır.<br>
+  © 2026 APO STREAM IPTV PLAYER • <span data-i18n="rights">Tüm Hakları Saklıdır.</span><br>
   Xtream Codes • M3U • EPG • Google TV • Android TV • Fire TV
 </footer>
 
@@ -1000,15 +1057,271 @@ footer {
 const SUPABASE_URL = 'https://lbrzdejeujvyeyutuwrw.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_enE2PMS8aVyG__yPWEZ4Fg_DM3sfoet';
 
+const LANG_META = {
+  tr: { label: 'Türkçe', flag: 'https://flagcdn.com/w40/tr.png' },
+  de: { label: 'Deutsch', flag: 'https://flagcdn.com/w40/de.png' },
+  en: { label: 'English', flag: 'https://flagcdn.com/w40/gb.png' },
+  fr: { label: 'Français', flag: 'https://flagcdn.com/w40/fr.png' },
+  ar: { label: 'العربية', flag: 'https://flagcdn.com/w40/sa.png' },
+  ru: { label: 'Русский', flag: 'https://flagcdn.com/w40/ru.png' }
+};
+
+const TRANSLATIONS = {
+  tr: {
+    nav_features: 'Özellikler', nav_gallery: 'Görseller', nav_faq: 'SSS', nav_connect: 'Cihaz Bağla',
+    hero_pill: 'GOOGLE TV & ANDROID TV İÇİN TASARLANDI',
+    hero_title: 'Oynatma listeniz, sinema kalitesinde.',
+    hero_desc: 'APO STREAM IPTV PLAYER; Xtream Codes, M3U ve EPG desteği, hızlı kategori filtreleme ve tek tıkla uzaktan cihaz kurulumu sunan yeni nesil medya oynatıcısıdır.',
+    btn_add_list: '⚡ LİSTE EKLE (MAC)', btn_download: 'APK İNDİR',
+    wiz_badge: 'KUMANDAYLA YAZMAYA SON', wiz_title: 'Cihazınıza 1 dakikada bağlanın',
+    wiz_desc: 'TV ekranındaki APO STREAM MAC adresini girin, sunucunuzu bağlayın, istediğiniz kategorileri seçip tek tıkla gönderin.',
+    step_1: 'Playlist', step_2: 'Kategoriler', step_3: 'Gönder',
+    lbl_mac: 'Cihazın APO STREAM MAC adresi *', btn_paste: 'Yapıştır',
+    mac_hint: 'Uygulamada görünür: Ayarlar > Hesaplar ve listeler.',
+    lbl_conn_type: 'Bağlantı Türü', lbl_name: 'Liste Adı (İsteğe Bağlı)',
+    lbl_host: 'Sunucu Adresi *', lbl_user: 'Kullanıcı Adı *', lbl_pass: 'Şifre *',
+    lbl_m3u: 'M3U Bağlantısı (http://...) *', btn_next: 'Devam →',
+    cat_title: 'Kategorileri Özelleştir',
+    cat_desc: 'Yalnızca işaretli kategoriler TV\'de görünür. İstediğiniz zaman uygulama ayarlarından değiştirebilirsiniz.',
+    col_live: '📺 Canlı TV', col_movies: '🎬 Filmler', col_series: '📚 Diziler',
+    select_all: 'Tümünü seç', btn_back: '← Düzenle', btn_send: 'Cihaza gönder',
+    feat_title: 'Neden APO STREAM?', feat_sub: 'Büyük ekranlar ve TV kumandaları için sıfırdan tasarlanmış yüksek performanslı deneyim.',
+    f1_t: 'Anında Kanal Geçişi', f1_d: 'Donanım hızlandırmalı oynatıcı motoru ile canlı yayınlarda sıfır bekleme.',
+    f2_t: 'Sinema & Dizi Arşivi', f2_d: 'IMDb puanları, sezon/bölüm takibi ve kaldığınız yerden devam etme özelliği.',
+    f3_t: 'Akıllı Kategori Filtresi', f3_d: 'İstemediğiniz ülke veya içerik gruplarını web panelinden tek tıkla gizleyin.',
+    f4_t: 'Çoklu Ekran (Multi-Screen)', f4_d: 'Aynı anda birden fazla canlı maçı veya yayını bölünmüş ekranda takip edin.',
+    f5_t: 'Canlı TV Rehberi (EPG)', f5_d: 'Anlık ve sonraki program akışlarını ilerleme çubuğu ile takip edin.',
+    f6_t: 'Gizlilik & Güvenlik', f6_d: 'Oynatma listeleriniz yalnızca kendi cihazınızda saklanır ve güvenle şifrelenir.',
+    gal_title: 'Uygulama Arayüzü', gal_sub: 'Büyütmek için görsellerin üzerine tıklayın.',
+    faq_title: 'Sıkça Sorulan Sorular',
+    q1_t: '1. APO STREAM MAC adresimi nerede bulabilirim?',
+    q1_d: 'APO STREAM uygulamasını TV veya Android cihazınızda açtığınızda Ayarlar > Hesaplar ve listeler bölümünde cihazınıza özel oluşturulan sanal MAC adresiniz görünür.',
+    q2_t: '2. Bilgileri gönderdikten sonra TV\'de ne yapmalıyım?',
+    q2_d: 'Siteden "Cihaza gönder" butonuna bastıktan 1-2 saniye sonra TV ekranında onay penceresi açılır. Kumandadan "ONAYLA VE YÜKLE" tuşuna basmanız yeterlidir.',
+    q3_t: '3. Uygulama içinde hazır kanal veya abonelik satışı var mı?',
+    q3_d: 'Hayır. APO STREAM yalnızca bir medya oynatıcıdır. Herhangi bir yayın sağlamaz; yalnızca kendi yasal M3U veya Xtream Codes listenizi oynatmanızı sağlar.',
+    dl_desc: 'Google TV, Android TV, Fire TV ve Android 7.0+ cihazlarla tam uyumlu.',
+    dl_btn: '⬇ APK İNDİR (v1.0)', rights: 'Tüm Hakları Saklıdır.'
+  },
+  de: {
+    nav_features: 'Funktionen', nav_gallery: 'Galerie', nav_faq: 'FAQ', nav_connect: 'Gerät verbinden',
+    hero_pill: 'ENTWICKELT FÜR GOOGLE TV & ANDROID TV',
+    hero_title: 'Deine Playlist, in Kinoqualität.',
+    hero_desc: 'APO STREAM IPTV PLAYER ist ein moderner Media-Player mit Xtream Codes, M3U & EPG, schneller Kategorienfilterung und 1-Klick-Fernkonfiguration.',
+    btn_add_list: '⚡ PLAYLIST HINZUFÜGEN', btn_download: 'APK HERUNTERLADEN',
+    wiz_badge: 'KEIN TIPPEN MIT DER FERNBEDIENUNG', wiz_title: 'Verbinde dein Gerät in 1 Minute',
+    wiz_desc: 'Gib deine APO STREAM MAC-Adresse ein, verbinde deinen Server, wähle deine Kategorien und sende sie an deinen TV.',
+    step_1: 'Playlist', step_2: 'Kategorien', step_3: 'Senden',
+    lbl_mac: 'APO STREAM MAC-Adresse des Geräts *', btn_paste: 'Einfügen',
+    mac_hint: 'Sichtbar in der App unter: Einstellungen > Konten und Listen.',
+    lbl_conn_type: 'Verbindungstyp', lbl_name: 'Playlist-Name (Optional)',
+    lbl_host: 'Server-Adresse *', lbl_user: 'Benutzername *', lbl_pass: 'Passwort *',
+    lbl_m3u: 'M3U-Link (http://...) *', btn_next: 'Weiter →',
+    cat_title: 'Kategorien anpassen',
+    cat_desc: 'Nur ausgewählte Kategorien erscheinen auf dem TV. Jederzeit in den App-Einstellungen änderbar.',
+    col_live: '📺 Live-TV', col_movies: '🎬 Filme', col_series: '📚 Serien',
+    select_all: 'Alle auswählen', btn_back: '← Bearbeiten', btn_send: 'An Gerät senden',
+    feat_title: 'Warum APO STREAM?', feat_sub: 'Hochleistungs-Erlebnis, speziell für große Bildschirme und TV-Fernbedienungen entwickelt.',
+    f1_t: 'Sofortiges Umschalten', f1_d: 'Hardwarebeschleunigter Player-Engine für verzögerungsfreie Live-Streams.',
+    f2_t: 'Kino- & Serienarchiv', f2_d: 'IMDb-Bewertungen, Staffel-/Episodenverfolgung und Weiterschauen-Funktion.',
+    f3_t: 'Intelligenter Filter', f3_d: 'Blende unerwünschte Länder oder Gruppen mit einem Klick im Web-Panel aus.',
+    f4_t: 'Multi-Screen', f4_d: 'Verfolge mehrere Live-Spiele oder Sender gleichzeitig im geteilten Bildschirm.',
+    f5_t: 'TV-Programmführer (EPG)', f5_d: 'Aktuelle und kommende Sendungen mit Fortschrittsbalken im Blick behalten.',
+    f6_t: 'Datenschutz & Sicherheit', f6_d: 'Deine Playlists werden sicher verschlüsselt und nur auf deinem Gerät gespeichert.',
+    gal_title: 'App-Oberfläche', gal_sub: 'Klicke auf ein Bild, um es zu vergrößern.',
+    faq_title: 'Häufig gestellte Fragen',
+    q1_t: '1. Wo finde ich meine APO STREAM MAC-Adresse?',
+    q1_d: 'Öffne APO STREAM auf deinem TV oder Android-Gerät unter Einstellungen > Konten und Listen.',
+    q2_t: '2. Was muss ich nach dem Senden auf dem TV tun?',
+    q2_d: '1–2 Sekunden nach dem Klick auf "An Gerät senden" erscheint auf dem TV ein Bestätigungsfenster. Klicke dort auf Bestätigen.',
+    q3_t: '3. Enthält die App fertige Sender oder Abonnements?',
+    q3_d: 'Nein. APO STREAM ist ein reiner Media-Player und stellt keine eigenen Inhalte oder Streams bereit.',
+    dl_desc: 'Vollständig kompatibel mit Google TV, Android TV, Fire TV und Android 7.0+.',
+    dl_btn: '⬇ APK HERUNTERLADEN (v1.0)', rights: 'Alle Rechte vorbehalten.'
+  },
+  en: {
+    nav_features: 'Features', nav_gallery: 'Screenshots', nav_faq: 'FAQ', nav_connect: 'Connect Device',
+    hero_pill: 'BUILT FOR GOOGLE TV & ANDROID TV',
+    hero_title: 'Your playlist, in cinema quality.',
+    hero_desc: 'APO STREAM IPTV PLAYER is a next-gen media player featuring Xtream Codes, M3U & EPG support, fast category filtering, and one-click remote setup.',
+    btn_add_list: '⚡ ADD PLAYLIST (MAC)', btn_download: 'DOWNLOAD APK',
+    wiz_badge: 'NO MORE TYPING WITH REMOTE', wiz_title: 'Connect your device in 1 minute',
+    wiz_desc: 'Enter your APO STREAM MAC address, connect your server, choose your categories, and send to your TV.',
+    step_1: 'Playlist', step_2: 'Categories', step_3: 'Send',
+    lbl_mac: 'Device APO STREAM MAC address *', btn_paste: 'Paste',
+    mac_hint: 'Visible in app under: Settings > Accounts and lists.',
+    lbl_conn_type: 'Connection Type', lbl_name: 'Playlist Name (Optional)',
+    lbl_host: 'Server URL *', lbl_user: 'Username *', lbl_pass: 'Password *',
+    lbl_m3u: 'M3U URL (http://...) *', btn_next: 'Continue →',
+    cat_title: 'Customize Categories',
+    cat_desc: 'Only checked categories appear on your TV. You can change this anytime in app settings.',
+    col_live: '📺 Live TV', col_movies: '🎬 Movies', col_series: '📚 Series',
+    select_all: 'Select all', btn_back: '← Edit', btn_send: 'Send to device',
+    feat_title: 'Why APO STREAM?', feat_sub: 'High-performance experience crafted from scratch for big screens and TV remotes.',
+    f1_t: 'Instant Zapping', f1_d: 'Hardware-accelerated playback engine for zero-delay live channel switching.',
+    f2_t: 'Movies & Series Vault', f2_d: 'IMDb ratings, season/episode tracking, and resume playback support.',
+    f3_t: 'Smart Category Filter', f3_d: 'Hide unwanted countries or content groups with a single click from the web.',
+    f4_t: 'Multi-Screen View', f4_d: 'Watch multiple live matches or channels simultaneously in split screen.',
+    f5_t: 'Live TV Guide (EPG)', f5_d: 'Track current and upcoming programs with real-time progress bars.',
+    f6_t: 'Privacy & Security', f6_d: 'Your playlists are encrypted and stored safely on your own device.',
+    gal_title: 'App Interface', gal_sub: 'Click on any screenshot to enlarge.',
+    faq_title: 'Frequently Asked Questions',
+    q1_t: '1. Where can I find my APO STREAM MAC address?',
+    q1_d: 'Open APO STREAM on your TV or Android device and go to Settings > Accounts and lists.',
+    q2_t: '2. What should I do on my TV after sending?',
+    q2_d: 'A confirmation popup will appear on your TV within 1–2 seconds. Simply select Confirm & Load.',
+    q3_t: '3. Does the app include built-in channels or subscriptions?',
+    q3_d: 'No. APO STREAM is strictly a media player and does not provide any streams or content.',
+    dl_desc: 'Fully compatible with Google TV, Android TV, Fire TV and Android 7.0+ devices.',
+    dl_btn: '⬇ DOWNLOAD APK (v1.0)', rights: 'All Rights Reserved.'
+  },
+  fr: {
+    nav_features: 'Fonctionnalités', nav_gallery: 'Galerie', nav_faq: 'FAQ', nav_connect: 'Connecter',
+    hero_pill: 'CONÇU POUR GOOGLE TV & ANDROID TV',
+    hero_title: 'Votre playlist, en qualité cinéma.',
+    hero_desc: 'APO STREAM IPTV PLAYER est un lecteur multimédia nouvelle génération avec support Xtream Codes, M3U, EPG et configuration à distance en un clic.',
+    btn_add_list: '⚡ AJOUTER PLAYLIST (MAC)', btn_download: 'TÉLÉCHARGER APK',
+    wiz_badge: 'FINI LA SAISIE À LA TÉLÉCOMMANDE', wiz_title: 'Connectez votre appareil en 1 minute',
+    wiz_desc: 'Entrez votre adresse MAC APO STREAM, connectez votre serveur, choisissez vos catégories et envoyez sur votre TV.',
+    step_1: 'Playlist', step_2: 'Catégories', step_3: 'Envoyer',
+    lbl_mac: 'Adresse MAC APO STREAM *', btn_paste: 'Coller',
+    mac_hint: 'Visible dans l\'app : Paramètres > Comptes et listes.',
+    lbl_conn_type: 'Type de connexion', lbl_name: 'Nom (Optionnel)',
+    lbl_host: 'Adresse du serveur *', lbl_user: 'Nom d\'utilisateur *', lbl_pass: 'Mot de passe *',
+    lbl_m3u: 'Lien M3U (http://...) *', btn_next: 'Continuer →',
+    cat_title: 'Personnaliser les catégories',
+    cat_desc: 'Seules les catégories cochées s\'affichent sur votre TV. Modifiable à tout moment dans les paramètres.',
+    col_live: '📺 TV en direct', col_movies: '🎬 Films', col_series: '📚 Séries',
+    select_all: 'Tout sélectionner', btn_back: '← Modifier', btn_send: 'Envoyer à l\'appareil',
+    feat_title: 'Pourquoi APO STREAM ?', feat_sub: 'Une expérience haute performance conçue pour les grands écrans et télécommandes TV.',
+    f1_t: 'Zapping Instantané', f1_d: 'Moteur de lecture accéléré matériellement pour un changement de chaîne sans latence.',
+    f2_t: 'Catalogue Films & Séries', f2_d: 'Notes IMDb, suivi des saisons/épisodes et reprise de lecture.',
+    f3_t: 'Filtre Intelligent', f3_d: 'Masquez les pays ou groupes indésirables en un clic depuis le web.',
+    f4_t: 'Multi-Écran', f4_d: 'Regardez plusieurs matchs ou chaînes en même temps sur écran partagé.',
+    f5_t: 'Guide TV (EPG)', f5_d: 'Suivez les programmes en cours et à venir avec barre de progression.',
+    f6_t: 'Confidentialité & Sécurité', f6_d: 'Vos playlists sont chiffrées et stockées uniquement sur votre appareil.',
+    gal_title: 'Interface de l\'application', gal_sub: 'Cliquez sur une image pour l\'agrandir.',
+    faq_title: 'Questions Fréquentes',
+    q1_t: '1. Où trouver mon adresse MAC APO STREAM ?',
+    q1_d: 'Ouvrez APO STREAM sur votre TV dans Paramètres > Comptes et listes.',
+    q2_t: '2. Que faire sur la TV après l\'envoi ?',
+    q2_d: 'Une fenêtre de confirmation apparaît sur la TV en 1 à 2 secondes. Validez simplement.',
+    q3_t: '3. L\'application fournit-elle des chaînes ou abonnements ?',
+    q3_d: 'Non. APO STREAM est uniquement un lecteur multimédia et ne fournit aucun flux.',
+    dl_desc: 'Compatible avec Google TV, Android TV, Fire TV et Android 7.0+.',
+    dl_btn: '⬇ TÉLÉCHARGER APK (v1.0)', rights: 'Tous droits réservés.'
+  },
+  ar: {
+    nav_features: 'المميزات', nav_gallery: 'الصور', nav_faq: 'الأسئلة الشائعة', nav_connect: 'ربط الجهاز',
+    hero_pill: 'مصمم لأجهزة GOOGLE TV و ANDROID TV',
+    hero_title: 'قائمة التشغيل الخاصة بك، بجودة السينما.',
+    hero_desc: 'مشغل APO STREAM IPTV هو مشغل وسائط متطور يدعم Xtream Codes و M3U و EPG مع تصفية سريعة للأقسام وإعداد عن بُعد بنقرة واحدة.',
+    btn_add_list: '⚡ إضافة قائمة (MAC)', btn_download: 'تحميل APK',
+    wiz_badge: 'وداعاً للكتابة بالريموت', wiz_title: 'اربط جهازك خلال دقيقة واحدة',
+    wiz_desc: 'أدخل عنوان MAC الخاص بتطبيق APO STREAM، اربط السيرفر، اختر الأقسام المفضلة وأرسلها إلى التلفاز.',
+    step_1: 'القائمة', step_2: 'الأقسام', step_3: 'إرسال',
+    lbl_mac: 'عنوان MAC للجهاز *', btn_paste: 'لصق',
+    mac_hint: 'يظهر في التطبيق: الإعدادات > الحسابات والقوائم.',
+    lbl_conn_type: 'نوع الاتصال', lbl_name: 'اسم القائمة (اختياري)',
+    lbl_host: 'رابط السيرفر *', lbl_user: 'اسم المستخدم *', lbl_pass: 'كلمة المرور *',
+    lbl_m3u: 'رابط M3U *', btn_next: 'متابعة ←',
+    cat_title: 'تخصيص الأقسام',
+    cat_desc: 'الأقسام المحددة فقط ستظهر على التلفاز. يمكنك تعديلها في أي وقت من إعدادات التطبيق.',
+    col_live: '📺 بث مباشر', col_movies: '🎬 أفلام', col_series: '📚 مسلسلات',
+    select_all: 'تحديد الكل', btn_back: 'تعديل →', btn_send: 'إرسال إلى الجهاز',
+    feat_title: 'لماذا APO STREAM؟', feat_sub: 'تجربة فائقة السرعة مصممة خصيصاً للشاشات الكبيرة وأجهزة التحكم.',
+    f1_t: 'تنقل فوري بين القنوات', f1_d: 'محرك تشغيل مدعوم بالأجهزة لتبديل القنوات بدون أي تأخير.',
+    f2_t: 'مكتبة الأفلام والمسلسلات', f2_d: 'تقييمات IMDb وتتبع المواسم والحلقات واستكمال المشاهدة.',
+    f3_t: 'تصفية ذكية للأقسام', f3_d: 'أخفِ الدول أو الأقسام غير المرغوب فيها بنقرة واحدة من الموقع.',
+    f4_t: 'شاشة متعددة', f4_d: 'شاهد عدة مباريات أو قنوات في نفس الوقت بتقسيم الشاشة.',
+    f5_t: 'دليل البرامج (EPG)', f5_d: 'تابع البرامج الحالية والقادمة مع شريط التقدم المباشر.',
+    f6_t: 'الخصوصية والأمان', f6_d: 'يتم تشفير قوائمك وحفظها بأمان على جهازك فقط.',
+    gal_title: 'واجهة التطبيق', gal_sub: 'انقر على أي صورة لتكبيرها.',
+    faq_title: 'الأسئلة الشائعة',
+    q1_t: '1. أين أجد عنوان MAC الخاص بي؟',
+    q1_d: 'افتح تطبيق APO STREAM على التلفاز وانتقل إلى الإعدادات > الحسابات والقوائم.',
+    q2_t: '2. ماذا أفعل على التلفاز بعد الإرسال؟',
+    q2_d: 'ستظهر نافذة تأكيد على شاشة التلفاز خلال ثانيتين، اضغط على تأكيد وتحميل.',
+    q3_t: '3. هل يحتوي التطبيق على قنوات جاهزة؟',
+    q3_d: 'لا، APO STREAM هو مشغل وسائط فقط ولا يوفر أي اشتراكات أو قنوات.',
+    dl_desc: 'متوافق بالكامل مع Google TV و Android TV و Fire TV وأجهزة أندرويد.',
+    dl_btn: '⬇ تحميل APK (v1.0)', rights: 'جميع الحقوق محفوظة.'
+  },
+  ru: {
+    nav_features: 'Функции', nav_gallery: 'Скриншоты', nav_faq: 'FAQ', nav_connect: 'Подключить',
+    hero_pill: 'СОЗДАНО ДЛЯ GOOGLE TV И ANDROID TV',
+    hero_title: 'Ваш плейлист в качестве кинотеатра.',
+    hero_desc: 'APO STREAM IPTV PLAYER — современный медиаплеер с поддержкой Xtream Codes, M3U, EPG, быстрой фильтрацией категорий и удалённой настройкой в один клик.',
+    btn_add_list: '⚡ ДОБАВИТЬ ПЛЕЙЛИСТ', btn_download: 'СКАЧАТЬ APK',
+    wiz_badge: 'БЕЗ ВВОДА С ПУЛЬТА', wiz_title: 'Подключите устройство за 1 минуту',
+    wiz_desc: 'Введите MAC-адрес APO STREAM, укажите сервер, выберите нужные категории и отправьте на ТВ.',
+    step_1: 'Плейлист', step_2: 'Категории', step_3: 'Отправить',
+    lbl_mac: 'MAC-адрес устройства APO STREAM *', btn_paste: 'Вставить',
+    mac_hint: 'Отображается в приложении: Настройки > Аккаунты и списки.',
+    lbl_conn_type: 'Тип подключения', lbl_name: 'Название (необязательно)',
+    lbl_host: 'Адрес сервера *', lbl_user: 'Имя пользователя *', lbl_pass: 'Пароль *',
+    lbl_m3u: 'Ссылка M3U (http://...) *', btn_next: 'Далее →',
+    cat_title: 'Настройка категорий',
+    cat_desc: 'На ТВ отображаются только выбранные категории. Изменить можно в любое время в настройках.',
+    col_live: '📺 Прямой эфир', col_movies: '🎬 Фильмы', col_series: '📚 Сериалы',
+    select_all: 'Выбрать все', btn_back: '← Изменить', btn_send: 'Отправить на устройство',
+    feat_title: 'Почему APO STREAM?', feat_sub: 'Высокая производительность, созданная специально для больших экранов и ТВ-пультов.',
+    f1_t: 'Мгновенное переключение', f1_d: 'Аппаратное ускорение воспроизведения без задержек при смене каналов.',
+    f2_t: 'Архив фильмов и сериалов', f2_d: 'Рейтинги IMDb, отслеживание сезонов и продолжение просмотра.',
+    f3_t: 'Умный фильтр категорий', f3_d: 'Скрывайте ненужные страны и группы одним кликом через веб-панель.',
+    f4_t: 'Мультиэкран', f4_d: 'Смотрите несколько матчей или каналов одновременно на одном экране.',
+    f5_t: 'ТВ-гид (EPG)', f5_d: 'Следите за текущей и следующей программой передач.',
+    f6_t: 'Конфиденциальность', f6_d: 'Ваши плейлисты зашифрованы и хранятся только на вашем устройстве.',
+    gal_title: 'Интерфейс приложения', gal_sub: 'Нажмите на изображение, чтобы увеличить.',
+    faq_title: 'Часто задаваемые вопросы',
+    q1_t: '1. Где найти MAC-адрес APO STREAM?',
+    q1_d: 'Откройте APO STREAM на ТВ и перейдите в Настройки > Аккаунты и списки.',
+    q2_t: '2. Что делать на ТВ после отправки?',
+    q2_d: 'Через 1–2 секунды на экране ТВ появится окно подтверждения — нажмите Подтвердить.',
+    q3_t: '3. Есть ли в приложении встроенные каналы?',
+    q3_d: 'Нет. APO STREAM — это только медиаплеер, он не предоставляет контент или подписки.',
+    dl_desc: 'Полная совместимость с Google TV, Android TV, Fire TV и Android 7.0+.',
+    dl_btn: '⬇ СКАЧАТЬ APK (v1.0)', rights: 'Все права защищены.'
+  }
+};
+
 let currentMode = 'xtream';
 let preparedConfig = null;
 let fetchedCategories = { live: [], movies: [], series: [] };
 
-// Sayfa açıldığında en son girilen MAC adresini otomatik hatırla
 window.addEventListener('DOMContentLoaded', () => {
   const savedMac = localStorage.getItem('apo_last_mac');
   if (savedMac) document.getElementById('macAddress').value = savedMac;
+  const savedLang = localStorage.getItem('apo_site_lang') || 'tr';
+  setLanguage(savedLang);
 });
+
+function toggleLangMenu(e) {
+  e.stopPropagation();
+  document.getElementById('langMenu').classList.toggle('open');
+}
+
+document.addEventListener('click', () => {
+  document.getElementById('langMenu').classList.remove('open');
+});
+
+function setLanguage(lang) {
+  const meta = LANG_META[lang] || LANG_META.tr;
+  const dict = TRANSLATIONS[lang] || TRANSLATIONS.tr;
+  document.getElementById('currentFlag').src = meta.flag;
+  document.getElementById('currentLangLabel').innerText = meta.label;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  localStorage.setItem('apo_site_lang', lang);
+
+  document.querySelectorAll('.lang-option').forEach(opt => {
+    opt.classList.toggle('active', opt.innerText.trim() === meta.label);
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.innerText = dict[key];
+  });
+}
 
 function formatMac(input) {
   let val = input.value.replace(/[^a-fA-F0-9]/g, '').toUpperCase();
@@ -1088,7 +1401,7 @@ async function goToCategoriesStep() {
 
   const nextBtn = document.getElementById('nextBtn');
   nextBtn.disabled = true;
-  nextBtn.innerText = 'Kategoriler yükleniyor...';
+  nextBtn.innerText = '⏳ ...';
   document.getElementById('step1Status').style.display = 'none';
 
   preparedConfig = {
@@ -1140,7 +1453,8 @@ async function goToCategoriesStep() {
     showMsg('step1Status', 'Sunucuya bağlanırken hata oluştu. Adresi ve internetinizi kontrol edin.', false);
   } finally {
     nextBtn.disabled = false;
-    nextBtn.innerText = 'Devam →';
+    const lang = localStorage.getItem('apo_site_lang') || 'tr';
+    nextBtn.innerText = (TRANSLATIONS[lang] || TRANSLATIONS.tr).btn_next;
   }
 }
 
@@ -1228,7 +1542,7 @@ async function sendFinalToDevice() {
 
   const sendBtn = document.getElementById('sendFinalBtn');
   sendBtn.disabled = true;
-  sendBtn.innerText = 'Cihaza gönderiliyor...';
+  sendBtn.innerText = '⏳ ...';
   document.getElementById('step2Status').style.display = 'none';
 
   const allowLive = document.querySelectorAll('input[data-col="live"]:checked').length > 0;
@@ -1268,7 +1582,8 @@ async function sendFinalToDevice() {
     showMsg('step2Status', '❌ Bağlantı hatası oluştu.', false);
   } finally {
     sendBtn.disabled = false;
-    sendBtn.innerText = 'Cihaza gönder';
+    const lang = localStorage.getItem('apo_site_lang') || 'tr';
+    sendBtn.innerText = (TRANSLATIONS[lang] || TRANSLATIONS.tr).btn_send;
   }
 }
 
@@ -1286,12 +1601,6 @@ function openLightbox(src) {
 
 function closeLightbox() {
   document.getElementById('lightbox').style.display = 'none';
-}
-
-function changeLang(lang) {
-  document.querySelectorAll('[data-' + lang + ']').forEach(el => {
-    el.innerText = el.getAttribute('data-' + lang);
-  });
 }
 </script>
 
