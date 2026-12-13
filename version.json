@@ -1,6 +1,6 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
+  "versionCode": 9,
+  "versionName": "1.8",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
   "releaseNotes": "• Performans iyileştirmeleri ve hata düzeltmeleri.\n• Telefon ve Tablet icin Dikey/Yatay calisma sistemi eklendi."
 }
