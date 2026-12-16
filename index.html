@@ -1118,12 +1118,12 @@ footer {
         <span style="font-size:10px;opacity:0.7;">▼</span>
       </button>
       <div class="lang-menu" id="langMenu">
-        <div class="lang-option active" onclick="setLanguage('tr')"><img src="https://flagcdn.com/w40/tr.png" alt="TR"> Türkçe</div>
-        <div class="lang-option" onclick="setLanguage('de')"><img src="https://flagcdn.com/w40/de.png" alt="DE"> Deutsch</div>
-        <div class="lang-option" onclick="setLanguage('en')"><img src="https://flagcdn.com/w40/gb.png" alt="EN"> English</div>
-        <div class="lang-option" onclick="setLanguage('fr')"><img src="https://flagcdn.com/w40/fr.png" alt="FR"> Français</div>
-        <div class="lang-option" onclick="setLanguage('ar')"><img src="https://flagcdn.com/w40/sa.png" alt="AR"> العربية</div>
-        <div class="lang-option" onclick="setLanguage('ru')"><img src="https://flagcdn.com/w40/ru.png" alt="RU"> Русский</div>
+        <div class="lang-option active" onclick="setLanguage('tr', true)"><img src="https://flagcdn.com/w40/tr.png" alt="TR"> Türkçe</div>
+        <div class="lang-option" onclick="setLanguage('de', true)"><img src="https://flagcdn.com/w40/de.png" alt="DE"> Deutsch</div>
+        <div class="lang-option" onclick="setLanguage('en', true)"><img src="https://flagcdn.com/w40/gb.png" alt="EN"> English</div>
+        <div class="lang-option" onclick="setLanguage('fr', true)"><img src="https://flagcdn.com/w40/fr.png" alt="FR"> Français</div>
+        <div class="lang-option" onclick="setLanguage('ar', true)"><img src="https://flagcdn.com/w40/sa.png" alt="AR"> العربية</div>
+        <div class="lang-option" onclick="setLanguage('ru', true)"><img src="https://flagcdn.com/w40/ru.png" alt="RU"> Русский</div>
       </div>
     </div>
   </nav>
@@ -1267,7 +1267,7 @@ footer {
 
       <label class="form-label" data-i18n="lbl_name">Ad (isteğe bağlı)</label>
       <div class="input-group">
-        <input type="text" id="playlistName" class="form-input" placeholder="Örn: Ev TV">
+        <input type="text" id="playlistName" class="form-input" placeholder="Örn: Ev TV" data-i18n-placeholder="ph_playlist_name">
       </div>
 
       <div id="xtreamFields">
@@ -1308,7 +1308,7 @@ footer {
       <h3 style="font-size:22px;font-weight:800;margin-bottom:4px;" id="step2Title" data-i18n="cat_title">Kategorileri Özelleştir</h3>
       <p style="color:var(--muted);font-size:13px;" id="step2Desc" data-i18n="cat_desc">Yalnızca işaretli kategoriler TV'de görünür. İstediğiniz zaman uygulama ayarlarından değiştirebilirsiniz.</p>
 
-      <div id="fallbackBanner" class="fallback-notice" style="display:none;">
+      <div id="fallbackBanner" class="fallback-notice" style="display:none;" data-i18n="fallback_text">
         ℹ️ <strong>Sunucu kategori önizlemesini güvenlik duvarı nedeniyle dış ağlara kapatmış.</strong><br>
         Sorun değil — <strong>"Cihaza gönder"</strong> butonuna bastığınızda listeniz tüm Canlı TV, Film ve Dizi kategorileriyle doğrudan TV'nize aktarılacak ve TV uygulamanız kendi internetiniz üzerinden tüm kataloğu eksiksiz yükleyecektir.
       </div>
@@ -1352,6 +1352,14 @@ footer {
           </label>
           <div class="cat-scroll" id="listSeries"></div>
         </div>
+      </div>
+
+      <div style="margin-top:22px;">
+        <label class="form-label" data-i18n="lbl_pairing_code">Eşleştirme kodu *</label>
+        <div class="input-group">
+          <input type="text" id="pairingCode" class="form-input mac-input" placeholder="123456" maxlength="6" inputmode="numeric" autocomplete="one-time-code" style="direction:ltr;text-align:center;letter-spacing:6px;font-size:20px;font-weight:800;" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
+        </div>
+        <p style="color:var(--muted);font-size:12px;margin-top:-12px;margin-bottom:0;" data-i18n="pairing_hint">Uygulamada Ayarlar > Hesaplar ve listeler kısmında MAC adresinin altında görünen 6 haneli kodu girin. Kod kısa süre geçerlidir.</p>
       </div>
 
       <div class="cat-actions">
@@ -1608,57 +1616,508 @@ const LANG_META = {
 };
 
 const TRANSLATIONS = {
-  tr: {
-    nav_features: 'Özellikler', nav_devices: 'Cihazlar', nav_start: 'Başlangıç', nav_faq: 'SSS', nav_connect: 'Bağlan',
-    hero_tags: '• CANLI TV   • FİLM   • DİZİ',
-    hero_title: 'Oynatma listeniz, her ekranda.',
-    hero_desc: 'APO STREAM, Xtream Codes aboneliğinizi veya M3U listenizi televizyonda, tablette ve telefonda oynatır. Kumanda için tasarlanmış bir arayüz, takılmayan bir oynatıcı ve iki kez ayarlanacak hiçbir şey yok.',
-    btn_download: "APK'yı indir", btn_add_list: '⚡ Cihaza Bağlan',
-    dl_code_hint: 'Downloader uygulamasında şu kodu girin:'
+  "tr": {
+    "nav_features": "Özellikler",
+    "nav_devices": "Cihazlar",
+    "nav_start": "Başlangıç",
+    "nav_faq": "SSS",
+    "nav_connect": "Bağlan",
+    "hero_tags": "• CANLI TV   • FİLM   • DİZİ",
+    "hero_title": "Oynatma listeniz, her ekranda.",
+    "hero_desc": "APO STREAM, Xtream Codes aboneliğinizi veya M3U listenizi televizyonda, tablette ve telefonda oynatır. Kumanda için tasarlanmış bir arayüz, takılmayan bir oynatıcı ve iki kez ayarlanacak hiçbir şey yok.",
+    "btn_download": "APK'yı indir",
+    "btn_add_list": "⚡ Cihaza Bağlan",
+    "dl_code_hint": "Downloader uygulamasında şu kodu girin:",
+    "mp1_t": "Modern Arayüz",
+    "mp1_d": "Göz yormayan sinematik tasarım",
+    "mp2_t": "TV rehberi",
+    "mp2_d": "Programlar tek bakışta",
+    "mp3_t": "Geri izleme",
+    "mp3_d": "Kaçırdığını sonra izle",
+    "mp4_t": "CH+ / CH−",
+    "mp4_d": "Klasik TV gibi hızlı zap",
+    "mp5_t": "Çoklu ekran",
+    "mp5_d": "Aynı anda birden çok kanal",
+    "mp6_t": "MAC ile ekle",
+    "mp6_d": "Listeni webden tek tıkla gönder",
+    "disc_t": "Oynatma listesini siz getirirsiniz. Oynatıcıyı biz sağlarız.",
+    "disc_d": "APO STREAM hiçbir kanalı, filmi veya diziyi barındırmaz, sağlamaz ve satmaz. Hâlihazırda sahip olduğunuz aboneliğin bilgilerini girersiniz veya M3U listenizi eklersiniz, uygulama da o yayını oynatır — başka bir şey değil. Uygulamada gömülü hiçbir katalog yoktur.",
+    "app_kicker": "UYGULAMA",
+    "app_title": "Uygulamadaki her şey, tek bakışta.",
+    "app_sub": "Uygulamanın ana ekranındaki kartların aynısı.",
+    "ac1_t": "Canlı TV",
+    "ac1_d": "Rehber, geri sarma, favoriler.",
+    "ac2_t": "Filmler",
+    "ac2_d": "Kaldığın yerden devam et.",
+    "ac3_t": "Diziler",
+    "ac3_d": "Sezonlar, bölümler, sonraki bölüm.",
+    "ac4_t": "Çoklu ekran",
+    "ac4_d": "Aynı anda birden çok kanal.",
+    "ac5_t": "Ara",
+    "ac5_d": "Kanal, film ve dizi tek yerde.",
+    "wiz_badge": "KUMANDAYLA YAZMADAN",
+    "wiz_title": "Cihazınıza bağlanın bir dakikada",
+    "wiz_desc": "Cihazınızın APO STREAM MAC adresini girin, çalma listenizi buradan ekleyin, kategorileri seçin ve son adımda cihazda görünen eşleştirme kodunu girin.",
+    "step_1": "Playlist",
+    "step_2": "Kategoriler",
+    "step_3": "Gönder",
+    "lbl_mac": "Cihazın APO STREAM MAC adresi *",
+    "btn_paste": "Yapıştır",
+    "mac_hint": "Uygulamada görünür: Ayarlar > Hesaplar ve listeler, en altta. Cihazın donanım MAC adresi değildir.",
+    "lbl_conn_type": "Çalma listeniz",
+    "lbl_name": "Ad (isteğe bağlı)",
+    "ph_playlist_name": "Örn: Ev TV",
+    "lbl_host": "Sunucu adresi *",
+    "lbl_user": "Kullanıcı adı *",
+    "lbl_pass": "Şifre *",
+    "lbl_m3u": "M3U Link (http://...) *",
+    "btn_next": "Devam →",
+    "lbl_pairing_code": "Eşleştirme kodu *",
+    "pairing_hint": "Uygulamada Ayarlar > Hesaplar ve listeler kısmında MAC adresinin altında görünen 6 haneli kodu girin. Kod kısa süre geçerlidir.",
+    "cat_title": "Kategorileri Özelleştir",
+    "cat_desc": "Yalnızca işaretli kategoriler TV'de görünür. İstediğiniz zaman uygulama ayarlarından değiştirebilirsiniz.",
+    "col_live": "📺 Canlı TV",
+    "select_all": "Tümünü seç",
+    "col_movies": "🎬 Filmler",
+    "col_series": "📚 Diziler",
+    "btn_back": "← Düzenle",
+    "btn_send": "Cihaza gönder",
+    "fallback_text": "ℹ️ Sunucu kategori önizlemesini güvenlik duvarı nedeniyle dış ağlara kapatmış. Sorun değil — eşleştirme kodunu girip “Cihaza gönder” butonuna bastığınızda listeniz tüm Canlı TV, Film ve Dizi kategorileriyle doğrudan TV’nize aktarılacaktır.",
+    "feat_kicker": "ÖZELLİKLER",
+    "feat_title": "Bir oynatıcıdan beklenen her şey, ve beklenmeyenler.",
+    "feat_sub": "Media3 ve donanım destekli kod çözücüler üzerine kurulu; önce kumanda için tasarlandı, sonra dokunmatiğe uyarlandı.",
+    "ready_title": "Liste Gönderime Hazır",
+    "ready_desc": "Eşleştirme kodunu girip aşağıdaki “Cihaza gönder” butonuna basın.",
+    "err_mac": "Lütfen 12 haneli geçerli bir MAC adresi girin.",
+    "err_xtream_fields": "Lütfen Sunucu Adresi, Kullanıcı Adı ve Şifre alanlarını doldurun.",
+    "err_m3u": "Lütfen geçerli bir M3U linki girin.",
+    "err_select_category": "Lütfen en az bir kategori seçin.",
+    "err_pairing_code": "Lütfen cihazda görünen 6 haneli eşleştirme kodunu girin.",
+    "err_pairing_invalid": "Eşleştirme kodu yanlış. Cihazda görünen güncel kodu kontrol edip tekrar deneyin.",
+    "err_pairing_expired": "Eşleştirme kodunun süresi dolmuş. Uygulamayı açık bırakıp yeni kodu girin.",
+    "success_sent": "✅ Başarılı! Oynatma listeniz {mac} cihazına tanımlandı. APO STREAM uygulamanızdan onay verin.",
+    "err_save": "❌ Kayıt hatası: Lütfen tekrar deneyin.",
+    "err_connection": "❌ Bağlantı hatası oluştu."
   },
-  de: {
-    nav_features: 'Funktionen', nav_devices: 'Geräte', nav_start: 'Start', nav_faq: 'FAQ', nav_connect: 'Verbinden',
-    hero_tags: '• LIVE-TV   • FILME   • SERIEN',
-    hero_title: 'Deine Playlist, auf jedem Bildschirm.',
-    hero_desc: 'APO STREAM spielt dein Xtream Codes-Abonnement oder deine M3U-Liste auf TV, Tablet und Smartphone ab. Entwickelt für die Fernbedienung, flüssiger Player und kinderleichte Einrichtung.',
-    btn_download: 'APK herunterladen', btn_add_list: '⚡ Gerät verbinden',
-    dl_code_hint: 'Gib diesen Code in der Downloader-App ein:'
+  "de": {
+    "nav_features": "Funktionen",
+    "nav_devices": "Geräte",
+    "nav_start": "Start",
+    "nav_faq": "FAQ",
+    "nav_connect": "Verbinden",
+    "hero_tags": "• LIVE-TV   • FILME   • SERIEN",
+    "hero_title": "Deine Playlist, auf jedem Bildschirm.",
+    "hero_desc": "APO STREAM spielt dein Xtream Codes-Abonnement oder deine M3U-Liste auf TV, Tablet und Smartphone ab. Entwickelt für die Fernbedienung, flüssiger Player und kinderleichte Einrichtung.",
+    "btn_download": "APK herunterladen",
+    "btn_add_list": "⚡ Gerät verbinden",
+    "dl_code_hint": "Gib diesen Code in der Downloader-App ein:",
+    "mp1_t": "Modernes Design",
+    "mp1_d": "Kinoreifes, augenschonendes Design",
+    "mp2_t": "TV-Programm",
+    "mp2_d": "Sendungen auf einen Blick",
+    "mp3_t": "Replay",
+    "mp3_d": "Verpasstes später ansehen",
+    "mp4_t": "CH+ / CH−",
+    "mp4_d": "Schnell zappen wie am TV",
+    "mp5_t": "Mehrere Bildschirme",
+    "mp5_d": "Mehrere Kanäle gleichzeitig",
+    "mp6_t": "Per MAC hinzufügen",
+    "mp6_d": "Playlist mit einem Klick senden",
+    "disc_t": "Du bringst die Playlist. Wir stellen den Player.",
+    "disc_d": "APO STREAM hostet, liefert oder verkauft keine Kanäle, Filme oder Serien. Du gibst die Daten deines bestehenden Abonnements ein oder fügst deine M3U-Liste hinzu, und die App spielt den Stream ab – mehr nicht. Es gibt keinen eingebauten Katalog.",
+    "app_kicker": "APP",
+    "app_title": "Alles in der App auf einen Blick.",
+    "app_sub": "Dieselben Karten wie auf dem Startbildschirm der App.",
+    "ac1_t": "Live-TV",
+    "ac1_d": "Programm, Replay, Favoriten.",
+    "ac2_t": "Filme",
+    "ac2_d": "Dort weitersehen, wo du aufgehört hast.",
+    "ac3_t": "Serien",
+    "ac3_d": "Staffeln, Folgen, nächste Folge.",
+    "ac4_t": "Mehrere Bildschirme",
+    "ac4_d": "Mehrere Kanäle gleichzeitig.",
+    "ac5_t": "Suche",
+    "ac5_d": "Kanäle, Filme und Serien an einem Ort.",
+    "wiz_badge": "OHNE TIPPEN MIT DER FERNBEDIENUNG",
+    "wiz_title": "In einer Minute mit deinem Gerät verbinden",
+    "wiz_desc": "Gib die APO STREAM MAC-Adresse deines Geräts ein, füge hier deine Playlist hinzu, wähle die Kategorien und gib im letzten Schritt den auf dem Gerät angezeigten Verbindungscode ein.",
+    "step_1": "Playlist",
+    "step_2": "Kategorien",
+    "step_3": "Senden",
+    "lbl_mac": "APO STREAM MAC-Adresse des Geräts *",
+    "btn_paste": "Einfügen",
+    "mac_hint": "In der App sichtbar: Einstellungen > Konten und Listen, ganz unten. Das ist nicht die Hardware-MAC-Adresse des Geräts.",
+    "lbl_conn_type": "Deine Playlist",
+    "lbl_name": "Name (optional)",
+    "ph_playlist_name": "z. B. Wohnzimmer-TV",
+    "lbl_host": "Serveradresse *",
+    "lbl_user": "Benutzername *",
+    "lbl_pass": "Passwort *",
+    "lbl_m3u": "M3U-Link (http://...) *",
+    "btn_next": "Weiter →",
+    "lbl_pairing_code": "Verbindungscode *",
+    "pairing_hint": "Gib den 6-stelligen Code ein, der in der App unter Einstellungen > Konten und Listen unter der MAC-Adresse angezeigt wird. Der Code ist nur kurz gültig.",
+    "cat_title": "Kategorien anpassen",
+    "cat_desc": "Nur markierte Kategorien erscheinen auf dem TV. Du kannst dies jederzeit in den App-Einstellungen ändern.",
+    "col_live": "📺 Live-TV",
+    "select_all": "Alle auswählen",
+    "col_movies": "🎬 Filme",
+    "col_series": "📚 Serien",
+    "btn_back": "← Bearbeiten",
+    "btn_send": "An Gerät senden",
+    "fallback_text": "ℹ️ Der Server hat die Kategorie-Vorschau durch eine Firewall blockiert. Kein Problem – gib den Verbindungscode ein und tippe auf „An Gerät senden“. Deine Playlist wird mit allen Live-TV-, Film- und Serienkategorien direkt an deinen TV übertragen.",
+    "feat_kicker": "FUNKTIONEN",
+    "feat_title": "Alles, was du von einem Player erwartest – und mehr.",
+    "feat_sub": "Basiert auf Media3 und hardwaregestützten Decodern; zuerst für die Fernbedienung entwickelt, dann für Touch angepasst.",
+    "ready_title": "Playlist bereit zum Senden",
+    "ready_desc": "Gib den Verbindungscode ein und tippe unten auf „An Gerät senden“.",
+    "err_mac": "Bitte gib eine gültige 12-stellige MAC-Adresse ein.",
+    "err_xtream_fields": "Bitte fülle Serveradresse, Benutzername und Passwort aus.",
+    "err_m3u": "Bitte gib einen gültigen M3U-Link ein.",
+    "err_select_category": "Bitte wähle mindestens eine Kategorie aus.",
+    "err_pairing_code": "Bitte gib den 6-stelligen Verbindungscode vom Gerät ein.",
+    "err_pairing_invalid": "Der Verbindungscode ist falsch. Prüfe den aktuellen Code auf dem Gerät und versuche es erneut.",
+    "err_pairing_expired": "Der Verbindungscode ist abgelaufen. Lass die App geöffnet und gib den neuen Code ein.",
+    "success_sent": "✅ Erfolgreich! Deine Playlist wurde dem Gerät {mac} zugeordnet. Bestätige sie in der APO STREAM App.",
+    "err_save": "❌ Speicherfehler: Bitte versuche es erneut.",
+    "err_connection": "❌ Verbindungsfehler."
   },
-  en: {
-    nav_features: 'Features', nav_devices: 'Devices', nav_start: 'Get Started', nav_faq: 'FAQ', nav_connect: 'Connect',
-    hero_tags: '• LIVE TV   • MOVIES   • SERIES',
-    hero_title: 'Your playlist, on every screen.',
-    hero_desc: 'APO STREAM plays your Xtream Codes subscription or M3U playlist on TV, tablet, and phone. An interface built for remotes, a stutter-free player, and effortless setup.',
-    btn_download: 'Download APK', btn_add_list: '⚡ Connect Device',
-    dl_code_hint: 'Enter this code in the Downloader app:'
+  "en": {
+    "nav_features": "Features",
+    "nav_devices": "Devices",
+    "nav_start": "Get Started",
+    "nav_faq": "FAQ",
+    "nav_connect": "Connect",
+    "hero_tags": "• LIVE TV   • MOVIES   • SERIES",
+    "hero_title": "Your playlist, on every screen.",
+    "hero_desc": "APO STREAM plays your Xtream Codes subscription or M3U playlist on TV, tablet, and phone. An interface built for remotes, a stutter-free player, and effortless setup.",
+    "btn_download": "Download APK",
+    "btn_add_list": "⚡ Connect Device",
+    "dl_code_hint": "Enter this code in the Downloader app:",
+    "mp1_t": "Modern Interface",
+    "mp1_d": "Cinematic, easy-on-the-eyes design",
+    "mp2_t": "TV Guide",
+    "mp2_d": "Programmes at a glance",
+    "mp3_t": "Catch-up",
+    "mp3_d": "Watch what you missed later",
+    "mp4_t": "CH+ / CH−",
+    "mp4_d": "Fast zapping like classic TV",
+    "mp5_t": "Multi-screen",
+    "mp5_d": "Several channels at once",
+    "mp6_t": "Add by MAC",
+    "mp6_d": "Send your playlist from the web in one click",
+    "disc_t": "You bring the playlist. We provide the player.",
+    "disc_d": "APO STREAM does not host, provide, or sell any channels, movies, or series. You enter the details of a subscription you already own or add your M3U playlist, and the app plays that stream — nothing more. There is no built-in catalogue.",
+    "app_kicker": "APP",
+    "app_title": "Everything in the app, at a glance.",
+    "app_sub": "The same cards as on the app home screen.",
+    "ac1_t": "Live TV",
+    "ac1_d": "Guide, catch-up, favourites.",
+    "ac2_t": "Movies",
+    "ac2_d": "Continue where you left off.",
+    "ac3_t": "Series",
+    "ac3_d": "Seasons, episodes, next episode.",
+    "ac4_t": "Multi-screen",
+    "ac4_d": "Several channels at once.",
+    "ac5_t": "Search",
+    "ac5_d": "Channels, movies, and series in one place.",
+    "wiz_badge": "NO TYPING WITH THE REMOTE",
+    "wiz_title": "Connect to your device in a minute",
+    "wiz_desc": "Enter your device’s APO STREAM MAC address, add your playlist here, choose the categories, and enter the pairing code shown on the device in the final step.",
+    "step_1": "Playlist",
+    "step_2": "Categories",
+    "step_3": "Send",
+    "lbl_mac": "Device APO STREAM MAC address *",
+    "btn_paste": "Paste",
+    "mac_hint": "Shown in the app: Settings > Accounts and lists, at the bottom. This is not the device hardware MAC address.",
+    "lbl_conn_type": "Your playlist",
+    "lbl_name": "Name (optional)",
+    "ph_playlist_name": "e.g. Living room TV",
+    "lbl_host": "Server address *",
+    "lbl_user": "Username *",
+    "lbl_pass": "Password *",
+    "lbl_m3u": "M3U Link (http://...) *",
+    "btn_next": "Continue →",
+    "lbl_pairing_code": "Pairing code *",
+    "pairing_hint": "Enter the 6-digit code shown under the MAC address in Settings > Accounts and lists in the app. The code is valid for a short time.",
+    "cat_title": "Customise Categories",
+    "cat_desc": "Only selected categories appear on the TV. You can change this anytime in the app settings.",
+    "col_live": "📺 Live TV",
+    "select_all": "Select all",
+    "col_movies": "🎬 Movies",
+    "col_series": "📚 Series",
+    "btn_back": "← Edit",
+    "btn_send": "Send to device",
+    "fallback_text": "ℹ️ The server blocked the category preview with a firewall. No problem — enter the pairing code and press “Send to device” to transfer your playlist with all Live TV, Movie, and Series categories directly to your TV.",
+    "feat_kicker": "FEATURES",
+    "feat_title": "Everything you expect from a player, and more.",
+    "feat_sub": "Built on Media3 and hardware-backed decoders; designed for the remote first, then adapted for touch.",
+    "ready_title": "Playlist Ready to Send",
+    "ready_desc": "Enter the pairing code and press “Send to device” below.",
+    "err_mac": "Please enter a valid 12-digit MAC address.",
+    "err_xtream_fields": "Please fill in the server address, username, and password.",
+    "err_m3u": "Please enter a valid M3U link.",
+    "err_select_category": "Please select at least one category.",
+    "err_pairing_code": "Please enter the 6-digit pairing code shown on the device.",
+    "err_pairing_invalid": "The pairing code is incorrect. Check the current code on the device and try again.",
+    "err_pairing_expired": "The pairing code has expired. Keep the app open and enter the new code.",
+    "success_sent": "✅ Success! Your playlist has been assigned to device {mac}. Confirm it in the APO STREAM app.",
+    "err_save": "❌ Save error: Please try again.",
+    "err_connection": "❌ Connection error."
   },
-  fr: {
-    nav_features: 'Fonctionnalités', nav_devices: 'Appareils', nav_start: 'Démarrer', nav_faq: 'FAQ', nav_connect: 'Connecter',
-    hero_tags: '• TV EN DIRECT   • FILMS   • SÉRIES',
-    hero_title: 'Votre playlist, sur chaque écran.',
-    hero_desc: 'APO STREAM lit votre abonnement Xtream Codes ou liste M3U sur TV, tablette et téléphone. Interface pensée pour la télécommande et lecteur fluide.',
-    btn_download: 'Télécharger APK', btn_add_list: '⚡ Connecter',
-    dl_code_hint: "Entrez ce code dans l'application Downloader :"
+  "fr": {
+    "nav_features": "Fonctionnalités",
+    "nav_devices": "Appareils",
+    "nav_start": "Démarrer",
+    "nav_faq": "FAQ",
+    "nav_connect": "Connecter",
+    "hero_tags": "• TV EN DIRECT   • FILMS   • SÉRIES",
+    "hero_title": "Votre playlist, sur chaque écran.",
+    "hero_desc": "APO STREAM lit votre abonnement Xtream Codes ou liste M3U sur TV, tablette et téléphone. Interface pensée pour la télécommande et lecteur fluide.",
+    "btn_download": "Télécharger APK",
+    "btn_add_list": "⚡ Connecter",
+    "dl_code_hint": "Entrez ce code dans l'application Downloader :",
+    "mp1_t": "Interface moderne",
+    "mp1_d": "Design cinématographique reposant pour les yeux",
+    "mp2_t": "Guide TV",
+    "mp2_d": "Les programmes en un coup d’œil",
+    "mp3_t": "Replay",
+    "mp3_d": "Regardez plus tard ce que vous avez manqué",
+    "mp4_t": "CH+ / CH−",
+    "mp4_d": "Zapping rapide comme à la TV",
+    "mp5_t": "Multi-écran",
+    "mp5_d": "Plusieurs chaînes à la fois",
+    "mp6_t": "Ajouter par MAC",
+    "mp6_d": "Envoyez votre playlist depuis le web en un clic",
+    "disc_t": "Vous apportez la playlist. Nous fournissons le lecteur.",
+    "disc_d": "APO STREAM n’héberge, ne fournit et ne vend aucune chaîne, aucun film ni aucune série. Vous saisissez les informations d’un abonnement que vous possédez déjà ou ajoutez votre playlist M3U, et l’application lit ce flux — rien de plus. Aucun catalogue n’est intégré.",
+    "app_kicker": "APPLICATION",
+    "app_title": "Tout dans l’application, en un coup d’œil.",
+    "app_sub": "Les mêmes cartes que sur l’écran d’accueil de l’application.",
+    "ac1_t": "TV en direct",
+    "ac1_d": "Guide, replay, favoris.",
+    "ac2_t": "Films",
+    "ac2_d": "Reprenez là où vous vous étiez arrêté.",
+    "ac3_t": "Séries",
+    "ac3_d": "Saisons, épisodes, épisode suivant.",
+    "ac4_t": "Multi-écran",
+    "ac4_d": "Plusieurs chaînes à la fois.",
+    "ac5_t": "Recherche",
+    "ac5_d": "Chaînes, films et séries au même endroit.",
+    "wiz_badge": "SANS TAPER À LA TÉLÉCOMMANDE",
+    "wiz_title": "Connectez votre appareil en une minute",
+    "wiz_desc": "Saisissez l’adresse MAC APO STREAM de votre appareil, ajoutez votre playlist ici, choisissez les catégories, puis saisissez à la dernière étape le code d’association affiché sur l’appareil.",
+    "step_1": "Playlist",
+    "step_2": "Catégories",
+    "step_3": "Envoyer",
+    "lbl_mac": "Adresse MAC APO STREAM de l’appareil *",
+    "btn_paste": "Coller",
+    "mac_hint": "Visible dans l’application : Paramètres > Comptes et listes, tout en bas. Ce n’est pas l’adresse MAC matérielle de l’appareil.",
+    "lbl_conn_type": "Votre playlist",
+    "lbl_name": "Nom (facultatif)",
+    "ph_playlist_name": "Ex. : TV du salon",
+    "lbl_host": "Adresse du serveur *",
+    "lbl_user": "Nom d’utilisateur *",
+    "lbl_pass": "Mot de passe *",
+    "lbl_m3u": "Lien M3U (http://...) *",
+    "btn_next": "Continuer →",
+    "lbl_pairing_code": "Code d’association *",
+    "pairing_hint": "Saisissez le code à 6 chiffres affiché sous l’adresse MAC dans Paramètres > Comptes et listes de l’application. Le code n’est valable que peu de temps.",
+    "cat_title": "Personnaliser les catégories",
+    "cat_desc": "Seules les catégories cochées apparaissent sur la TV. Vous pouvez les modifier à tout moment dans les paramètres de l’application.",
+    "col_live": "📺 TV en direct",
+    "select_all": "Tout sélectionner",
+    "col_movies": "🎬 Films",
+    "col_series": "📚 Séries",
+    "btn_back": "← Modifier",
+    "btn_send": "Envoyer à l’appareil",
+    "fallback_text": "ℹ️ Le serveur a bloqué l’aperçu des catégories avec un pare-feu. Aucun problème — saisissez le code d’association et appuyez sur « Envoyer à l’appareil » pour transférer votre playlist avec toutes les catégories TV en direct, Films et Séries directement sur votre TV.",
+    "feat_kicker": "FONCTIONNALITÉS",
+    "feat_title": "Tout ce que vous attendez d’un lecteur, et davantage.",
+    "feat_sub": "Basé sur Media3 et des décodeurs matériels ; conçu d’abord pour la télécommande, puis adapté au tactile.",
+    "ready_title": "Playlist prête à envoyer",
+    "ready_desc": "Saisissez le code d’association et appuyez sur « Envoyer à l’appareil » ci-dessous.",
+    "err_mac": "Veuillez saisir une adresse MAC valide à 12 chiffres.",
+    "err_xtream_fields": "Veuillez remplir l’adresse du serveur, le nom d’utilisateur et le mot de passe.",
+    "err_m3u": "Veuillez saisir un lien M3U valide.",
+    "err_select_category": "Veuillez sélectionner au moins une catégorie.",
+    "err_pairing_code": "Veuillez saisir le code d’association à 6 chiffres affiché sur l’appareil.",
+    "err_pairing_invalid": "Le code d’association est incorrect. Vérifiez le code actuel sur l’appareil et réessayez.",
+    "err_pairing_expired": "Le code d’association a expiré. Laissez l’application ouverte et saisissez le nouveau code.",
+    "success_sent": "✅ Réussi ! Votre playlist a été attribuée à l’appareil {mac}. Confirmez-la dans l’application APO STREAM.",
+    "err_save": "❌ Erreur d’enregistrement : veuillez réessayer.",
+    "err_connection": "❌ Erreur de connexion."
   },
-  ar: {
-    nav_features: 'المميزات', nav_devices: 'الأجهزة', nav_start: 'البداية', nav_faq: 'الأسئلة', nav_connect: 'ربط الجهاز',
-    hero_tags: '• بث مباشر   • أفلام   • مسلسلات',
-    hero_title: 'قائمة التشغيل الخاصة بك، على كل شاشة.',
-    hero_desc: 'يقوم APO STREAM بتشغيل اشتراك Xtream Codes أو قائمة M3U على التلفاز والتابلت والهاتف بواجهة مصممة للريموت ومشغل فائق السرعة.',
-    btn_download: 'تحميل APK', btn_add_list: '⚡ ربط الجهاز',
-    dl_code_hint: 'أدخل هذا الرمز في تطبيق Downloader:'
+  "ar": {
+    "nav_features": "المميزات",
+    "nav_devices": "الأجهزة",
+    "nav_start": "البداية",
+    "nav_faq": "الأسئلة",
+    "nav_connect": "ربط الجهاز",
+    "hero_tags": "• بث مباشر   • أفلام   • مسلسلات",
+    "hero_title": "قائمة التشغيل الخاصة بك، على كل شاشة.",
+    "hero_desc": "يقوم APO STREAM بتشغيل اشتراك Xtream Codes أو قائمة M3U على التلفاز والتابلت والهاتف بواجهة مصممة للريموت ومشغل فائق السرعة.",
+    "btn_download": "تحميل APK",
+    "btn_add_list": "⚡ ربط الجهاز",
+    "dl_code_hint": "أدخل هذا الرمز في تطبيق Downloader:",
+    "mp1_t": "واجهة حديثة",
+    "mp1_d": "تصميم سينمائي مريح للعين",
+    "mp2_t": "دليل التلفاز",
+    "mp2_d": "البرامج في لمحة واحدة",
+    "mp3_t": "الإعادة",
+    "mp3_d": "شاهد ما فاتك لاحقًا",
+    "mp4_t": "CH+ / CH−",
+    "mp4_d": "تنقل سريع بين القنوات",
+    "mp5_t": "شاشات متعددة",
+    "mp5_d": "عدة قنوات في وقت واحد",
+    "mp6_t": "الإضافة عبر MAC",
+    "mp6_d": "أرسل قائمتك من الويب بنقرة واحدة",
+    "disc_t": "أنت تحضر قائمة التشغيل، ونحن نوفر المشغل.",
+    "disc_d": "لا يستضيف APO STREAM أي قنوات أو أفلام أو مسلسلات ولا يوفرها أو يبيعها. تدخل بيانات اشتراك تملكه بالفعل أو تضيف قائمة M3U، فيقوم التطبيق بتشغيل ذلك البث فقط. لا يوجد كتالوج مدمج.",
+    "app_kicker": "التطبيق",
+    "app_title": "كل ما في التطبيق في لمحة واحدة.",
+    "app_sub": "نفس البطاقات الموجودة في الشاشة الرئيسية للتطبيق.",
+    "ac1_t": "البث المباشر",
+    "ac1_d": "الدليل والإعادة والمفضلة.",
+    "ac2_t": "الأفلام",
+    "ac2_d": "تابع من حيث توقفت.",
+    "ac3_t": "المسلسلات",
+    "ac3_d": "المواسم والحلقات والحلقة التالية.",
+    "ac4_t": "شاشات متعددة",
+    "ac4_d": "عدة قنوات في وقت واحد.",
+    "ac5_t": "البحث",
+    "ac5_d": "القنوات والأفلام والمسلسلات في مكان واحد.",
+    "wiz_badge": "بدون الكتابة بالريموت",
+    "wiz_title": "اربط جهازك خلال دقيقة",
+    "wiz_desc": "أدخل عنوان MAC الخاص بـ APO STREAM لجهازك، وأضف قائمة التشغيل هنا، واختر الفئات، ثم أدخل رمز الاقتران الظاهر على الجهاز في الخطوة الأخيرة.",
+    "step_1": "قائمة التشغيل",
+    "step_2": "الفئات",
+    "step_3": "إرسال",
+    "lbl_mac": "عنوان MAC الخاص بـ APO STREAM للجهاز *",
+    "btn_paste": "لصق",
+    "mac_hint": "يظهر في التطبيق: الإعدادات > الحسابات والقوائم، في الأسفل. هذا ليس عنوان MAC الخاص بعتاد الجهاز.",
+    "lbl_conn_type": "قائمة التشغيل الخاصة بك",
+    "lbl_name": "الاسم (اختياري)",
+    "ph_playlist_name": "مثال: تلفاز غرفة المعيشة",
+    "lbl_host": "عنوان الخادم *",
+    "lbl_user": "اسم المستخدم *",
+    "lbl_pass": "كلمة المرور *",
+    "lbl_m3u": "رابط M3U ‏(http://...) *",
+    "btn_next": "متابعة ←",
+    "lbl_pairing_code": "رمز الاقتران *",
+    "pairing_hint": "أدخل الرمز المكون من 6 أرقام الظاهر أسفل عنوان MAC في الإعدادات > الحسابات والقوائم داخل التطبيق. الرمز صالح لفترة قصيرة.",
+    "cat_title": "تخصيص الفئات",
+    "cat_desc": "تظهر على التلفاز الفئات المحددة فقط. يمكنك تغيير ذلك في أي وقت من إعدادات التطبيق.",
+    "col_live": "📺 البث المباشر",
+    "select_all": "تحديد الكل",
+    "col_movies": "🎬 الأفلام",
+    "col_series": "📚 المسلسلات",
+    "btn_back": "← تعديل",
+    "btn_send": "إرسال إلى الجهاز",
+    "fallback_text": "ℹ️ حظر الخادم معاينة الفئات بواسطة جدار حماية. لا مشكلة — أدخل رمز الاقتران واضغط «إرسال إلى الجهاز» لنقل قائمتك مع جميع فئات البث المباشر والأفلام والمسلسلات مباشرة إلى التلفاز.",
+    "feat_kicker": "المميزات",
+    "feat_title": "كل ما تتوقعه من مشغل، وأكثر.",
+    "feat_sub": "يعتمد على Media3 ووحدات فك تشفير مدعومة بالعتاد؛ صُمم للريموت أولًا ثم كُيّف للمس.",
+    "ready_title": "قائمة التشغيل جاهزة للإرسال",
+    "ready_desc": "أدخل رمز الاقتران واضغط «إرسال إلى الجهاز» أدناه.",
+    "err_mac": "يرجى إدخال عنوان MAC صالح مكون من 12 خانة.",
+    "err_xtream_fields": "يرجى ملء عنوان الخادم واسم المستخدم وكلمة المرور.",
+    "err_m3u": "يرجى إدخال رابط M3U صالح.",
+    "err_select_category": "يرجى اختيار فئة واحدة على الأقل.",
+    "err_pairing_code": "يرجى إدخال رمز الاقتران المكون من 6 أرقام الظاهر على الجهاز.",
+    "err_pairing_invalid": "رمز الاقتران غير صحيح. تحقق من الرمز الحالي على الجهاز وحاول مرة أخرى.",
+    "err_pairing_expired": "انتهت صلاحية رمز الاقتران. اترك التطبيق مفتوحًا وأدخل الرمز الجديد.",
+    "success_sent": "✅ تم بنجاح! تم تعيين قائمة التشغيل إلى الجهاز {mac}. أكّد ذلك في تطبيق APO STREAM.",
+    "err_save": "❌ خطأ في الحفظ: يرجى المحاولة مرة أخرى.",
+    "err_connection": "❌ حدث خطأ في الاتصال."
   },
-  ru: {
-    nav_features: 'Функции', nav_devices: 'Устройства', nav_start: 'Начало', nav_faq: 'FAQ', nav_connect: 'Подключить',
-    hero_tags: '• ПРЯМОЙ ЭФИР   • ФИЛЬМЫ   • СЕРИАЛЫ',
-    hero_title: 'Ваш плейлист на каждом экране.',
-    hero_desc: 'APO STREAM воспроизводит вашу подписку Xtream Codes или плейлист M3U на ТВ, планшете и телефоне. Удобный интерфейс для пульта и плавный плеер.',
-    btn_download: 'Скачать APK', btn_add_list: '⚡ Подключить',
-    dl_code_hint: 'Введите этот код в приложении Downloader:'
+  "ru": {
+    "nav_features": "Функции",
+    "nav_devices": "Устройства",
+    "nav_start": "Начало",
+    "nav_faq": "FAQ",
+    "nav_connect": "Подключить",
+    "hero_tags": "• ПРЯМОЙ ЭФИР   • ФИЛЬМЫ   • СЕРИАЛЫ",
+    "hero_title": "Ваш плейлист на каждом экране.",
+    "hero_desc": "APO STREAM воспроизводит вашу подписку Xtream Codes или плейлист M3U на ТВ, планшете и телефоне. Удобный интерфейс для пульта и плавный плеер.",
+    "btn_download": "Скачать APK",
+    "btn_add_list": "⚡ Подключить устройство",
+    "dl_code_hint": "Введите этот код в приложении Downloader:",
+    "mp1_t": "Современный интерфейс",
+    "mp1_d": "Кинематографичный дизайн, приятный для глаз",
+    "mp2_t": "Телепрограмма",
+    "mp2_d": "Программы с одного взгляда",
+    "mp3_t": "Архив передач",
+    "mp3_d": "Смотрите пропущенное позже",
+    "mp4_t": "CH+ / CH−",
+    "mp4_d": "Быстрое переключение каналов",
+    "mp5_t": "Несколько экранов",
+    "mp5_d": "Несколько каналов одновременно",
+    "mp6_t": "Добавить по MAC",
+    "mp6_d": "Отправьте плейлист с сайта в один клик",
+    "disc_t": "Вы приносите плейлист. Мы предоставляем плеер.",
+    "disc_d": "APO STREAM не хранит, не предоставляет и не продаёт каналы, фильмы или сериалы. Вы вводите данные уже имеющейся подписки или добавляете плейлист M3U, а приложение воспроизводит этот поток — и ничего больше. Встроенного каталога нет.",
+    "app_kicker": "ПРИЛОЖЕНИЕ",
+    "app_title": "Всё в приложении с одного взгляда.",
+    "app_sub": "Те же карточки, что и на главном экране приложения.",
+    "ac1_t": "Прямой эфир",
+    "ac1_d": "Программа, архив, избранное.",
+    "ac2_t": "Фильмы",
+    "ac2_d": "Продолжайте с места остановки.",
+    "ac3_t": "Сериалы",
+    "ac3_d": "Сезоны, серии, следующая серия.",
+    "ac4_t": "Несколько экранов",
+    "ac4_d": "Несколько каналов одновременно.",
+    "ac5_t": "Поиск",
+    "ac5_d": "Каналы, фильмы и сериалы в одном месте.",
+    "wiz_badge": "БЕЗ ВВОДА С ПУЛЬТА",
+    "wiz_title": "Подключите устройство за минуту",
+    "wiz_desc": "Введите MAC-адрес APO STREAM вашего устройства, добавьте здесь плейлист, выберите категории и на последнем шаге введите код подключения, показанный на устройстве.",
+    "step_1": "Плейлист",
+    "step_2": "Категории",
+    "step_3": "Отправить",
+    "lbl_mac": "MAC-адрес APO STREAM устройства *",
+    "btn_paste": "Вставить",
+    "mac_hint": "Показывается в приложении: Настройки > Аккаунты и списки, в самом низу. Это не аппаратный MAC-адрес устройства.",
+    "lbl_conn_type": "Ваш плейлист",
+    "lbl_name": "Название (необязательно)",
+    "ph_playlist_name": "Например: ТВ в гостиной",
+    "lbl_host": "Адрес сервера *",
+    "lbl_user": "Имя пользователя *",
+    "lbl_pass": "Пароль *",
+    "lbl_m3u": "Ссылка M3U (http://...) *",
+    "btn_next": "Продолжить →",
+    "lbl_pairing_code": "Код подключения *",
+    "pairing_hint": "Введите 6-значный код, показанный под MAC-адресом в разделе Настройки > Аккаунты и списки в приложении. Код действует недолго.",
+    "cat_title": "Настроить категории",
+    "cat_desc": "На ТВ появятся только отмеченные категории. Это можно изменить в любое время в настройках приложения.",
+    "col_live": "📺 Прямой эфир",
+    "select_all": "Выбрать всё",
+    "col_movies": "🎬 Фильмы",
+    "col_series": "📚 Сериалы",
+    "btn_back": "← Изменить",
+    "btn_send": "Отправить на устройство",
+    "fallback_text": "ℹ️ Сервер заблокировал предпросмотр категорий брандмауэром. Не проблема — введите код подключения и нажмите «Отправить на устройство», чтобы передать плейлист со всеми категориями прямого эфира, фильмов и сериалов прямо на ТВ.",
+    "feat_kicker": "ФУНКЦИИ",
+    "feat_title": "Всё, что вы ожидаете от плеера, и даже больше.",
+    "feat_sub": "Работает на Media3 и аппаратных декодерах; сначала разработан для пульта, затем адаптирован для сенсорного управления.",
+    "ready_title": "Плейлист готов к отправке",
+    "ready_desc": "Введите код подключения и нажмите «Отправить на устройство» ниже.",
+    "err_mac": "Введите действительный 12-значный MAC-адрес.",
+    "err_xtream_fields": "Заполните адрес сервера, имя пользователя и пароль.",
+    "err_m3u": "Введите действительную ссылку M3U.",
+    "err_select_category": "Выберите хотя бы одну категорию.",
+    "err_pairing_code": "Введите 6-значный код подключения, показанный на устройстве.",
+    "err_pairing_invalid": "Код подключения неверный. Проверьте текущий код на устройстве и попробуйте ещё раз.",
+    "err_pairing_expired": "Срок действия кода подключения истёк. Оставьте приложение открытым и введите новый код.",
+    "success_sent": "✅ Готово! Плейлист назначен устройству {mac}. Подтвердите его в приложении APO STREAM.",
+    "err_save": "❌ Ошибка сохранения: попробуйте ещё раз.",
+    "err_connection": "❌ Ошибка соединения."
   }
 };
 
 let currentMode = 'xtream';
+let currentLang = 'en';
 let preparedConfig = null;
 let fetchedCategories = { live: [], movies: [], series: [] };
 let isFallbackNoCategories = false;
@@ -1666,8 +2125,7 @@ let isFallbackNoCategories = false;
 window.addEventListener('DOMContentLoaded', () => {
   const savedMac = localStorage.getItem('apo_last_mac');
   if (savedMac) document.getElementById('macAddress').value = savedMac;
-  const savedLang = localStorage.getItem('apo_site_lang') || 'tr';
-  setLanguage(savedLang);
+  setLanguage(detectLanguage(), false);
 });
 
 function toggleLangMenu(e) {
@@ -1679,13 +2137,33 @@ document.addEventListener('click', () => {
   document.getElementById('langMenu').classList.remove('open');
 });
 
-function setLanguage(lang) {
-  const meta = LANG_META[lang] || LANG_META.tr;
-  const dict = TRANSLATIONS[lang] || TRANSLATIONS.tr;
+function detectLanguage() {
+  const supported = ['tr', 'de', 'en', 'fr', 'ar', 'ru'];
+  const manual = localStorage.getItem('apo_site_lang_manual');
+  if (supported.includes(manual)) return manual;
+  const browserLangs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+  for (const item of browserLangs) {
+    const code = String(item).toLowerCase().split(/[-_]/)[0];
+    if (supported.includes(code)) return code;
+  }
+  return 'en';
+}
+
+function t(key) {
+  return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || TRANSLATIONS.tr[key] || key;
+}
+
+function setLanguage(lang, saveManual = false) {
+  if (!LANG_META[lang]) lang = 'en';
+  currentLang = lang;
+  const meta = LANG_META[lang];
+  const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
   document.getElementById('currentFlag').src = meta.flag;
   document.getElementById('currentLangLabel').innerText = meta.label;
+  document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  localStorage.setItem('apo_site_lang', lang);
+  if (saveManual) localStorage.setItem('apo_site_lang_manual', lang);
+  localStorage.removeItem('apo_site_lang');
 
   document.querySelectorAll('.lang-option').forEach(opt => {
     opt.classList.toggle('active', opt.innerText.trim() === meta.label);
@@ -1694,6 +2172,10 @@ function setLanguage(lang) {
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (dict[key]) el.innerText = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (dict[key]) el.placeholder = dict[key];
   });
 }
 
@@ -1750,19 +2232,19 @@ async function goToCategoriesStep() {
   let m3uUrl = document.getElementById('m3uUrl').value.trim();
 
   if (mac.length < 17) {
-    showMsg('step1Status', 'Lütfen 12 haneli geçerli bir MAC adresi girin.', false);
+    showMsg('step1Status', t('err_mac'), false);
     return;
   }
   localStorage.setItem('apo_last_mac', mac);
 
   if (type === 'xtream') {
     if (!xtreamUrl || !xtreamUser || !xtreamPass) {
-      showMsg('step1Status', 'Lütfen Sunucu Adresi, Kullanıcı Adı ve Şifre alanlarını doldurun.', false);
+      showMsg('step1Status', t('err_xtream_fields'), false);
       return;
     }
   } else {
     if (!m3uUrl) {
-      showMsg('step1Status', 'Lütfen geçerli bir M3U linki girin.', false);
+      showMsg('step1Status', t('err_m3u'), false);
       return;
     }
     const parsed = parseM3uToXtream(m3uUrl);
@@ -1821,14 +2303,14 @@ async function goToCategoriesStep() {
     isFallbackNoCategories = true;
     document.getElementById('catColumnsContainer').style.display = 'none';
     document.getElementById('fallbackBanner').style.display = 'block';
-    document.getElementById('step2Title').innerText = 'Liste Gönderime Hazır';
-    document.getElementById('step2Desc').innerText = 'Cihazınıza aktarmak için aşağıdaki "Cihaza gönder" butonuna basın.';
+    document.getElementById('step2Title').innerText = t('ready_title');
+    document.getElementById('step2Desc').innerText = t('ready_desc');
   } else {
     isFallbackNoCategories = false;
     document.getElementById('catColumnsContainer').style.display = 'grid';
     document.getElementById('fallbackBanner').style.display = 'none';
-    document.getElementById('step2Title').innerText = 'Kategorileri Özelleştir';
-    document.getElementById('step2Desc').innerText = "Yalnızca işaretli kategoriler TV'de görünür. İstediğiniz zaman uygulama ayarlarından değiştirebilirsiniz.";
+    document.getElementById('step2Title').innerText = t('cat_title');
+    document.getElementById('step2Desc').innerText = t('cat_desc');
     renderCategoryColumn('live', 'listLive');
     renderCategoryColumn('movies', 'listMovies');
     renderCategoryColumn('series', 'listSeries');
@@ -1840,7 +2322,7 @@ async function goToCategoriesStep() {
   document.getElementById('stepInd2').classList.add('active');
 
   nextBtn.disabled = false;
-  nextBtn.innerText = 'Devam →';
+  nextBtn.innerText = t('btn_next');
 }
 
 function renderCategoryColumn(colKey, containerId) {
@@ -1913,7 +2395,7 @@ async function sendFinalToDevice() {
     });
 
     if (totalChecked === 0) {
-      showMsg('step2Status', 'Lütfen en az bir kategori seçin.', false);
+      showMsg('step2Status', t('err_select_category'), false);
       return;
     }
 
@@ -1922,45 +2404,68 @@ async function sendFinalToDevice() {
     allowSeries = document.querySelectorAll('input[data-col="series"]:checked').length > 0;
   }
 
+  const pairingCode = document.getElementById('pairingCode').value.trim();
+  if (!/^[0-9]{6}$/.test(pairingCode)) {
+    showMsg('step2Status', t('err_pairing_code'), false);
+    document.getElementById('pairingCode').focus();
+    return;
+  }
+
   const sendBtn = document.getElementById('sendFinalBtn');
   sendBtn.disabled = true;
   sendBtn.innerText = '⏳ ...';
   document.getElementById('step2Status').style.display = 'none';
 
   const payload = {
-    ...preparedConfig,
-    allow_live: allowLive,
-    allow_movies: allowMovies,
-    allow_series: allowSeries,
-    hidden_categories: hiddenList,
-    created_at: new Date().toISOString()
+    p_mac_address: preparedConfig.mac_address,
+    p_pairing_code: pairingCode,
+    p_playlist_type: preparedConfig.playlist_type,
+    p_playlist_name: preparedConfig.playlist_name,
+    p_m3u_url: preparedConfig.m3u_url,
+    p_xtream_url: preparedConfig.xtream_url,
+    p_xtream_user: preparedConfig.xtream_user,
+    p_xtream_pass: preparedConfig.xtream_pass,
+    p_allow_live: allowLive,
+    p_allow_movies: allowMovies,
+    p_allow_series: allowSeries,
+    p_hidden_categories: hiddenList
   };
 
   try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/playlists?on_conflict=mac_address`, {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_playlist_with_code`, {
       method: 'POST',
       headers: {
         'apikey': SUPABASE_KEY,
         'Authorization': `Bearer ${SUPABASE_KEY}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'resolution=merge-duplicates,return=minimal'
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify(payload)
     });
 
-    if (response.ok) {
+    const responseText = await response.text();
+    let result = null;
+    try { result = responseText ? JSON.parse(responseText) : null; } catch (e) { result = responseText; }
+    const resultCode = typeof result === 'string' ? result : (result && (result.message || result.code || ''));
+
+    if (response.ok && resultCode !== 'pairing_code_invalid' && resultCode !== 'pairing_code_expired') {
       document.getElementById('stepInd2').classList.remove('active');
       document.getElementById('stepInd3').classList.add('active');
-      showMsg('step2Status', '✅ Başarılı! Oynatma listeniz ' + preparedConfig.mac_address + ' cihazına tanımlandı. APO STREAM uygulamanızdan onay verin.', true);
+      document.getElementById('pairingCode').value = '';
+      showMsg('step2Status', t('success_sent').replace('{mac}', preparedConfig.mac_address), true);
+    } else if (String(resultCode).includes('pairing_code_invalid')) {
+      showMsg('step2Status', t('err_pairing_invalid'), false);
+      document.getElementById('pairingCode').focus();
+    } else if (String(resultCode).includes('pairing_code_expired')) {
+      showMsg('step2Status', t('err_pairing_expired'), false);
+      document.getElementById('pairingCode').focus();
     } else {
-      const errData = await response.json();
-      showMsg('step2Status', '❌ Kayıt hatası: ' + (errData.message || 'Lütfen tekrar deneyin.'), false);
+      showMsg('step2Status', t('err_save'), false);
     }
   } catch (err) {
-    showMsg('step2Status', '❌ Bağlantı hatası oluştu.', false);
+    showMsg('step2Status', t('err_connection'), false);
   } finally {
     sendBtn.disabled = false;
-    sendBtn.innerText = 'Cihaza gönder';
+    sendBtn.innerText = t('btn_send');
   }
 }
 
