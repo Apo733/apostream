@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>APO STREAM — Next-Gen IPTV Player</title>
+<meta name="description" content="APO STREAM is a fast, remote-friendly IPTV player for Android TV, Google TV, tablets and phones. Connect your Xtream Codes or M3U playlist in minutes.">
+<meta name="theme-color" content="#050508"><meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://apostream.de/"><link rel="icon" href="banner.webp" type="image/webp">
+<meta property="og:type" content="website"><meta property="og:site_name" content="APO STREAM">
+<meta property="og:title" content="APO STREAM — Your playlist, on every screen">
+<meta property="og:description" content="A premium IPTV player for Android TV, Google TV, tablets and phones.">
+<meta property="og:url" content="https://apostream.de/"><meta property="og:image" content="https://apostream.de/anasayfa.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="APO STREAM — Next-Gen IPTV Player">
+<meta name="twitter:description" content="Your Xtream Codes or M3U playlist, beautifully played on every Android screen.">
+<meta name="twitter:image" content="https://apostream.de/anasayfa.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1097,13 +1107,28 @@ footer {
   .specs-grid { grid-template-columns: repeat(2, 1fr); }
   nav a:not(.nav-connect) { display: none; }
 }
+
+html{scroll-padding-top:96px}body{min-height:100vh;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:#7c3aed;color:#fff}.skip-link{position:fixed;left:16px;top:-80px;z-index:1000;background:#fff;color:#111827;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;transition:top .2s}.skip-link:focus{top:16px}
+:focus-visible{outline:3px solid #38bdf8;outline-offset:3px;border-radius:8px}header{box-shadow:0 12px 40px rgba(0,0,0,.28)}nav a{padding:8px 2px}.lang-btn{min-height:42px}.lang-option{width:100%;border:0;background:transparent;text-align:start;font:inherit}
+.hero-showcase{border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:10px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:0 35px 90px rgba(0,0,0,.55),0 0 70px rgba(147,51,234,.18)}.hero-showcase img{border-radius:20px}
+.btn,.submit-btn,.secondary-btn{min-height:50px}.mini-pill,.app-card,.feat-box,.device-card,.spec-item,.start-step,.connect-box,.cat-panel{box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.feat-box,.device-card,.spec-item,.start-step{transition:transform .25s ease,border-color .25s ease}.feat-box:hover,.device-card:hover,.spec-item:hover,.start-step:hover{transform:translateY(-3px);border-color:rgba(168,85,247,.45)}
+.form-input{min-height:52px}.mode-tab{font:inherit;color:inherit}.gallery-item{padding:0;background:#0b0a14;text-align:inherit}.gallery-item img{aspect-ratio:16/9;object-fit:cover}
+details.faq-acc summary{min-height:32px;gap:18px}.footer-links button{background:none;border:0;color:#cbd5e1;font:inherit;font-weight:600;cursor:pointer;padding:6px}.footer-links button:hover{color:#38bdf8}
+.modal-close{float:right;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.06);color:#fff;font-size:24px;cursor:pointer}.lightbox{border:0;width:100%}
+[dir="rtl"] .lang-menu{right:auto;left:0}[dir="rtl"] .modal-close{float:left}
+@media(max-width:980px){.hero-showcase{max-width:760px;margin:auto;width:100%}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){header{height:68px;padding:0 16px}nav{gap:10px}.nav-connect{padding:9px 12px}.lang-btn{padding:8px 9px}.lang-btn span:nth-child(2){display:none}.hero{padding:38px 18px 34px;gap:30px}.hero-text h1{font-size:36px}.hero-btns{flex-direction:column}.section{padding-left:18px;padding-right:18px}.gallery{grid-template-columns:1fr}.specs-grid{grid-template-columns:1fr}.connect-box,.cat-panel{padding:20px}.row-2{grid-template-columns:1fr}.cat-actions{flex-direction:column-reverse}.support-card,.cta-bottom{padding:30px 20px}.modal-overlay{padding:12px}.modal-box{padding:24px 20px}footer{padding:36px 20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 
 <body>
+<a class="skip-link" href="#main" data-i18n="skip_content">İçeriğe geç</a>
 
 <header>
-  <a href="#" class="brand-wrap"><img src="banner.webp" alt="APO STREAM" class="site-logo"></a>
+  <a href="#" class="brand-wrap" aria-label="APO STREAM"><img src="banner.webp" alt="APO STREAM" class="site-logo"></a>
   <nav>
     <a href="#ozellikler" data-i18n="nav_features">Özellikler</a>
     <a href="#cihazlar" data-i18n="nav_devices">Cihazlar</a>
@@ -1112,23 +1137,24 @@ footer {
     <a href="#baglan" class="nav-connect" data-i18n="nav_connect">Bağlan</a>
 
     <div class="lang-dropdown">
-      <button type="button" class="lang-btn" onclick="toggleLangMenu(event)">
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" onclick="toggleLangMenu(event)">
         <img id="currentFlag" src="https://flagcdn.com/w40/tr.png" alt="TR">
         <span id="currentLangLabel">Türkçe</span>
         <span style="font-size:10px;opacity:0.7;">▼</span>
       </button>
       <div class="lang-menu" id="langMenu">
-        <div class="lang-option active" onclick="setLanguage('tr', true)"><img src="https://flagcdn.com/w40/tr.png" alt="TR"> Türkçe</div>
-        <div class="lang-option" onclick="setLanguage('de', true)"><img src="https://flagcdn.com/w40/de.png" alt="DE"> Deutsch</div>
-        <div class="lang-option" onclick="setLanguage('en', true)"><img src="https://flagcdn.com/w40/gb.png" alt="EN"> English</div>
-        <div class="lang-option" onclick="setLanguage('fr', true)"><img src="https://flagcdn.com/w40/fr.png" alt="FR"> Français</div>
-        <div class="lang-option" onclick="setLanguage('ar', true)"><img src="https://flagcdn.com/w40/sa.png" alt="AR"> العربية</div>
-        <div class="lang-option" onclick="setLanguage('ru', true)"><img src="https://flagcdn.com/w40/ru.png" alt="RU"> Русский</div>
+        <button type="button" class="lang-option active" onclick="setLanguage('tr', true)"><img src="https://flagcdn.com/w40/tr.png" alt="TR"> Türkçe</button>
+        <button type="button" class="lang-option" onclick="setLanguage('de', true)"><img src="https://flagcdn.com/w40/de.png" alt="DE"> Deutsch</button>
+        <button type="button" class="lang-option" onclick="setLanguage('en', true)"><img src="https://flagcdn.com/w40/gb.png" alt="EN"> English</button>
+        <button type="button" class="lang-option" onclick="setLanguage('fr', true)"><img src="https://flagcdn.com/w40/fr.png" alt="FR"> Français</button>
+        <button type="button" class="lang-option" onclick="setLanguage('ar', true)"><img src="https://flagcdn.com/w40/sa.png" alt="AR"> العربية</button>
+        <button type="button" class="lang-option" onclick="setLanguage('ru', true)"><img src="https://flagcdn.com/w40/ru.png" alt="RU"> Русский</button>
       </div>
     </div>
   </nav>
 </header>
 
+<main id="main">
 <!-- HERO -->
 <section class="hero">
   <div class="hero-text">
@@ -1150,24 +1176,24 @@ footer {
           <div style="font-size:13px;font-weight:700;color:#fff;">Downloader</div>
           <div style="font-size:11px;color:#94a3b8;" data-i18n="dl_code_hint">Downloader uygulamasında şu kodu girin:</div>
         </div>
-        <div class="downloader-code" onclick="navigator.clipboard.writeText('4755316');this.style.borderColor='#22c55e';" title="Kopyalamak için tıkla">
+        <div class="downloader-code" onclick="navigator.clipboard.writeText('4755316');this.style.borderColor='#22c55e';" title="Kopyalamak için tıkla" data-i18n-title="copy_code" role="button" tabindex="0" aria-label="4755316">
           4755316
         </div>
       </div>
 
       <div style="display:flex;gap:12px;margin-top:2px;">
         <a href="mailto:apostream@web.de" style="flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:10px 14px;text-decoration:none;color:#cbd5e1;font-size:12px;display:flex;align-items:center;gap:8px;">
-          <span>✉️</span> <span><strong>E-posta Destek</strong><br><span style="color:var(--muted);">apostream@web.de</span></span>
+          <span>✉️</span> <span><strong data-i18n="hero_email_support">E-posta Destek</strong><br><span style="color:var(--muted);">apostream@web.de</span></span>
         </a>
         <div style="flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;padding:10px 14px;color:#cbd5e1;font-size:12px;display:flex;align-items:center;gap:8px;">
-          <span>🤖</span> <span><strong>Android 7.0+</strong><br><span style="color:var(--muted);">Google & Android TV dâhil</span></span>
+          <span>🤖</span> <span><strong>Android 7.0+</strong><br><span style="color:var(--muted);" data-i18n="hero_android_note">Google & Android TV dâhil</span></span>
         </div>
       </div>
     </div>
   </div>
 
   <div class="hero-showcase">
-    <img src="anasayfa.png" alt="APO STREAM Ana Ekran">
+    <img src="anasayfa.png" alt="APO STREAM Ana Ekran" data-i18n-alt="alt_home" fetchpriority="high" decoding="async">
   </div>
 </section>
 
@@ -1252,55 +1278,55 @@ footer {
 
     <!-- ADIM 1 -->
     <div class="connect-box" id="step1Box">
-      <label class="form-label" data-i18n="lbl_mac">Cihazın APO STREAM MAC adresi *</label>
+      <label class="form-label" for="macAddress" data-i18n="lbl_mac">Cihazın APO STREAM MAC adresi *</label>
       <div class="input-group">
-        <input type="text" id="macAddress" class="form-input mac-input" placeholder="00:1A:E1:XX:XX:XX" maxlength="17" oninput="formatMac(this)">
+        <input type="text" id="macAddress" class="form-input mac-input" autocomplete="off" spellcheck="false" placeholder="00:1A:E1:XX:XX:XX" maxlength="17" oninput="formatMac(this)">
         <button type="button" class="input-action-btn" onclick="pasteMac()" data-i18n="btn_paste">Yapıştır</button>
       </div>
       <p style="color:var(--muted);font-size:12px;margin-top:-12px;margin-bottom:20px;" data-i18n="mac_hint">Uygulamada görünür: Ayarlar > Hesaplar ve listeler, en altta. Cihazın donanım MAC adresi değildir.</p>
 
       <label class="form-label" data-i18n="lbl_conn_type">Çalma listeniz</label>
       <div class="mode-tabs">
-        <div class="mode-tab active" id="tabXtream" onclick="selectMode('xtream')">Xtream</div>
-        <div class="mode-tab" id="tabM3u" onclick="selectMode('m3u')">M3U Link</div>
+        <button type="button" class="mode-tab active" id="tabXtream" aria-pressed="true" onclick="selectMode('xtream')">Xtream</button>
+        <button type="button" class="mode-tab" id="tabM3u" aria-pressed="false" onclick="selectMode('m3u')">M3U Link</button>
       </div>
 
-      <label class="form-label" data-i18n="lbl_name">Ad (isteğe bağlı)</label>
+      <label class="form-label" for="playlistName" data-i18n="lbl_name">Ad (isteğe bağlı)</label>
       <div class="input-group">
-        <input type="text" id="playlistName" class="form-input" placeholder="Örn: Ev TV" data-i18n-placeholder="ph_playlist_name">
+        <input type="text" id="playlistName" class="form-input" autocomplete="off" placeholder="Örn: Ev TV" data-i18n-placeholder="ph_playlist_name">
       </div>
 
       <div id="xtreamFields">
-        <label class="form-label" data-i18n="lbl_host">Sunucu adresi *</label>
+        <label class="form-label" for="xtreamUrl" data-i18n="lbl_host">Sunucu adresi *</label>
         <div class="input-group">
-          <input type="url" id="xtreamUrl" class="form-input" placeholder="http://...">
+          <input type="url" id="xtreamUrl" class="form-input" autocomplete="url" spellcheck="false" placeholder="http://...">
         </div>
         <div class="row-2">
           <div>
-            <label class="form-label" data-i18n="lbl_user">Kullanıcı adı *</label>
+            <label class="form-label" for="xtreamUser" data-i18n="lbl_user">Kullanıcı adı *</label>
             <div class="input-group">
-              <input type="text" id="xtreamUser" class="form-input" placeholder="Username">
+              <input type="text" id="xtreamUser" class="form-input" autocomplete="username" spellcheck="false" placeholder="Username">
             </div>
           </div>
           <div>
-            <label class="form-label" data-i18n="lbl_pass">Şifre *</label>
+            <label class="form-label" for="xtreamPass" data-i18n="lbl_pass">Şifre *</label>
             <div class="input-group">
-              <input type="password" id="xtreamPass" class="form-input" style="padding-right:55px;" placeholder="Password">
-              <button type="button" class="input-action-btn" onclick="togglePassVisibility()">👁</button>
+              <input type="password" id="xtreamPass" class="form-input" autocomplete="current-password" style="padding-right:55px;" placeholder="Password">
+              <button type="button" class="input-action-btn" onclick="togglePassVisibility()" data-i18n-aria="toggle_password" aria-label="Şifreyi göster veya gizle">👁</button>
             </div>
           </div>
         </div>
       </div>
 
       <div id="m3uFields" style="display:none;">
-        <label class="form-label" data-i18n="lbl_m3u">M3U Link (http://...) *</label>
+        <label class="form-label" for="m3uUrl" data-i18n="lbl_m3u">M3U Link (http://...) *</label>
         <div class="input-group">
-          <input type="url" id="m3uUrl" class="form-input" placeholder="http://sunucuadresi.com/get.php?username=...">
+          <input type="url" id="m3uUrl" class="form-input" autocomplete="url" spellcheck="false" placeholder="http://sunucuadresi.com/get.php?username=...">
         </div>
       </div>
 
       <button type="button" id="nextBtn" class="submit-btn" onclick="goToCategoriesStep()" data-i18n="btn_next">Devam →</button>
-      <div id="step1Status" class="status-msg"></div>
+      <div id="step1Status" class="status-msg" role="status" aria-live="polite"></div>
     </div>
 
     <!-- ADIM 2 -->
@@ -1355,7 +1381,7 @@ footer {
       </div>
 
       <div style="margin-top:22px;">
-        <label class="form-label" data-i18n="lbl_pairing_code">Eşleştirme kodu *</label>
+        <label class="form-label" for="pairingCode" data-i18n="lbl_pairing_code">Eşleştirme kodu *</label>
         <div class="input-group">
           <input type="text" id="pairingCode" class="form-input mac-input" placeholder="123456" maxlength="6" inputmode="numeric" autocomplete="one-time-code" style="direction:ltr;text-align:center;letter-spacing:6px;font-size:20px;font-weight:800;" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
         </div>
@@ -1366,7 +1392,7 @@ footer {
         <button type="button" class="secondary-btn" onclick="backToStep1()" data-i18n="btn_back">← Düzenle</button>
         <button type="button" id="sendFinalBtn" class="submit-btn" onclick="sendFinalToDevice()" data-i18n="btn_send">Cihaza gönder</button>
       </div>
-      <div id="step2Status" class="status-msg"></div>
+      <div id="step2Status" class="status-msg" role="status" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -1380,73 +1406,73 @@ footer {
   </div>
 
   <div class="features-12">
-    <div class="feat-box"><h3>📺 Canlı TV</h3><p>Kategoriler, kanallar ve önizleme yan yana. Tam ekranda oklarla kanal değiştirme, numarayla doğrudan erişim, liste veya logo ızgarası ve saydamlığı ayarlanabilir tam ekran menüsü.</p></div>
-    <div class="feat-box"><h3>⏪ Canlı yayında geri sarma</h3><p>İzlediğiniz kanalda 30 dakikaya kadar geri gidin, tek dokunuşla canlıya dönün. Sağlayıcınız sunuyorsa geçmiş programların tekrarı da oynatılır.</p></div>
-    <div class="feat-box"><h3>⊞ Çoklu ekran</h3><p>Yan yana birden çok kanal, ses seçtiğiniz kanalda. Canlı TV'de bir kanala uzun basınca doğrudan çoklu ekranda açılır. İki maçın çakıştığı akşamlar için.</p></div>
-    <div class="feat-box"><h3>📅 Yayın rehberi (EPG)</h3><p>Tüm kanallarınız için ızgara şeklinde TV rehberi, görüntünün altında yayındaki ve sıradaki program, başlangıcı kaçırmamak için hatırlatma ve saat kayması ayarı.</p></div>
-    <div class="feat-box"><h3>⚽ Spor Merkezi</h3><p>Kanallarınızın rehberinde bulunan maçlar, spora göre saat ve geri sayımla tek ekranda listelenir. Tek dokunuş kanalı açar, diğeri hatırlatma kurar.</p></div>
-    <div class="feat-box"><h3>🏠 Sizi tanıyan bir ana ekran</h3><p>Son izlediğiniz kanallar, «İzlemeye devam et» satırı, film ve dizilerde Top 10 ve listenizdeki yenilikler tek ana ekranda.</p></div>
-    <div class="feat-box"><h3>▶️ Kaldığın yerden devam</h3><p>Filmler ve diziler kaldığınız saniyeden devam eder. «İzlemeye devam et» satırı ana ekranda sizi bekler; oynatma hızı 0,25x ile 3x arasında ayarlanır.</p></div>
-    <div class="feat-box"><h3>⚙️ Tam ekran ve teknik bilgiler</h3><p>Ses, altyazı, uyku zamanlayıcısı, görüntü oranı ve teknik bilgiler (kalite, çözünürlük, kare hızı, kodekler, HDR, 5.1 ses, bit hızı, tampon) tek dokunuşla elinizin altında.</p></div>
-    <div class="feat-box"><h3>👥 Birden fazla hesap</h3><p>İstediğiniz kadar Xtream Codes aboneliği veya M3U listesi ekleyin, ana ekrandan geçiş yapın. Her hesap kendi favorilerini, geçmişini ve kaldığı yeri saklar.</p></div>
-    <div class="feat-box"><h3>🎯 Kanallarınız, sizin sıranız</h3><p>Kullanmadıklarınızı gizleyin: tek bir kategori, aynı ülkeye ait tümü ya da birkaçı birden. Kategorileri yeniden adlandırıp düzenleyin, kanal sırasını değiştirin.</p></div>
-    <div class="feat-box"><h3>🔊 Her yerde çalışan ses</h3><p>Gömülü kod çözücüler Android'in tek başına çözemediği biçimleri destekler (MP2, AC3, E-AC3, DTS, 10 bit HEVC). Artık sessiz kanal yok.</p></div>
-    <div class="feat-box"><h3>🔒 Ebeveyn denetimi</h3><p>Dört haneli bir kod yetişkin kategorilerini ve seçtiğiniz tüm kategorileri kilitler. İçerikleri başka hiçbir yerde görünmez: ne aramada, ne ana sayfada.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat1_t">📺 Canlı TV</h3><p data-i18n="feat1_d">Kategoriler, kanallar ve önizleme yan yana. Tam ekranda oklarla kanal değiştirme, numarayla doğrudan erişim, liste veya logo ızgarası ve saydamlığı ayarlanabilir tam ekran menüsü.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat2_t">⏪ Canlı yayında geri sarma</h3><p data-i18n="feat2_d">İzlediğiniz kanalda 30 dakikaya kadar geri gidin, tek dokunuşla canlıya dönün. Sağlayıcınız sunuyorsa geçmiş programların tekrarı da oynatılır.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat3_t">⊞ Çoklu ekran</h3><p data-i18n="feat3_d">Yan yana birden çok kanal, ses seçtiğiniz kanalda. Canlı TV'de bir kanala uzun basınca doğrudan çoklu ekranda açılır. İki maçın çakıştığı akşamlar için.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat4_t">📅 Yayın rehberi (EPG)</h3><p data-i18n="feat4_d">Tüm kanallarınız için ızgara şeklinde TV rehberi, görüntünün altında yayındaki ve sıradaki program, başlangıcı kaçırmamak için hatırlatma ve saat kayması ayarı.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat5_t">⚽ Spor Merkezi</h3><p data-i18n="feat5_d">Kanallarınızın rehberinde bulunan maçlar, spora göre saat ve geri sayımla tek ekranda listelenir. Tek dokunuş kanalı açar, diğeri hatırlatma kurar.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat6_t">🏠 Sizi tanıyan bir ana ekran</h3><p data-i18n="feat6_d">Son izlediğiniz kanallar, «İzlemeye devam et» satırı, film ve dizilerde Top 10 ve listenizdeki yenilikler tek ana ekranda.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat7_t">▶️ Kaldığın yerden devam</h3><p data-i18n="feat7_d">Filmler ve diziler kaldığınız saniyeden devam eder. «İzlemeye devam et» satırı ana ekranda sizi bekler; oynatma hızı 0,25x ile 3x arasında ayarlanır.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat8_t">⚙️ Tam ekran ve teknik bilgiler</h3><p data-i18n="feat8_d">Ses, altyazı, uyku zamanlayıcısı, görüntü oranı ve teknik bilgiler (kalite, çözünürlük, kare hızı, kodekler, HDR, 5.1 ses, bit hızı, tampon) tek dokunuşla elinizin altında.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat9_t">👥 Birden fazla hesap</h3><p data-i18n="feat9_d">İstediğiniz kadar Xtream Codes aboneliği veya M3U listesi ekleyin, ana ekrandan geçiş yapın. Her hesap kendi favorilerini, geçmişini ve kaldığı yeri saklar.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat10_t">🎯 Kanallarınız, sizin sıranız</h3><p data-i18n="feat10_d">Kullanmadıklarınızı gizleyin: tek bir kategori, aynı ülkeye ait tümü ya da birkaçı birden. Kategorileri yeniden adlandırıp düzenleyin, kanal sırasını değiştirin.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat11_t">🔊 Her yerde çalışan ses</h3><p data-i18n="feat11_d">Gömülü kod çözücüler Android'in tek başına çözemediği biçimleri destekler (MP2, AC3, E-AC3, DTS, 10 bit HEVC). Artık sessiz kanal yok.</p></div>
+    <div class="feat-box"><h3 data-i18n="feat12_t">🔒 Ebeveyn denetimi</h3><p data-i18n="feat12_d">Dört haneli bir kod yetişkin kategorilerini ve seçtiğiniz tüm kategorileri kilitler. İçerikleri başka hiçbir yerde görünmez: ne aramada, ne ana sayfada.</p></div>
   </div>
 </section>
 
 <!-- UYGULAMA ARAYÜZÜ GÖRSELLERİ -->
 <section class="section" id="gorseller">
   <div class="section-head">
-    <span class="section-kicker">EKRAN GÖRÜNTÜLERİ</span>
-    <h2>Uygulama Arayüzü</h2>
-    <p>Büyütmek için görsellerin üzerine tıklayın.</p>
+    <span class="section-kicker" data-i18n="gallery_kicker">EKRAN GÖRÜNTÜLERİ</span>
+    <h2 data-i18n="gallery_title">Uygulama Arayüzü</h2>
+    <p data-i18n="gallery_sub">Büyütmek için görsellerin üzerine tıklayın.</p>
   </div>
   <div class="gallery">
-    <div class="gallery-item" onclick="openLightbox('anasayfa.png')"><img src="anasayfa.png" alt="Ana Sayfa"></div>
-    <div class="gallery-item" onclick="openLightbox('canlitv.png')"><img src="canlitv.png" alt="Canlı TV"></div>
-    <div class="gallery-item" onclick="openLightbox('film-kategori.png')"><img src="film-kategori.png" alt="Film Kategorileri"></div>
-    <div class="gallery-item" onclick="openLightbox('film-detay.png')"><img src="film-detay.png" alt="Film Detay"></div>
-    <div class="gallery-item" onclick="openLightbox('dizi-kategori.png')"><img src="dizi-kategori.png" alt="Dizi Kategorileri"></div>
-    <div class="gallery-item" onclick="openLightbox('dizi-detay.png')"><img src="dizi-detay.png" alt="Dizi Detay"></div>
+    <button type="button" class="gallery-item" onclick="openLightbox('anasayfa.png', this.querySelector('img').alt)"><img src="anasayfa.png" alt="Ana Sayfa" data-i18n-alt="alt_home" loading="lazy" decoding="async"></button>
+    <button type="button" class="gallery-item" onclick="openLightbox('canlitv.png', this.querySelector('img').alt)"><img src="canlitv.png" alt="Canlı TV" data-i18n-alt="alt_live" loading="lazy" decoding="async"></button>
+    <button type="button" class="gallery-item" onclick="openLightbox('film-kategori.png', this.querySelector('img').alt)"><img src="film-kategori.png" alt="Film Kategorileri" data-i18n-alt="alt_movie_categories" loading="lazy" decoding="async"></button>
+    <button type="button" class="gallery-item" onclick="openLightbox('film-detay.png', this.querySelector('img').alt)"><img src="film-detay.png" alt="Film Detay" data-i18n-alt="alt_movie_detail" loading="lazy" decoding="async"></button>
+    <button type="button" class="gallery-item" onclick="openLightbox('dizi-kategori.png', this.querySelector('img').alt)"><img src="dizi-kategori.png" alt="Dizi Kategorileri" data-i18n-alt="alt_series_categories" loading="lazy" decoding="async"></button>
+    <button type="button" class="gallery-item" onclick="openLightbox('dizi-detay.png', this.querySelector('img').alt)"><img src="dizi-detay.png" alt="Dizi Detay" data-i18n-alt="alt_series_detail" loading="lazy" decoding="async"></button>
   </div>
 </section>
 
 <!-- CİHAZLAR -->
 <section class="section" id="cihazlar">
   <div class="section-head">
-    <span class="section-kicker">CİHAZLAR</span>
-    <h2>Tek uygulama, üç kullanım biçimi.</h2>
-    <p>Arayüz, ekrana ve gezinme biçimine göre yeniden düzenlenir — aynı düzenin esnetilmiş hâli değildir.</p>
+    <span class="section-kicker" data-i18n="devices_kicker">CİHAZLAR</span>
+    <h2 data-i18n="devices_title">Tek uygulama, üç kullanım biçimi.</h2>
+    <p data-i18n="devices_sub">Arayüz, ekrana ve gezinme biçimine göre yeniden düzenlenir — aynı düzenin esnetilmiş hâli değildir.</p>
   </div>
   <div class="devices-3">
     <div class="device-card">
-      <div class="device-head"><h3>Televizyon</h3><span class="device-tag">Android TV / Google TV</span></div>
+      <div class="device-head"><h3 data-i18n="device_tv">Televizyon</h3><span class="device-tag">Android TV / Google TV</span></div>
       <ul class="device-list">
-        <li>Kategoriler, kanallar ve oynatıcı aynı anda görünür</li>
-        <li>Tek ekranlı gezinme, alışılmış geri hareketi</li>
-        <li>Her şey kumandayla erişilebilir, fare veya imleç gerekmez</li>
-        <li>Seçici her zaman görünür, sütunlar arasında kaybolmaz</li>
-        <li>Tuş takımıyla kanala doğrudan geçiş</li>
-        <li>Oynatma sırasında ekran açık kalır</li>
+        <li data-i18n="device_item1">Kategoriler, kanallar ve oynatıcı aynı anda görünür</li>
+        <li data-i18n="device_item2">Tek ekranlı gezinme, alışılmış geri hareketi</li>
+        <li data-i18n="device_item3">Her şey kumandayla erişilebilir, fare veya imleç gerekmez</li>
+        <li data-i18n="device_item4">Seçici her zaman görünür, sütunlar arasında kaybolmaz</li>
+        <li data-i18n="device_item5">Tuş takımıyla kanala doğrudan geçiş</li>
+        <li data-i18n="device_item6">Oynatma sırasında ekran açık kalır</li>
       </ul>
     </div>
     <div class="device-card">
-      <div class="device-head"><h3>Tablet</h3><span class="device-tag">7" – 13"</span></div>
+      <div class="device-head"><h3 data-i18n="device_tablet">Tablet</h3><span class="device-tag">7" – 13"</span></div>
       <ul class="device-list">
-        <li>Favorilere eklemek için kanala uzun basın</li>
-        <li>Bir paketi tek bakışta taramak için logo ızgarası</li>
-        <li>Dikey ve yatay kullanım, yeniden yükleme olmadan</li>
-        <li>Dokunmatik hareketlerle parlaklık ve ses kontrolü</li>
+        <li data-i18n="device_item7">Favorilere eklemek için kanala uzun basın</li>
+        <li data-i18n="device_item8">Bir paketi tek bakışta taramak için logo ızgarası</li>
+        <li data-i18n="device_item9">Dikey ve yatay kullanım, yeniden yükleme olmadan</li>
+        <li data-i18n="device_item10">Dokunmatik hareketlerle parlaklık ve ses kontrolü</li>
       </ul>
     </div>
     <div class="device-card">
-      <div class="device-head"><h3>Telefon</h3><span class="device-tag">Android 7+</span></div>
+      <div class="device-head"><h3 data-i18n="device_phone">Telefon</h3><span class="device-tag">Android 7+</span></div>
       <ul class="device-list">
-        <li>Pil için hafifletilmiş logolar ve akıcı animasyonlar</li>
-        <li>Kanal, film ve dizilerde tek yerden hızlı arama</li>
-        <li>Küçük ekranlar için tasarlanmış kompakt düzen</li>
-        <li>Resim içinde resim (PiP) desteği</li>
+        <li data-i18n="device_item11">Pil için hafifletilmiş logolar ve akıcı animasyonlar</li>
+        <li data-i18n="device_item12">Kanal, film ve dizilerde tek yerden hızlı arama</li>
+        <li data-i18n="device_item13">Küçük ekranlar için tasarlanmış kompakt düzen</li>
+        <li data-i18n="device_item14">Resim içinde resim (PiP) desteği</li>
       </ul>
     </div>
   </div>
@@ -1455,42 +1481,42 @@ footer {
 <!-- KAPUTUN ALTINDA TEKNİK DETAYLAR -->
 <section class="section">
   <div class="section-head">
-    <span class="section-kicker">KAPUTUN ALTINDA</span>
-    <h2>Teknik ayrıntılar, dolambaçsız.</h2>
+    <span class="section-kicker" data-i18n="specs_kicker">KAPUTUN ALTINDA</span>
+    <h2 data-i18n="specs_title">Teknik ayrıntılar, dolambaçsız.</h2>
   </div>
   <div class="specs-grid">
-    <div class="spec-item"><div class="spec-label">Oynatma Motoru</div><div class="spec-val">Media3 / ExoPlayer</div></div>
-    <div class="spec-item"><div class="spec-label">Rehber</div><div class="spec-val">XMLTV EPG</div></div>
-    <div class="spec-item"><div class="spec-label">Ses Kod Çözücüleri</div><div class="spec-val">MP2 • AC3 • E-AC3 • DTS</div></div>
-    <div class="spec-item"><div class="spec-label">Kaynaklar</div><div class="spec-val">Xtream Codes • M3U URL</div></div>
-    <div class="spec-item"><div class="spec-label">Yayın Biçimleri</div><div class="spec-val">HLS • MPEG-TS • MP4 • MKV</div></div>
-    <div class="spec-item"><div class="spec-label">En Düşük Android</div><div class="spec-val">Android 7.0 (API 24)</div></div>
-    <div class="spec-item"><div class="spec-label">Diller</div><div class="spec-val">TR • DE • EN • FR • AR • RU</div></div>
-    <div class="spec-item"><div class="spec-label">Uzaktan Kurulum</div><div class="spec-val">apostream.de (MAC)</div></div>
+    <div class="spec-item"><div class="spec-label" data-i18n="spec1_label">Oynatma Motoru</div><div class="spec-val" data-i18n="spec1_val">Media3 / ExoPlayer</div></div>
+    <div class="spec-item"><div class="spec-label" data-i18n="spec2_label">Rehber</div><div class="spec-val" data-i18n="spec2_val">XMLTV EPG</div></div>
+    <div class="spec-item"><div class="spec-label" data-i18n="spec3_label">Ses Kod Çözücüleri</div><div class="spec-val" data-i18n="spec3_val">MP2 • AC3 • E-AC3 • DTS</div></div>
+    <div class="spec-item"><div class="spec-label" data-i18n="spec4_label">Kaynaklar</div><div class="spec-val" data-i18n="spec4_val">Xtream Codes • M3U URL</div></div>
+    <div class="spec-item"><div class="spec-label" data-i18n="spec5_label">Yayın Biçimleri</div><div class="spec-val" data-i18n="spec5_val">HLS • MPEG-TS • MP4 • MKV</div></div>
+    <div class="spec-item"><div class="spec-label" data-i18n="spec6_label">En Düşük Android</div><div class="spec-val" data-i18n="spec6_val">Android 7.0 (API 24)</div></div>
+    <div class="spec-item"><div class="spec-label" data-i18n="spec7_label">Diller</div><div class="spec-val" data-i18n="spec7_val">TR • DE • EN • FR • AR • RU</div></div>
+    <div class="spec-item"><div class="spec-label" data-i18n="spec8_label">Uzaktan Kurulum</div><div class="spec-val" data-i18n="spec8_val">apostream.de (MAC)</div></div>
   </div>
 </section>
 
 <!-- 3 ADIMDA BAŞLANGIÇ -->
 <section class="section" id="baslangic">
   <div class="section-head">
-    <span class="section-kicker">BAŞLANGIÇ</span>
-    <h2>Üç dakika, hepsi bu.</h2>
+    <span class="section-kicker" data-i18n="start_kicker">BAŞLANGIÇ</span>
+    <h2 data-i18n="start_title">Üç dakika, hepsi bu.</h2>
   </div>
   <div class="steps-3">
     <div class="start-step">
       <div class="start-badge">1</div>
-      <h3>Kurun</h3>
-      <p>Doğrudan indirme (APK) veya Downloader kodu (<strong>4755316</strong>) ile televizyon, tablet ve telefona kurun. Üçü için tek uygulama.</p>
+      <h3 data-i18n="start1_t">Kurun</h3>
+      <p data-i18n-html="start1_d">Doğrudan indirme (APK) veya Downloader kodu (<strong>4755316</strong>) ile televizyon, tablet ve telefona kurun. Üçü için tek uygulama.</p>
     </div>
     <div class="start-step">
       <div class="start-badge">2</div>
-      <h3>Kaynağınızı ekleyin</h3>
-      <p>Xtream Codes bilgileri (sunucu, kullanıcı adı, şifre) veya M3U bağlantısı — sağlayıcınızın size verdiği bilgiler. APO STREAM abonelik satmaz.</p>
+      <h3 data-i18n="start2_t">Kaynağınızı ekleyin</h3>
+      <p data-i18n-html="start2_d">Xtream Codes bilgileri (sunucu, kullanıcı adı, şifre) veya M3U bağlantısı — sağlayıcınızın size verdiği bilgiler. APO STREAM abonelik satmaz.</p>
     </div>
     <div class="start-step">
       <div class="start-badge">3</div>
-      <h3>Bir kez yüklenmesini bekleyin</h3>
-      <p>Katalog ilk seferde indirilir, sonra her şey cihazdan okunur. Sonraki açılışlar anındadır.</p>
+      <h3 data-i18n="start3_t">Bir kez yüklenmesini bekleyin</h3>
+      <p data-i18n-html="start3_d">Katalog ilk seferde indirilir, sonra her şey cihazdan okunur. Sonraki açılışlar anındadır.</p>
     </div>
   </div>
 </section>
@@ -1498,45 +1524,45 @@ footer {
 <!-- SIKÇA SORULAN SORULAR -->
 <section class="section" id="sss">
   <div class="section-head">
-    <span class="section-kicker">YARDIM</span>
-    <h2>Sıkça sorulan sorular</h2>
+    <span class="section-kicker" data-i18n="faq_kicker">YARDIM</span>
+    <h2 data-i18n="faq_title">Sıkça sorulan sorular</h2>
   </div>
   <div class="faq-list">
     <details class="faq-acc" open>
-      <summary>APO STREAM kanal sağlıyor mu?</summary>
-      <p>Hayır, asla. Yalnızca bir oynatıcıdır. Bir sağlayıcıdan aboneliğinizin olması ve bilgilerini sizin girmeniz gerekir. Uygulama hiçbir katalog içermez ve satışa sunmaz.</p>
+      <summary data-i18n="faq1_q">APO STREAM kanal sağlıyor mu?</summary>
+      <p data-i18n-html="faq1_a">Hayır, asla. Yalnızca bir oynatıcıdır. Bir sağlayıcıdan aboneliğinizin olması ve bilgilerini sizin girmeniz gerekir. Uygulama hiçbir katalog içermez ve satışa sunmaz.</p>
     </details>
     <details class="faq-acc">
-      <summary>M3U listesi kullanabilir miyim?</summary>
-      <p>Evet. Sağlayıcınızın M3U bağlantısını «M3U Link» sekmesine yapıştırın. <code>get.php</code> biçimindeki bir Xtream bağlantısı otomatik olarak tanınır ve Xtream Codes olarak bağlanır.</p>
+      <summary data-i18n="faq2_q">M3U listesi kullanabilir miyim?</summary>
+      <p data-i18n-html="faq2_a">Evet. Sağlayıcınızın M3U bağlantısını «M3U Link» sekmesine yapıştırın. <code>get.php</code> biçimindeki bir Xtream bağlantısı otomatik olarak tanınır ve Xtream Codes olarak bağlanır.</p>
     </details>
     <details class="faq-acc">
-      <summary>Bir kanalda ses yok. Neden?</summary>
-      <p>Bazı kanallar Android'in tek başına çözemediği bir ses biçimi (AC3 / DTS) yayınlar. Ayarlar'da kod çözücüyü «Otomatik» yapın: APO STREAM kendi çözücüleriyle devreye girer.</p>
+      <summary data-i18n="faq3_q">Bir kanalda ses yok. Neden?</summary>
+      <p data-i18n-html="faq3_a">Bazı kanallar Android'in tek başına çözemediği bir ses biçimi (AC3 / DTS) yayınlar. Ayarlar'da kod çözücüyü «Otomatik» yapın: APO STREAM kendi çözücüleriyle devreye girer.</p>
     </details>
     <details class="faq-acc">
-      <summary>«Erişim reddedildi» veya «hesap başka cihazda kullanılıyor»: ne yapmalı?</summary>
-      <p>Aboneliğiniz aynı anda izleyen cihaz sayısını sınırlar. Diğer cihazda oynatmayı durdurun: APO STREAM bunu algılar ve canlı yayını kendiliğinden yeniden başlatır.</p>
+      <summary data-i18n="faq4_q">«Erişim reddedildi» veya «hesap başka cihazda kullanılıyor»: ne yapmalı?</summary>
+      <p data-i18n-html="faq4_a">Aboneliğiniz aynı anda izleyen cihaz sayısını sınırlar. Diğer cihazda oynatmayı durdurun: APO STREAM bunu algılar ve canlı yayını kendiliğinden yeniden başlatır.</p>
     </details>
     <details class="faq-acc">
-      <summary>Akşamları görüntü takılıyor.</summary>
-      <p>Oynatıcı ve görüntü bölümünde ara belleği artırın, televizyonda Wi-Fi yerine Ethernet kablosunu tercih edin. Aboneliğinizin izin verdiği eşzamanlı bağlantı sayısını da kontrol edin.</p>
+      <summary data-i18n="faq5_q">Akşamları görüntü takılıyor.</summary>
+      <p data-i18n-html="faq5_a">Oynatıcı ve görüntü bölümünde ara belleği artırın, televizyonda Wi-Fi yerine Ethernet kablosunu tercih edin. Aboneliğinizin izin verdiği eşzamanlı bağlantı sayısını da kontrol edin.</p>
     </details>
     <details class="faq-acc">
-      <summary>Birden fazla abonelik kullanabilir miyim?</summary>
-      <p>Evet, sınırsız. Her hesap kendi favorilerini, geçmişini ve devam noktalarını saklar. Uygulama ayarları ise cihaz genelinde ortaktır.</p>
+      <summary data-i18n="faq6_q">Birden fazla abonelik kullanabilir miyim?</summary>
+      <p data-i18n-html="faq6_a">Evet, sınırsız. Her hesap kendi favorilerini, geçmişini ve devam noktalarını saklar. Uygulama ayarları ise cihaz genelinde ortaktır.</p>
     </details>
     <details class="faq-acc">
-      <summary>Bir kanal listemden kayboldu.</summary>
-      <p>Ana ekrandan içerik yenilemesi başlatın. Çoğunlukla sağlayıcı kanalı yalnızca yeniden adlandırmış veya başka bir kategoriye taşımıştır.</p>
+      <summary data-i18n="faq7_q">Bir kanal listemden kayboldu.</summary>
+      <p data-i18n-html="faq7_a">Ana ekrandan içerik yenilemesi başlatın. Çoğunlukla sağlayıcı kanalı yalnızca yeniden adlandırmış veya başka bir kategoriye taşımıştır.</p>
     </details>
     <details class="faq-acc">
-      <summary>Bilgilerim bir yere gönderiliyor mu?</summary>
-      <p>Hayır. Cihazınızda kalır ve yalnızca belirttiğiniz sunucuya bağlanmak için kullanılır. Google otomatik yedeklemesinden hariç tutulur, bu yüzden hiçbir üçüncü taraf sunucuya kopyalanmaz.</p>
+      <summary data-i18n="faq8_q">Bilgilerim bir yere gönderiliyor mu?</summary>
+      <p data-i18n-html="faq8_a">Hayır. Cihazınızda kalır ve yalnızca belirttiğiniz sunucuya bağlanmak için kullanılır. Google otomatik yedeklemesinden hariç tutulur, bu yüzden hiçbir üçüncü taraf sunucuya kopyalanmaz.</p>
     </details>
     <details class="faq-acc">
-      <summary>Çözemediğiniz bir sorun mu var?</summary>
-      <p>Uygulamada Ayarlar > Hakkında bölümünden hata raporunu oluşturun ve görünen APO STREAM MAC adresinizle birlikte <strong>apostream@web.de</strong> adresine iletin.</p>
+      <summary data-i18n="faq9_q">Çözemediğiniz bir sorun mu var?</summary>
+      <p data-i18n-html="faq9_a">Uygulamada Ayarlar > Hakkında bölümünden hata raporunu oluşturun ve görünen APO STREAM MAC adresinizle birlikte <strong>apostream@web.de</strong> adresine iletin.</p>
     </details>
   </div>
 </section>
@@ -1544,63 +1570,64 @@ footer {
 <!-- DESTEK & ALT İNDİRME KARTI -->
 <section class="section" style="padding-top:10px;">
   <div class="support-card">
-    <span class="section-kicker">DESTEK</span>
-    <h2 style="font-size:30px;font-weight:800;margin-bottom:10px;">Bir sorun mu, bir fikir mi?</h2>
-    <p style="color:var(--muted);font-size:14px;max-width:560px;margin:0 auto 22px;">Cihazınızı, uygulama sürümünü ve ilgili kanalın tam adını belirtin — bu bilgiler Ayarlar'daki Hakkında bölümündedir.</p>
+    <span class="section-kicker" data-i18n="support_kicker">DESTEK</span>
+    <h2 style="font-size:30px;font-weight:800;margin-bottom:10px;" data-i18n="support_title">Bir sorun mu, bir fikir mi?</h2>
+    <p style="color:var(--muted);font-size:14px;max-width:560px;margin:0 auto 22px;" data-i18n="support_desc">Cihazınızı, uygulama sürümünü ve ilgili kanalın tam adını belirtin — bu bilgiler Ayarlar'daki Hakkında bölümündedir.</p>
     <a class="btn" href="mailto:apostream@web.de" style="max-width:320px;margin:auto;">✉️ E-mail: apostream@web.de</a>
   </div>
 
   <div class="cta-bottom">
-    <h2 style="font-size:34px;font-weight:800;margin-bottom:10px;">İzlemeye hazır mısınız?</h2>
-    <p style="color:#cbd5e1;font-size:15px;margin-bottom:24px;">Android 7.0 ve üzeri, Google TV ve Android TV dâhil. Downloader Kodu: <strong>4755316</strong></p>
-    <a class="btn" href="https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk">⬇ Doğrudan indirme — APK'yı indir (v2.0.1)</a>
+    <h2 style="font-size:34px;font-weight:800;margin-bottom:10px;" data-i18n="cta_title">İzlemeye hazır mısınız?</h2>
+    <p style="color:#cbd5e1;font-size:15px;margin-bottom:24px;" data-i18n-html="cta_desc">Android 7.0 ve üzeri, Google TV ve Android TV dâhil. Downloader Kodu: <strong>4755316</strong></p>
+    <a class="btn" href="https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk" data-i18n="cta_download">⬇ Doğrudan indirme — APK'yı indir (v2.0.1)</a>
   </div>
 </section>
 
+</main>
 <footer>
-  <strong>APO STREAM</strong> — Android, Android TV ve tablet için IPTV oynatıcı.<br>
-  APO STREAM hiçbir içerik sağlayıcıyla bağlantılı değildir ve hiçbir yayın dağıtmaz. Anılan markalar ilgili sahiplerine aittir.<br>
+  <strong>APO STREAM</strong> — <span data-i18n="footer_tagline">Android, Android TV ve tablet için IPTV oynatıcı.</span><br>
+  <span data-i18n="footer_disclaimer">APO STREAM hiçbir içerik sağlayıcıyla bağlantılı değildir ve hiçbir yayın dağıtmaz. Anılan markalar ilgili sahiplerine aittir.</span><br>
   <div class="footer-links">
-    <a onclick="openModal('privacyModal')">Gizlilik Politikası ve KVKK</a>
-    <a onclick="openModal('termsModal')">Kullanım Koşulları (EULA)</a>
+    <button type="button" onclick="openModal('privacyModal')" data-i18n="footer_privacy">Gizlilik Politikası ve KVKK</button>
+    <button type="button" onclick="openModal('termsModal')" data-i18n="footer_terms">Kullanım Koşulları (EULA)</button>
     <a href="#sss">FAQ</a>
     <a href="mailto:apostream@web.de">apostream@web.de</a>
   </div>
 </footer>
 
 <!-- GİZLİLİK POLİTİKASI MODALI -->
-<div class="modal-overlay" id="privacyModal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="modal-box">
-    <h3>Gizlilik Politikası ve KVKK Aydınlatma Metni</h3>
-    <h4>1. Kısaca</h4>
-    <p>APO STREAM'de reklam gösterilmez ve takip yapılmaz. Oynatma listeleriniz, ayarlarınız ve geçmişiniz cihazınızda kalır. APO STREAM kişisel verilerinizi satmaz ve paylaşmaz.</p>
-    <h4>2. Cihazınızda saklanan veriler</h4>
-    <p>Uygulama cihazınızda oynatma listelerinizi (sunucu adresi, kullanıcı adı, şifre, M3U bağlantıları), favorilerinizi, izleme geçmişinizi, ayarlarınızı (dil, tema, ebeveyn denetimi kodu) ve EPG rehberini saklar. Bu veriler cihazınızdan dışarı aktarılmaz.</p>
-    <h4>3. Web sitesinden cihaza gönderme (apostream.de)</h4>
-    <p>apostream.de üzerinden cihaz MAC adresinize gönderdiğiniz liste bilgileri yalnızca cihazınızın kurulumu tamamlaması için geçici olarak iletilir ve işlem tamamlandığında silinir.</p>
-    <h4>4. İletişim ve Haklarınız</h4>
-    <p>6698 sayılı KVKK ve GDPR kapsamındaki tüm talepleriniz için bize doğrudan <strong>apostream@web.de</strong> adresinden ulaşabilirsiniz.</p>
-    <button class="submit-btn" style="margin-top:20px;" onclick="document.getElementById('privacyModal').style.display='none'">Kapat</button>
+<div class="modal-overlay" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-box"><button type="button" class="modal-close" data-i18n-aria="close" aria-label="Kapat" onclick="closeModal('privacyModal')">×</button>
+    <h3 id="privacyModalTitle" data-i18n="privacy_title">Gizlilik Politikası ve KVKK Aydınlatma Metni</h3>
+    <h4 data-i18n="privacy_h1">1. Kısaca</h4>
+    <p data-i18n-html="privacy_p1">APO STREAM'de reklam gösterilmez ve takip yapılmaz. Oynatma listeleriniz, ayarlarınız ve geçmişiniz cihazınızda kalır. APO STREAM kişisel verilerinizi satmaz ve paylaşmaz.</p>
+    <h4 data-i18n="privacy_h2">2. Cihazınızda saklanan veriler</h4>
+    <p data-i18n-html="privacy_p2">Uygulama cihazınızda oynatma listelerinizi (sunucu adresi, kullanıcı adı, şifre, M3U bağlantıları), favorilerinizi, izleme geçmişinizi, ayarlarınızı (dil, tema, ebeveyn denetimi kodu) ve EPG rehberini saklar. Bu veriler cihazınızdan dışarı aktarılmaz.</p>
+    <h4 data-i18n="privacy_h3">3. Web sitesinden cihaza gönderme (apostream.de)</h4>
+    <p data-i18n-html="privacy_p3">apostream.de üzerinden cihaz MAC adresinize gönderdiğiniz liste bilgileri yalnızca cihazınızın kurulumu tamamlaması için geçici olarak iletilir ve işlem tamamlandığında silinir.</p>
+    <h4 data-i18n="privacy_h4">4. İletişim ve Haklarınız</h4>
+    <p data-i18n-html="privacy_p4">6698 sayılı KVKK ve GDPR kapsamındaki tüm talepleriniz için bize doğrudan <strong>apostream@web.de</strong> adresinden ulaşabilirsiniz.</p>
+    <button class="submit-btn" style="margin-top:20px;" onclick="document.getElementById('privacyModal').style.display='none'" data-i18n="close">Kapat</button>
   </div>
 </div>
 
 <!-- KULLANIM KOŞULLARI MODALI -->
-<div class="modal-overlay" id="termsModal" onclick="if(event.target===this)this.style.display='none'">
-  <div class="modal-box">
-    <h3>Kullanım Koşulları (EULA)</h3>
-    <h4>1. APO STREAM Nedir?</h4>
-    <p>APO STREAM yalnızca bir medya oynatıcıdır. Kendi eklediğiniz oynatma listelerini (Xtream Codes, M3U bağlantıları) oynatır. Hiçbir içerik sağlamaz, satmaz, barındırmaz veya dağıtmaz.</p>
-    <h4>2. Sizin Sorumluluğunuz</h4>
-    <p>Eklediğiniz ve izlediğiniz oynatma listelerinden ve içeriklerden yalnızca siz sorumlusunuz. Bunlara erişim hakkınız olmalı ve ülkenizin yasalarına uymalısınız.</p>
-    <h4>3. İletişim</h4>
-    <p>Her türlü sorunuz için: <strong>apostream@web.de</strong></p>
-    <button class="submit-btn" style="margin-top:20px;" onclick="document.getElementById('termsModal').style.display='none'">Kapat</button>
+<div class="modal-overlay" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-box"><button type="button" class="modal-close" data-i18n-aria="close" aria-label="Kapat" onclick="closeModal('termsModal')">×</button>
+    <h3 id="termsModalTitle" data-i18n="terms_title">Kullanım Koşulları (EULA)</h3>
+    <h4 data-i18n="terms_h1">1. APO STREAM Nedir?</h4>
+    <p data-i18n-html="terms_p1">APO STREAM yalnızca bir medya oynatıcıdır. Kendi eklediğiniz oynatma listelerini (Xtream Codes, M3U bağlantıları) oynatır. Hiçbir içerik sağlamaz, satmaz, barındırmaz veya dağıtmaz.</p>
+    <h4 data-i18n="terms_h2">2. Sizin Sorumluluğunuz</h4>
+    <p data-i18n-html="terms_p2">Eklediğiniz ve izlediğiniz oynatma listelerinden ve içeriklerden yalnızca siz sorumlusunuz. Bunlara erişim hakkınız olmalı ve ülkenizin yasalarına uymalısınız.</p>
+    <h4 data-i18n="terms_h3">3. İletişim</h4>
+    <p data-i18n-html="terms_p3">Her türlü sorunuz için: <strong>apostream@web.de</strong></p>
+    <button class="submit-btn" style="margin-top:20px;" onclick="document.getElementById('termsModal').style.display='none'" data-i18n="close">Kapat</button>
   </div>
 </div>
 
-<div class="lightbox" id="lightbox" onclick="this.style.display='none'">
-  <img id="lightboxImg" src="" alt="Önizleme">
-</div>
+<button type="button" class="lightbox" id="lightbox" data-i18n-aria="close_preview" aria-label="Önizlemeyi kapat" onclick="this.style.display='none'">
+  <img id="lightboxImg" src="" alt="Önizleme" data-i18n-alt="preview">
+</button>
 
 <script>
 const SUPABASE_URL = 'https://lbrzdejeujvyeyutuwrw.supabase.co';
@@ -2116,6 +2143,9 @@ const TRANSLATIONS = {
   }
 };
 
+const EXTRA_TRANSLATIONS = {"tr":{"skip_content":"İçeriğe geç","hero_email_support":"E-posta Destek","hero_android_note":"Google & Android TV dâhil","copy_code":"Kopyalamak için tıkla","toggle_password":"Şifreyi göster veya gizle","feat1_t":"📺 Canlı TV","feat1_d":"Kategoriler, kanallar ve önizleme yan yana. Ok tuşlarıyla gezin, numarayla kanala git, liste veya logo ızgarası seç; tam ekran menünün boyutunu ayarla.","feat2_t":"⏪ Canlı Geri Sarma","feat2_d":"30 dakikaya kadar geri sar, tek dokunuşla canlı yayına dön. Sağlayıcın sunuyorsa kaçırdığın programları yakala.","feat3_t":"⊞ Çoklu Ekran","feat3_d":"Kanalları yan yana izle; ses yalnızca seçili ekrandan gelir. Uzun basarak çoklu ekranı aç.","feat4_t":"📅 EPG Yayın Rehberi","feat4_d":"Izgara görünümünde yayın rehberi, şimdi/sonra bilgisi, hatırlatıcılar ve zaman kaydırma.","feat5_t":"⚽ Spor Merkezi","feat5_d":"Maçlar spora göre, saati ve geri sayımıyla. Kanala gitmek veya hatırlatıcı kurmak için dokun.","feat6_t":"🏠 Seni Tanıyan Ana Sayfa","feat6_d":"Son izlenenler, kaldığın yerden devam, Top 10 ve yeni eklenenler tek ekranda.","feat7_t":"▶️ Kaldığın Yerden Devam Et","feat7_d":"Tam kaldığın saniyeden devam et; oynatma hızını 0.25x ile 3x arasında ayarla.","feat8_t":"⚙️ Tam Ekran ve Teknik Bilgiler","feat8_d":"Ses, altyazı, uyku zamanlayıcısı ve en-boy oranı; kalite, çözünürlük, fps, codec, HDR, 5.1, bit hızı ve tampon bilgisi.","feat9_t":"👥 Birden Çok Hesap","feat9_d":"Sınırsız Xtream ve M3U hesabı; her birinin favorileri, geçmişi ve devam noktaları ayrı.","feat10_t":"🎯 Senin Kanalların, Senin Sıran","feat10_d":"Kanalları gizle, kategorileri düzenle ve sırayı kendine göre değiştir.","feat11_t":"🔊 Her Yerde Ses","feat11_d":"MP2, AC3, E-AC3, DTS ve 10-bit HEVC desteğiyle ses her cihazda çalışır.","feat12_t":"🔒 Ebeveyn Kilidi","feat12_d":"4 haneli kodla kategorileri kilitle; kilitli içerik arama ve ana sayfada gizlenir.","gallery_kicker":"Ekran Görüntüleri","gallery_title":"Uygulama Arayüzü","gallery_sub":"Büyütmek için bir ekran görüntüsüne tıkla.","alt_home":"Ana Sayfa","alt_live":"Canlı TV","alt_movie_categories":"Film Kategorileri","alt_movie_detail":"Film Detayları","alt_series_categories":"Dizi Kategorileri","alt_series_detail":"Dizi Detayları","preview":"Önizleme","close_preview":"Önizlemeyi kapat","devices_kicker":"Cihazlar","devices_title":"Tek Uygulama, Üç Kullanım","devices_sub":"Arayüz cihazına uyum sağlar.","device_tv":"TV","device_item1":"Kategoriler, kanallar ve oynatıcı birlikte","device_item2":"Tek ekran / geri tuşu","device_item3":"Fare gerekmeden kumanda ile kullanım","device_item4":"Seçici her zaman görünür","device_item5":"Numara tuşlarıyla kanal seçimi","device_item6":"Ekran açık kalır","device_tablet":"Tablet","device_item7":"Uzun basarak favorilere ekle","device_item8":"Logo ızgarası","device_item9":"Yeniden yüklemeden dikey/yatay kullanım","device_item10":"Parlaklık ve ses için hareketler","device_phone":"Telefon","device_item11":"Hafif logolar ve akıcı animasyonla pil tasarrufu","device_item12":"Tek yerde hızlı arama","device_item13":"Kompakt görünüm","device_item14":"Resim içinde resim (PiP)","specs_kicker":"Kaputun Altında","specs_title":"Teknik Detaylar","spec1_label":"Oynatma Motoru","spec1_val":"Media3 / ExoPlayer","spec2_label":"Yayın Rehberi","spec2_val":"XMLTV EPG","spec3_label":"Ses Çözücüler","spec3_val":"MP2 • AC3 • E-AC3 • DTS","spec4_label":"Kaynaklar","spec4_val":"Xtream Codes • M3U URL","spec5_label":"Akış Formatları","spec5_val":"HLS • MPEG-TS • MP4 • MKV","spec6_label":"Minimum Android","spec6_val":"Android 7.0 (API 24)","spec7_label":"Diller","spec7_val":"TR • DE • EN • FR • AR • RU","spec8_label":"Uzaktan Kurulum","spec8_val":"apostream.de (MAC)","start_kicker":"Başlarken","start_title":"Üç Dakikada Başla","start1_t":"Uygulamayı Kur","start1_d":"APK ile kur veya Downloader'a <strong>4755316</strong> kodunu gir.","start2_t":"Hesabını Ekle","start2_d":"Xtream veya M3U bilgilerini ekle. Abonelik satmıyoruz; kendi aboneliğini kullanırsın.","start3_t":"İzlemeye Başla","start3_d":"Katalog ilk seferde indirilir, sonra cihazda saklanır ve anında açılır.","faq_kicker":"Yardım","faq_title":"Sık Sorulan Sorular","faq1_q":"Kanalları siz mi sağlıyorsunuz?","faq1_a":"Hayır. APO STREAM yalnızca bir oynatıcıdır; kendi aboneliğin gerekir, katalog sağlamıyoruz.","faq2_q":"M3U kullanabilir miyim?","faq2_a":"Evet. <code>get.php</code> bağlantıları otomatik algılanır.","faq3_q":"Ses yok, ne yapmalıyım?","faq3_a":"AC3/DTS için ses çözücüyü Otomatik olarak ayarla.","faq4_q":"Erişim reddedildi / başka cihaz uyarısı alıyorum.","faq4_a":"Eşzamanlı bağlantı sınırına ulaşmış olabilirsin. Diğer cihazda izlemeyi durdur veya uygulamayı yeniden başlat.","faq5_q":"Akşamları takılma oluyor.","faq5_a":"Tampon ayarını artır, Ethernet kullan ve eşzamanlı bağlantıları kontrol et.","faq6_q":"Birden çok aboneliğim var, kullanabilir miyim?","faq6_a":"Evet, sınırsız hesap ekleyebilirsin. Favoriler ve geçmiş ayrı, ayarlar ortaktır.","faq7_q":"Bir kanal kayboldu.","faq7_a":"Listeyi yenile; sağlayıcın kanalı taşımış olabilir.","faq8_q":"Verilerim gönderiliyor mu?","faq8_a":"Hayır. Veriler cihazda kalır; sunucuna bağlantı dışında gönderilmez ve Google yedeğine dâhil edilmez.","faq9_q":"Sorunum çözülmedi.","faq9_a":"Ayarlar > Hakkında bölümünden rapor gönder ve MAC adresini <strong>apostream@web.de</strong> adresine yaz.","support_kicker":"Destek","support_title":"Sorun mu var, fikrin mi var?","support_desc":"Cihazını, uygulama sürümünü ve kanalı belirt; bu bilgileri Ayarlar > Hakkında bölümünde bulabilirsin.","cta_title":"İzlemeye hazır mısın?","cta_desc":"Android 7.0+ • Google TV / Android TV • Downloader kodu <strong>4755316</strong>","cta_download":"Doğrudan APK v2.0.1 İndir","footer_tagline":"IPTV için premium oynatıcı.","footer_disclaimer":"APO STREAM yalnızca bir oynatıcıdır; içerik sağlamaz, satmaz veya dağıtmaz.","footer_privacy":"Gizlilik / KVKK","footer_terms":"Kullanım Şartları (EULA)","privacy_title":"Gizlilik Politikası","privacy_h1":"1. Kısa Özet","privacy_p1":"Reklam veya izleme yok. Veriler cihazında kalır, satılmaz ve paylaşılmaz.","privacy_h2":"2. Saklanan Veriler","privacy_p2":"Listeler, favoriler, geçmiş, ayarlar ve EPG cihazda saklanır; dışa aktarılmaz.","privacy_h3":"3. Web Sitesinden Cihaza","privacy_p3":"Kurulum bilgileri geçici olarak iletilir ve kurulumdan sonra silinir.","privacy_h4":"4. İletişim ve Hakların","privacy_p4":"KVKK/GDPR kapsamındaki hakların için <strong>apostream@web.de</strong> adresine yaz.","terms_title":"Kullanım Şartları","terms_h1":"1. APO STREAM Nedir?","terms_p1":"Yalnızca bir oynatıcıdır. Xtream/M3U bilgilerini kullanır; içerik sağlamaz, satmaz, barındırmaz veya dağıtmaz.","terms_h2":"2. Sorumluluğun","terms_p2":"Erişim haklarından ve yasalara uymaktan sen sorumlusun.","terms_h3":"3. İletişim","terms_p3":"Soruların için <strong>apostream@web.de</strong> adresine yaz.","close":"Kapat"},"de":{"skip_content":"Zum Inhalt springen","hero_email_support":"E-Mail-Support","hero_android_note":"Inkl. Google & Android TV","copy_code":"Zum Kopieren klicken","toggle_password":"Passwort anzeigen oder ausblenden","feat1_t":"📺 Live-TV","feat1_d":"Kategorien, Kanäle und Vorschau nebeneinander. Mit Pfeiltasten navigieren, per Nummer springen, Liste oder Logo-Raster wählen; Größe des Vollbildmenüs anpassen.","feat2_t":"⏪ Live zurückspulen","feat2_d":"Bis zu 30 Minuten zurückspulen und mit einem Tipp zum Live-Programm zurück. Verpasste Sendungen nachholen, wenn dein Anbieter das anbietet.","feat3_t":"⊞ Mehrbildschirm","feat3_d":"Kanäle nebeneinander sehen; Ton kommt nur vom ausgewählten Bildschirm. Lang drücken, um Mehrbildschirm zu öffnen.","feat4_t":"📅 EPG Programmführer","feat4_d":"Raster-Programmführer mit Jetzt/Danach, Erinnerungen und Zeitversatz.","feat5_t":"⚽ Sportzentrum","feat5_d":"Spiele nach Sportart mit Uhrzeit und Countdown. Tippen, um den Kanal zu öffnen oder eine Erinnerung zu setzen.","feat6_t":"🏠 Startseite, die dich kennt","feat6_d":"Zuletzt gesehen, weiter ansehen, Top 10 und Neuheiten auf einem Bildschirm.","feat7_t":"▶️ Weitersehen","feat7_d":"An der exakten Sekunde fortsetzen; Wiedergabegeschwindigkeit von 0,25x bis 3x einstellen.","feat8_t":"⚙️ Vollbild & Technik","feat8_d":"Ton, Untertitel, Sleep-Timer und Seitenverhältnis; Qualität, Auflösung, fps, Codec, HDR, 5.1, Bitrate und Pufferinfo.","feat9_t":"👥 Mehrere Konten","feat9_d":"Unbegrenzt Xtream- und M3U-Konten; jedes mit eigenen Favoriten, Verlauf und Fortsetzpunkten.","feat10_t":"🎯 Deine Kanäle, deine Reihenfolge","feat10_d":"Kanäle ausblenden, Kategorien ordnen und nach Wunsch sortieren.","feat11_t":"🔊 Ton überall","feat11_d":"MP2-, AC3-, E-AC3-, DTS- und 10-Bit-HEVC-Unterstützung, damit Ton auf jedem Gerät funktioniert.","feat12_t":"🔒 Kindersicherung","feat12_d":"Kategorien mit 4-stelligem Code sperren; gesperrte Inhalte bleiben in Suche und auf der Startseite versteckt.","gallery_kicker":"Screenshots","gallery_title":"App-Oberfläche","gallery_sub":"Klicke auf einen Screenshot, um ihn zu vergrößern.","alt_home":"Startseite","alt_live":"Live-TV","alt_movie_categories":"Filmkategorien","alt_movie_detail":"Filmdetails","alt_series_categories":"Serienkategorien","alt_series_detail":"Seriendetails","preview":"Vorschau","close_preview":"Vorschau schließen","devices_kicker":"Geräte","devices_title":"Eine App, drei Einsätze","devices_sub":"Die Oberfläche passt sich deinem Gerät an.","device_tv":"TV","device_item1":"Kategorien, Kanäle und Player zusammen","device_item2":"Einzelbildschirm / Zurück-Taste","device_item3":"Fernbedienung, keine Maus nötig","device_item4":"Auswahl immer sichtbar","device_item5":"Kanalauswahl mit Zifferntasten","device_item6":"Bildschirm bleibt an","device_tablet":"Tablet","device_item7":"Lang drücken, um zu Favoriten hinzuzufügen","device_item8":"Logo-Raster","device_item9":"Hoch-/Querformat ohne Neuladen","device_item10":"Gesten für Helligkeit und Lautstärke","device_phone":"Handy","device_item11":"Leichte Logos und flüssige Animation sparen Akku","device_item12":"Schnelle Suche an einem Ort","device_item13":"Kompakte Ansicht","device_item14":"Bild-in-Bild (PiP)","specs_kicker":"Unter der Haube","specs_title":"Technische Details","spec1_label":"Wiedergabe-Engine","spec1_val":"Media3 / ExoPlayer","spec2_label":"Programmführer","spec2_val":"XMLTV EPG","spec3_label":"Audio-Decoder","spec3_val":"MP2 • AC3 • E-AC3 • DTS","spec4_label":"Quellen","spec4_val":"Xtream Codes • M3U URL","spec5_label":"Streaming-Formate","spec5_val":"HLS • MPEG-TS • MP4 • MKV","spec6_label":"Mindest-Android","spec6_val":"Android 7.0 (API 24)","spec7_label":"Sprachen","spec7_val":"TR • DE • EN • FR • AR • RU","spec8_label":"Fern-Einrichtung","spec8_val":"apostream.de (MAC)","start_kicker":"Erste Schritte","start_title":"In drei Minuten starten","start1_t":"App installieren","start1_d":"Per APK installieren oder Code <strong>4755316</strong> im Downloader eingeben.","start2_t":"Konto hinzufügen","start2_d":"Xtream- oder M3U-Daten hinzufügen. Wir verkaufen keine Abos; du nutzt dein eigenes.","start3_t":"Lossehen","start3_d":"Der Katalog wird beim ersten Mal geladen, bleibt dann auf dem Gerät und öffnet sofort.","faq_kicker":"Hilfe","faq_title":"Häufige Fragen","faq1_q":"Stellt ihr Kanäle bereit?","faq1_a":"Nein. APO STREAM ist nur ein Player; du brauchst ein eigenes Abo, wir stellen keinen Katalog bereit.","faq2_q":"Kann ich M3U nutzen?","faq2_a":"Ja. <code>get.php</code>-Links werden automatisch erkannt.","faq3_q":"Kein Ton, was tun?","faq3_a":"Für AC3/DTS den Audio-Decoder auf Automatisch stellen.","faq4_q":"Zugriff verweigert / anderes Gerät Warnung.","faq4_a":"Du hast evtl. das Limit gleichzeitiger Verbindungen erreicht. Wiedergabe auf dem anderen Gerät stoppen oder App neu starten.","faq5_q":"Abends ruckelt es.","faq5_a":"Puffer erhöhen, Ethernet nutzen und gleichzeitige Verbindungen prüfen.","faq6_q":"Ich habe mehrere Abos, geht das?","faq6_a":"Ja, unbegrenzt Konten hinzufügen. Favoriten und Verlauf sind getrennt, Einstellungen gemeinsam.","faq7_q":"Ein Kanal ist verschwunden.","faq7_a":"Liste aktualisieren; dein Anbieter hat den Kanal evtl. verschoben.","faq8_q":"Werden meine Daten gesendet?","faq8_a":"Nein. Daten bleiben auf dem Gerät; außer der Verbindung zu deinem Server werden sie nirgendwohin gesendet und sind vom Google-Backup ausgeschlossen.","faq9_q":"Mein Problem ist nicht gelöst.","faq9_a":"Bericht unter Einstellungen > Info senden und MAC-Adresse an <strong>apostream@web.de</strong> mailen.","support_kicker":"Support","support_title":"Problem oder Idee?","support_desc":"Gib Gerät, App-Version und Kanal an; du findest sie unter Einstellungen > Info.","cta_title":"Bereit zum Sehen?","cta_desc":"Android 7.0+ • Google TV / Android TV • Downloader-Code <strong>4755316</strong>","cta_download":"APK v2.0.1 direkt herunterladen","footer_tagline":"Der Premium-Player für IPTV.","footer_disclaimer":"APO STREAM ist nur ein Player; er stellt keine Inhalte bereit, verkauft oder verbreitet sie nicht.","footer_privacy":"Datenschutz / KVKK","footer_terms":"Nutzungsbedingungen (EULA)","privacy_title":"Datenschutzerklärung","privacy_h1":"1. Kurz gesagt","privacy_p1":"Keine Werbung, kein Tracking. Daten bleiben auf deinem Gerät und werden nie verkauft oder geteilt.","privacy_h2":"2. Gespeicherte Daten","privacy_p2":"Listen, Favoriten, Verlauf, Einstellungen und EPG werden auf dem Gerät gespeichert und nicht exportiert.","privacy_h3":"3. Von der Website aufs Gerät","privacy_p3":"Einrichtungsdaten werden vorübergehend übertragen und nach der Einrichtung gelöscht.","privacy_h4":"4. Kontakt & deine Rechte","privacy_p4":"Für deine Rechte nach KVKK/DSGVO schreibe an <strong>apostream@web.de</strong>.","terms_title":"Nutzungsbedingungen","terms_h1":"1. Was ist APO STREAM?","terms_p1":"Nur ein Player. Er nutzt deine Xtream/M3U-Daten; er stellt keine Inhalte bereit, verkauft, hostet oder verbreitet sie nicht.","terms_h2":"2. Deine Verantwortung","terms_p2":"Du bist für deine Zugriffsrechte und die Einhaltung der Gesetze verantwortlich.","terms_h3":"3. Kontakt","terms_p3":"Fragen an <strong>apostream@web.de</strong>.","close":"Schließen"},"en":{"skip_content":"Skip to content","hero_email_support":"Email Support","hero_android_note":"Including Google & Android TV","copy_code":"Click to copy","toggle_password":"Show or hide password","feat1_t":"📺 Live TV","feat1_d":"Categories, channels and preview side by side. Navigate with arrows, jump by number, choose list or logo grid; adjust the fullscreen menu size.","feat2_t":"⏪ Live Rewind","feat2_d":"Rewind up to 30 minutes and return to live with one tap. Catch up on missed programmes if your provider offers it.","feat3_t":"⊞ Multi-Screen","feat3_d":"Watch channels side by side; audio comes only from the selected screen. Long-press to open multi-screen.","feat4_t":"📅 EPG Programme Guide","feat4_d":"Grid guide with now/next info, reminders and time shift.","feat5_t":"⚽ Sports Center","feat5_d":"Matches by sport with time and countdown. Tap to open the channel or set a reminder.","feat6_t":"🏠 Home That Knows You","feat6_d":"Recently watched, continue watching, Top 10 and new additions on one screen.","feat7_t":"▶️ Continue Watching","feat7_d":"Resume at the exact second; adjust playback speed from 0.25x to 3x.","feat8_t":"⚙️ Fullscreen & Technical Info","feat8_d":"Audio, subtitles, sleep timer and aspect ratio; quality, resolution, fps, codec, HDR, 5.1, bitrate and buffer info.","feat9_t":"👥 Multiple Accounts","feat9_d":"Unlimited Xtream and M3U accounts; each with separate favorites, history and resume points.","feat10_t":"🎯 Your Channels, Your Order","feat10_d":"Hide channels, organize categories and reorder them your way.","feat11_t":"🔊 Audio Everywhere","feat11_d":"MP2, AC3, E-AC3, DTS and 10-bit HEVC support so audio works on every device.","feat12_t":"🔒 Parental Lock","feat12_d":"Lock categories with a 4-digit code; locked content stays hidden in search and on Home.","gallery_kicker":"Screenshots","gallery_title":"App Interface","gallery_sub":"Click a screenshot to enlarge it.","alt_home":"Home","alt_live":"Live TV","alt_movie_categories":"Movie Categories","alt_movie_detail":"Movie Details","alt_series_categories":"Series Categories","alt_series_detail":"Series Details","preview":"Preview","close_preview":"Close preview","devices_kicker":"Devices","devices_title":"One App, Three Uses","devices_sub":"The interface adapts to your device.","device_tv":"TV","device_item1":"Categories, channels and player together","device_item2":"Single screen / back button","device_item3":"Remote control, no mouse needed","device_item4":"Selector always visible","device_item5":"Channel selection with number keys","device_item6":"Screen stays on","device_tablet":"Tablet","device_item7":"Long-press to add to favorites","device_item8":"Logo grid","device_item9":"Portrait/landscape without reloading","device_item10":"Gestures for brightness and volume","device_phone":"Phone","device_item11":"Light logos and smooth animation save battery","device_item12":"Fast search in one place","device_item13":"Compact view","device_item14":"Picture-in-picture (PiP)","specs_kicker":"Under the Hood","specs_title":"Technical Details","spec1_label":"Playback Engine","spec1_val":"Media3 / ExoPlayer","spec2_label":"Programme Guide","spec2_val":"XMLTV EPG","spec3_label":"Audio Decoders","spec3_val":"MP2 • AC3 • E-AC3 • DTS","spec4_label":"Sources","spec4_val":"Xtream Codes • M3U URL","spec5_label":"Streaming Formats","spec5_val":"HLS • MPEG-TS • MP4 • MKV","spec6_label":"Minimum Android","spec6_val":"Android 7.0 (API 24)","spec7_label":"Languages","spec7_val":"TR • DE • EN • FR • AR • RU","spec8_label":"Remote Setup","spec8_val":"apostream.de (MAC)","start_kicker":"Getting Started","start_title":"Start in Three Minutes","start1_t":"Install the App","start1_d":"Install via APK or enter code <strong>4755316</strong> in Downloader.","start2_t":"Add Your Account","start2_d":"Add your Xtream or M3U details. We don't sell subscriptions; you use your own.","start3_t":"Start Watching","start3_d":"The catalog downloads the first time, then stays on your device and opens instantly.","faq_kicker":"Help","faq_title":"Frequently Asked Questions","faq1_q":"Do you provide channels?","faq1_a":"No. APO STREAM is only a player; you need your own subscription, we provide no catalog.","faq2_q":"Can I use M3U?","faq2_a":"Yes. <code>get.php</code> links are detected automatically.","faq3_q":"No sound, what should I do?","faq3_a":"For AC3/DTS, set the audio decoder to Automatic.","faq4_q":"I get access denied / another device warning.","faq4_a":"You may have reached the simultaneous connection limit. Stop watching on the other device or restart the app.","faq5_q":"It stutters in the evening.","faq5_a":"Increase the buffer, use Ethernet and check simultaneous connections.","faq6_q":"I have multiple subscriptions, can I use them?","faq6_a":"Yes, add unlimited accounts. Favorites and history are separate, settings are shared.","faq7_q":"A channel disappeared.","faq7_a":"Refresh the list; your provider may have moved the channel.","faq8_q":"Is my data sent anywhere?","faq8_a":"No. Data stays on your device; apart from connecting to your server it isn't sent anywhere and is excluded from Google backup.","faq9_q":"My problem isn't solved.","faq9_a":"Send a report from Settings > About and email your MAC address to <strong>apostream@web.de</strong>.","support_kicker":"Support","support_title":"Problem or idea?","support_desc":"Include your device, app version and channel; you'll find these under Settings > About.","cta_title":"Ready to watch?","cta_desc":"Android 7.0+ • Google TV / Android TV • Downloader code <strong>4755316</strong>","cta_download":"Download APK v2.0.1 directly","footer_tagline":"The premium player for IPTV.","footer_disclaimer":"APO STREAM is only a player; it does not provide, sell or distribute content.","footer_privacy":"Privacy / KVKK","footer_terms":"Terms of Use (EULA)","privacy_title":"Privacy Policy","privacy_h1":"1. In Short","privacy_p1":"No ads or tracking. Data stays on your device and is never sold or shared.","privacy_h2":"2. Stored Data","privacy_p2":"Lists, favorites, history, settings and EPG are stored on your device and not exported.","privacy_h3":"3. From Website to Device","privacy_p3":"Setup details are transferred temporarily and deleted after setup.","privacy_h4":"4. Contact & Your Rights","privacy_p4":"For your rights under KVKK/GDPR, email <strong>apostream@web.de</strong>.","terms_title":"Terms of Use","terms_h1":"1. What Is APO STREAM?","terms_p1":"It is only a player. It uses your Xtream/M3U details; it does not provide, sell, host or distribute content.","terms_h2":"2. Your Responsibility","terms_p2":"You are responsible for your access rights and for complying with the law.","terms_h3":"3. Contact","terms_p3":"Email <strong>apostream@web.de</strong> with any questions.","close":"Close"},"fr":{"skip_content":"Aller au contenu","hero_email_support":"Support e-mail","hero_android_note":"Google & Android TV inclus","copy_code":"Cliquer pour copier","toggle_password":"Afficher ou masquer le mot de passe","feat1_t":"📺 TV en direct","feat1_d":"Catégories, chaînes et aperçu côte à côte. Naviguez avec les flèches, accédez par numéro, choisissez liste ou grille de logos ; ajustez la taille du menu plein écran.","feat2_t":"⏪ Retour en direct","feat2_d":"Revenez jusqu'à 30 minutes en arrière et retournez au direct d'un geste. Rattrapez les programmes manqués si votre fournisseur le propose.","feat3_t":"⊞ Multi-écran","feat3_d":"Regardez les chaînes côte à côte ; le son vient uniquement de l'écran sélectionné. Appui long pour ouvrir le multi-écran.","feat4_t":"📅 Guide EPG","feat4_d":"Guide en grille avec maintenant/ensuite, rappels et décalage temporel.","feat5_t":"⚽ Centre sportif","feat5_d":"Matchs par sport avec heure et compte à rebours. Touchez pour ouvrir la chaîne ou créer un rappel.","feat6_t":"🏠 Accueil qui vous connaît","feat6_d":"Récents, reprise, Top 10 et nouveautés sur un seul écran.","feat7_t":"▶️ Reprendre la lecture","feat7_d":"Reprenez à la seconde exacte ; vitesse de 0,25x à 3x.","feat8_t":"⚙️ Plein écran & technique","feat8_d":"Audio, sous-titres, minuteur de veille et format d'image ; qualité, résolution, fps, codec, HDR, 5.1, débit et tampon.","feat9_t":"👥 Comptes multiples","feat9_d":"Comptes Xtream et M3U illimités ; favoris, historique et reprises séparés pour chacun.","feat10_t":"🎯 Vos chaînes, votre ordre","feat10_d":"Masquez des chaînes, organisez les catégories et réordonnez à votre façon.","feat11_t":"🔊 Audio partout","feat11_d":"Prise en charge MP2, AC3, E-AC3, DTS et HEVC 10 bits pour un son sur chaque appareil.","feat12_t":"🔒 Contrôle parental","feat12_d":"Verrouillez les catégories avec un code à 4 chiffres ; le contenu verrouillé reste masqué dans la recherche et l'accueil.","gallery_kicker":"Captures d'écran","gallery_title":"Interface de l'app","gallery_sub":"Cliquez sur une capture pour l'agrandir.","alt_home":"Accueil","alt_live":"TV en direct","alt_movie_categories":"Catégories de films","alt_movie_detail":"Détails du film","alt_series_categories":"Catégories de séries","alt_series_detail":"Détails de la série","preview":"Aperçu","close_preview":"Fermer l'aperçu","devices_kicker":"Appareils","devices_title":"Une app, trois usages","devices_sub":"L'interface s'adapte à votre appareil.","device_tv":"TV","device_item1":"Catégories, chaînes et lecteur ensemble","device_item2":"Écran unique / bouton retour","device_item3":"Télécommande, sans souris","device_item4":"Sélecteur toujours visible","device_item5":"Choix de chaîne par touches numériques","device_item6":"L'écran reste allumé","device_tablet":"Tablette","device_item7":"Appui long pour ajouter aux favoris","device_item8":"Grille de logos","device_item9":"Portrait/paysage sans rechargement","device_item10":"Gestes pour luminosité et volume","device_phone":"Téléphone","device_item11":"Logos légers et animation fluide pour économiser la batterie","device_item12":"Recherche rapide au même endroit","device_item13":"Vue compacte","device_item14":"Image dans l'image (PiP)","specs_kicker":"Sous le capot","specs_title":"Détails techniques","spec1_label":"Moteur de lecture","spec1_val":"Media3 / ExoPlayer","spec2_label":"Guide des programmes","spec2_val":"XMLTV EPG","spec3_label":"Décodeurs audio","spec3_val":"MP2 • AC3 • E-AC3 • DTS","spec4_label":"Sources","spec4_val":"Xtream Codes • M3U URL","spec5_label":"Formats de streaming","spec5_val":"HLS • MPEG-TS • MP4 • MKV","spec6_label":"Android minimum","spec6_val":"Android 7.0 (API 24)","spec7_label":"Langues","spec7_val":"TR • DE • EN • FR • AR • RU","spec8_label":"Configuration à distance","spec8_val":"apostream.de (MAC)","start_kicker":"Pour commencer","start_title":"Commencez en trois minutes","start1_t":"Installez l'app","start1_d":"Installez via APK ou saisissez le code <strong>4755316</strong> dans Downloader.","start2_t":"Ajoutez votre compte","start2_d":"Ajoutez vos identifiants Xtream ou M3U. Nous ne vendons pas d'abonnements ; utilisez le vôtre.","start3_t":"Commencez à regarder","start3_d":"Le catalogue se télécharge la première fois, puis reste sur l'appareil et s'ouvre instantanément.","faq_kicker":"Aide","faq_title":"Questions fréquentes","faq1_q":"Fournissez-vous des chaînes ?","faq1_a":"Non. APO STREAM est uniquement un lecteur ; il vous faut votre propre abonnement, nous ne fournissons aucun catalogue.","faq2_q":"Puis-je utiliser M3U ?","faq2_a":"Oui. Les liens <code>get.php</code> sont détectés automatiquement.","faq3_q":"Pas de son, que faire ?","faq3_a":"Pour AC3/DTS, réglez le décodeur audio sur Automatique.","faq4_q":"Accès refusé / autre appareil.","faq4_a":"Vous avez peut-être atteint la limite de connexions simultanées. Arrêtez la lecture sur l'autre appareil ou redémarrez l'app.","faq5_q":"Ça saccade le soir.","faq5_a":"Augmentez le tampon, utilisez Ethernet et vérifiez les connexions simultanées.","faq6_q":"J'ai plusieurs abonnements, possible ?","faq6_a":"Oui, comptes illimités. Favoris et historique séparés, réglages partagés.","faq7_q":"Une chaîne a disparu.","faq7_a":"Actualisez la liste ; votre fournisseur a peut-être déplacé la chaîne.","faq8_q":"Mes données sont-elles envoyées ?","faq8_a":"Non. Elles restent sur l'appareil ; hors connexion à votre serveur, elles ne sont envoyées nulle part et sont exclues de la sauvegarde Google.","faq9_q":"Mon problème n'est pas résolu.","faq9_a":"Envoyez un rapport depuis Réglages > À propos et écrivez votre adresse MAC à <strong>apostream@web.de</strong>.","support_kicker":"Support","support_title":"Un problème ou une idée ?","support_desc":"Indiquez appareil, version de l'app et chaîne ; vous les trouverez dans Réglages > À propos.","cta_title":"Prêt à regarder ?","cta_desc":"Android 7.0+ • Google TV / Android TV • Code Downloader <strong>4755316</strong>","cta_download":"Télécharger directement l'APK v2.0.1","footer_tagline":"Le lecteur premium pour l'IPTV.","footer_disclaimer":"APO STREAM est uniquement un lecteur ; il ne fournit, ne vend ni ne distribue de contenu.","footer_privacy":"Confidentialité / KVKK","footer_terms":"Conditions d'utilisation (EULA)","privacy_title":"Politique de confidentialité","privacy_h1":"1. En résumé","privacy_p1":"Pas de publicité ni de suivi. Les données restent sur votre appareil, jamais vendues ni partagées.","privacy_h2":"2. Données stockées","privacy_p2":"Listes, favoris, historique, réglages et EPG sont stockés sur l'appareil et non exportés.","privacy_h3":"3. Du site vers l'appareil","privacy_p3":"Les informations de configuration sont transférées temporairement puis supprimées.","privacy_h4":"4. Contact & vos droits","privacy_p4":"Pour vos droits KVKK/RGPD, écrivez à <strong>apostream@web.de</strong>.","terms_title":"Conditions d'utilisation","terms_h1":"1. Qu'est-ce qu'APO STREAM ?","terms_p1":"Uniquement un lecteur. Il utilise vos identifiants Xtream/M3U ; il ne fournit, vend, héberge ni distribue de contenu.","terms_h2":"2. Votre responsabilité","terms_p2":"Vous êtes responsable de vos droits d'accès et du respect des lois.","terms_h3":"3. Contact","terms_p3":"Écrivez à <strong>apostream@web.de</strong> pour toute question.","close":"Fermer"},"ar":{"skip_content":"تخطَّ إلى المحتوى","hero_email_support":"دعم البريد الإلكتروني","hero_android_note":"يشمل Google وAndroid TV","copy_code":"انقر للنسخ","toggle_password":"إظهار كلمة المرور أو إخفاؤها","feat1_t":"📺 التلفزيون المباشر","feat1_d":"الفئات والقنوات والمعاينة جنبًا إلى جنب. تنقّل بالأسهم، وانتقل برقم القناة، واختر قائمة أو شبكة شعارات؛ واضبط حجم قائمة ملء الشاشة.","feat2_t":"⏪ إرجاع البث المباشر","feat2_d":"أرجع حتى 30 دقيقة وعد إلى البث المباشر بلمسة واحدة. شاهد ما فاتك إذا وفّر مزوّدك ذلك.","feat3_t":"⊞ شاشات متعددة","feat3_d":"شاهد القنوات جنبًا إلى جنب؛ الصوت من الشاشة المحددة فقط. اضغط مطولًا لفتح الشاشات المتعددة.","feat4_t":"📅 دليل البرامج EPG","feat4_d":"دليل شبكي مع الآن/التالي وتذكيرات وإزاحة زمنية.","feat5_t":"⚽ مركز الرياضة","feat5_d":"المباريات حسب الرياضة مع الوقت والعد التنازلي. انقر لفتح القناة أو ضبط تذكير.","feat6_t":"🏠 شاشة رئيسية تعرفك","feat6_d":"المشاهدات الأخيرة ومتابعة المشاهدة وأفضل 10 والجديد في شاشة واحدة.","feat7_t":"▶️ متابعة المشاهدة","feat7_d":"تابع من الثانية نفسها؛ واضبط السرعة من 0.25x إلى 3x.","feat8_t":"⚙️ ملء الشاشة والمعلومات التقنية","feat8_d":"الصوت والترجمة ومؤقّت النوم ونسبة العرض؛ الجودة والدقة وfps والترميز وHDR و5.1 ومعدل البت والتخزين المؤقت.","feat9_t":"👥 حسابات متعددة","feat9_d":"حسابات Xtream وM3U غير محدودة؛ لكل حساب مفضلة وسجل ونقاط متابعة منفصلة.","feat10_t":"🎯 قنواتك، ترتيبك","feat10_d":"أخفِ القنوات ونظّم الفئات وأعد الترتيب كما تريد.","feat11_t":"🔊 صوت في كل مكان","feat11_d":"دعم MP2 وAC3 وE-AC3 وDTS وHEVC ‏10-بت ليعمل الصوت على كل جهاز.","feat12_t":"🔒 قفل الوالدين","feat12_d":"اقفل الفئات برمز من 4 أرقام؛ يبقى المحتوى المقفل مخفيًا في البحث والرئيسية.","gallery_kicker":"لقطات الشاشة","gallery_title":"واجهة التطبيق","gallery_sub":"انقر على لقطة لتكبيرها.","alt_home":"الرئيسية","alt_live":"التلفزيون المباشر","alt_movie_categories":"فئات الأفلام","alt_movie_detail":"تفاصيل الفيلم","alt_series_categories":"فئات المسلسلات","alt_series_detail":"تفاصيل المسلسل","preview":"معاينة","close_preview":"إغلاق المعاينة","devices_kicker":"الأجهزة","devices_title":"تطبيق واحد، ثلاثة استخدامات","devices_sub":"تتكيّف الواجهة مع جهازك.","device_tv":"التلفزيون","device_item1":"الفئات والقنوات والمشغّل معًا","device_item2":"شاشة واحدة / زر الرجوع","device_item3":"جهاز تحكم عن بُعد، دون فأرة","device_item4":"المحدّد ظاهر دائمًا","device_item5":"اختيار القناة بمفاتيح الأرقام","device_item6":"تبقى الشاشة مضيئة","device_tablet":"الجهاز اللوحي","device_item7":"اضغط مطولًا للإضافة إلى المفضلة","device_item8":"شبكة الشعارات","device_item9":"عمودي/أفقي دون إعادة تحميل","device_item10":"إيماءات للسطوع والصوت","device_phone":"الهاتف","device_item11":"شعارات خفيفة وحركة سلسة لتوفير البطارية","device_item12":"بحث سريع في مكان واحد","device_item13":"عرض مضغوط","device_item14":"صورة داخل صورة (PiP)","specs_kicker":"تحت الغطاء","specs_title":"التفاصيل التقنية","spec1_label":"محرك التشغيل","spec1_val":"Media3 / ExoPlayer","spec2_label":"دليل البرامج","spec2_val":"XMLTV EPG","spec3_label":"مفكّكات الصوت","spec3_val":"MP2 • AC3 • E-AC3 • DTS","spec4_label":"المصادر","spec4_val":"Xtream Codes • M3U URL","spec5_label":"صيغ البث","spec5_val":"HLS • MPEG-TS • MP4 • MKV","spec6_label":"الحد الأدنى لأندرويد","spec6_val":"Android 7.0 (API 24)","spec7_label":"اللغات","spec7_val":"TR • DE • EN • FR • AR • RU","spec8_label":"الإعداد عن بُعد","spec8_val":"apostream.de (MAC)","start_kicker":"البدء","start_title":"ابدأ في ثلاث دقائق","start1_t":"ثبّت التطبيق","start1_d":"ثبّت عبر APK أو أدخل الرمز <strong>4755316</strong> في Downloader.","start2_t":"أضف حسابك","start2_d":"أضف بيانات Xtream أو M3U. لا نبيع اشتراكات؛ استخدم اشتراكك.","start3_t":"ابدأ المشاهدة","start3_d":"يُحمَّل الكتالوج أول مرة، ثم يبقى على الجهاز ويفتح فورًا.","faq_kicker":"المساعدة","faq_title":"الأسئلة الشائعة","faq1_q":"هل توفّرون القنوات؟","faq1_a":"لا. APO STREAM مشغّل فقط؛ تحتاج اشتراكك الخاص، ولا نوفّر أي كتالوج.","faq2_q":"هل يمكنني استخدام M3U؟","faq2_a":"نعم. تُكتشف روابط <code>get.php</code> تلقائيًا.","faq3_q":"لا يوجد صوت، ماذا أفعل؟","faq3_a":"لـ AC3/DTS اضبط مفكّك الصوت على تلقائي.","faq4_q":"تم رفض الوصول / جهاز آخر.","faq4_a":"ربما بلغت حد الاتصالات المتزامنة. أوقف المشاهدة على الجهاز الآخر أو أعد تشغيل التطبيق.","faq5_q":"يحدث تقطيع في المساء.","faq5_a":"زد التخزين المؤقت واستخدم Ethernet وتحقق من الاتصالات المتزامنة.","faq6_q":"لدي اشتراكات متعددة، هل يمكن؟","faq6_a":"نعم، حسابات غير محدودة. المفضلة والسجل منفصلان والإعدادات مشتركة.","faq7_q":"اختفت قناة.","faq7_a":"حدّث القائمة؛ ربما نقلها مزوّدك.","faq8_q":"هل تُرسَل بياناتي؟","faq8_a":"لا. تبقى البيانات على الجهاز؛ عدا الاتصال بخادمك لا تُرسَل إلى أي مكان وتُستبعد من نسخ Google الاحتياطي.","faq9_q":"لم تُحل مشكلتي.","faq9_a":"أرسل تقريرًا من الإعدادات > حول واكتب عنوان MAC إلى <strong>apostream@web.de</strong>.","support_kicker":"الدعم","support_title":"مشكلة أو فكرة؟","support_desc":"اذكر الجهاز وإصدار التطبيق والقناة؛ ستجدها في الإعدادات > حول.","cta_title":"جاهز للمشاهدة؟","cta_desc":"Android 7.0+ • Google TV / Android TV • رمز Downloader <strong>4755316</strong>","cta_download":"تنزيل APK v2.0.1 مباشرة","footer_tagline":"المشغّل المميز لـ IPTV.","footer_disclaimer":"APO STREAM مشغّل فقط؛ لا يوفّر المحتوى ولا يبيعه ولا يوزّعه.","footer_privacy":"الخصوصية / KVKK","footer_terms":"شروط الاستخدام (EULA)","privacy_title":"سياسة الخصوصية","privacy_h1":"1. باختصار","privacy_p1":"لا إعلانات ولا تتبّع. تبقى البيانات على جهازك ولا تُباع ولا تُشارك أبدًا.","privacy_h2":"2. البيانات المخزنة","privacy_p2":"تُخزَّن القوائم والمفضلة والسجل والإعدادات وEPG على الجهاز ولا تُصدَّر.","privacy_h3":"3. من الموقع إلى الجهاز","privacy_p3":"تُنقل بيانات الإعداد مؤقتًا وتُحذف بعد الإعداد.","privacy_h4":"4. التواصل وحقوقك","privacy_p4":"لحقوقك وفق KVKK/GDPR راسل <strong>apostream@web.de</strong>.","terms_title":"شروط الاستخدام","terms_h1":"1. ما هو APO STREAM؟","terms_p1":"مشغّل فقط. يستخدم بيانات Xtream/M3U الخاصة بك؛ لا يوفّر المحتوى ولا يبيعه ولا يستضيفه ولا يوزّعه.","terms_h2":"2. مسؤوليتك","terms_p2":"أنت مسؤول عن حقوق الوصول والامتثال للقوانين.","terms_h3":"3. التواصل","terms_p3":"راسل <strong>apostream@web.de</strong> لأي أسئلة.","close":"إغلاق"},"ru":{"skip_content":"Перейти к содержимому","hero_email_support":"Поддержка по e-mail","hero_android_note":"Включая Google и Android TV","copy_code":"Нажмите, чтобы скопировать","toggle_password":"Показать или скрыть пароль","feat1_t":"📺 Прямой эфир","feat1_d":"Категории, каналы и предпросмотр рядом. Навигация стрелками, переход по номеру, список или сетка логотипов; настройка размера полноэкранного меню.","feat2_t":"⏪ Перемотка эфира","feat2_d":"Перемотка до 30 минут назад и возврат к эфиру одним нажатием. Досмотр пропущенного, если провайдер это предлагает.","feat3_t":"⊞ Мультиэкран","feat3_d":"Каналы рядом; звук только с выбранного экрана. Долгое нажатие открывает мультиэкран.","feat4_t":"📅 Телегид EPG","feat4_d":"Сетка программы, сейчас/далее, напоминания и сдвиг времени.","feat5_t":"⚽ Спортцентр","feat5_d":"Матчи по видам спорта со временем и обратным отсчётом. Нажмите, чтобы открыть канал или поставить напоминание.","feat6_t":"🏠 Главный экран, который вас знает","feat6_d":"Недавнее, продолжить просмотр, Топ-10 и новинки на одном экране.","feat7_t":"▶️ Продолжить просмотр","feat7_d":"Продолжение с точной секунды; скорость от 0,25x до 3x.","feat8_t":"⚙️ Полный экран и техника","feat8_d":"Звук, субтитры, таймер сна и соотношение сторон; качество, разрешение, fps, кодек, HDR, 5.1, битрейт и буфер.","feat9_t":"👥 Несколько аккаунтов","feat9_d":"Безлимитные аккаунты Xtream и M3U; у каждого свои избранное, история и точки продолжения.","feat10_t":"🎯 Ваши каналы, ваш порядок","feat10_d":"Скрывайте каналы, организуйте категории и меняйте порядок по-своему.","feat11_t":"🔊 Звук везде","feat11_d":"Поддержка MP2, AC3, E-AC3, DTS и 10-битного HEVC — звук работает на каждом устройстве.","feat12_t":"🔒 Родительский замок","feat12_d":"Блокировка категорий 4-значным кодом; заблокированное скрыто в поиске и на главном экране.","gallery_kicker":"Скриншоты","gallery_title":"Интерфейс приложения","gallery_sub":"Нажмите на скриншот, чтобы увеличить.","alt_home":"Главный экран","alt_live":"Прямой эфир","alt_movie_categories":"Категории фильмов","alt_movie_detail":"Детали фильма","alt_series_categories":"Категории сериалов","alt_series_detail":"Детали сериала","preview":"Предпросмотр","close_preview":"Закрыть предпросмотр","devices_kicker":"Устройства","devices_title":"Одно приложение, три применения","devices_sub":"Интерфейс подстраивается под устройство.","device_tv":"ТВ","device_item1":"Категории, каналы и плеер вместе","device_item2":"Один экран / кнопка назад","device_item3":"Пульт, мышь не нужна","device_item4":"Селектор всегда виден","device_item5":"Выбор канала цифрами","device_item6":"Экран остаётся включённым","device_tablet":"Планшет","device_item7":"Долгое нажатие — в избранное","device_item8":"Сетка логотипов","device_item9":"Портрет/пейзаж без перезагрузки","device_item10":"Жесты яркости и громкости","device_phone":"Телефон","device_item11":"Лёгкие логотипы и плавная анимация экономят батарею","device_item12":"Быстрый поиск в одном месте","device_item13":"Компактный вид","device_item14":"Картинка в картинке (PiP)","specs_kicker":"Под капотом","specs_title":"Технические детали","spec1_label":"Движок воспроизведения","spec1_val":"Media3 / ExoPlayer","spec2_label":"Телегид","spec2_val":"XMLTV EPG","spec3_label":"Аудиодекодеры","spec3_val":"MP2 • AC3 • E-AC3 • DTS","spec4_label":"Источники","spec4_val":"Xtream Codes • M3U URL","spec5_label":"Форматы стриминга","spec5_val":"HLS • MPEG-TS • MP4 • MKV","spec6_label":"Минимум Android","spec6_val":"Android 7.0 (API 24)","spec7_label":"Языки","spec7_val":"TR • DE • EN • FR • AR • RU","spec8_label":"Удалённая настройка","spec8_val":"apostream.de (MAC)","start_kicker":"Начало работы","start_title":"Старт за три минуты","start1_t":"Установите приложение","start1_d":"Установите через APK или введите код <strong>4755316</strong> в Downloader.","start2_t":"Добавьте аккаунт","start2_d":"Добавьте данные Xtream или M3U. Мы не продаём подписки; используйте свою.","start3_t":"Начните смотреть","start3_d":"Каталог скачивается первый раз, затем остаётся на устройстве и открывается мгновенно.","faq_kicker":"Помощь","faq_title":"Частые вопросы","faq1_q":"Вы предоставляете каналы?","faq1_a":"Нет. APO STREAM — только плеер; нужна собственная подписка, каталога мы не предоставляем.","faq2_q":"Можно ли M3U?","faq2_a":"Да. Ссылки <code>get.php</code> определяются автоматически.","faq3_q":"Нет звука, что делать?","faq3_a":"Для AC3/DTS установите аудиодекодер в «Автоматически».","faq4_q":"Доступ запрещён / другое устройство.","faq4_a":"Возможно, достигнут лимит одновременных подключений. Остановите просмотр на другом устройстве или перезапустите приложение.","faq5_q":"Вечером тормозит.","faq5_a":"Увеличьте буфер, используйте Ethernet и проверьте одновременные подключения.","faq6_q":"У меня несколько подписок, можно?","faq6_a":"Да, аккаунтов без лимита. Избранное и история раздельно, настройки общие.","faq7_q":"Канал исчез.","faq7_a":"Обновите список; провайдер мог перенести канал.","faq8_q":"Мои данные отправляются?","faq8_a":"Нет. Данные остаются на устройстве; кроме подключения к вашему серверу никуда не отправляются и исключены из резервной копии Google.","faq9_q":"Проблема не решена.","faq9_a":"Отправьте отчёт из Настройки > О приложении и напишите MAC-адрес на <strong>apostream@web.de</strong>.","support_kicker":"Поддержка","support_title":"Проблема или идея?","support_desc":"Укажите устройство, версию приложения и канал; они в Настройки > О приложении.","cta_title":"Готовы смотреть?","cta_desc":"Android 7.0+ • Google TV / Android TV • Код Downloader <strong>4755316</strong>","cta_download":"Скачать APK v2.0.1 напрямую","footer_tagline":"Премиальный плеер для IPTV.","footer_disclaimer":"APO STREAM — только плеер; он не предоставляет, не продаёт и не распространяет контент.","footer_privacy":"Конфиденциальность / KVKK","footer_terms":"Условия использования (EULA)","privacy_title":"Политика конфиденциальности","privacy_h1":"1. Коротко","privacy_p1":"Без рекламы и трекинга. Данные остаются на устройстве, никогда не продаются и не передаются.","privacy_h2":"2. Хранимые данные","privacy_p2":"Списки, избранное, история, настройки и EPG хранятся на устройстве и не экспортируются.","privacy_h3":"3. С сайта на устройство","privacy_p3":"Данные настройки передаются временно и удаляются после настройки.","privacy_h4":"4. Контакт и ваши права","privacy_p4":"По правам KVKK/GDPR пишите на <strong>apostream@web.de</strong>.","terms_title":"Условия использования","terms_h1":"1. Что такое APO STREAM?","terms_p1":"Только плеер. Использует ваши данные Xtream/M3U; не предоставляет, не продаёт, не хранит и не распространяет контент.","terms_h2":"2. Ваша ответственность","terms_p2":"Вы отвечаете за права доступа и соблюдение законов.","terms_h3":"3. Контакт","terms_p3":"Вопросы — на <strong>apostream@web.de</strong>.","close":"Закрыть"}};
+Object.keys(EXTRA_TRANSLATIONS).forEach(lang => Object.assign(TRANSLATIONS[lang], EXTRA_TRANSLATIONS[lang]));
+
 let currentMode = 'xtream';
 let currentLang = 'en';
 let preparedConfig = null;
@@ -2130,11 +2160,23 @@ window.addEventListener('DOMContentLoaded', () => {
 
 function toggleLangMenu(e) {
   e.stopPropagation();
-  document.getElementById('langMenu').classList.toggle('open');
+  const menu = document.getElementById('langMenu');
+  const open = menu.classList.toggle('open');
+  document.getElementById('langBtn').setAttribute('aria-expanded', String(open));
 }
 
 document.addEventListener('click', () => {
   document.getElementById('langMenu').classList.remove('open');
+  document.getElementById('langBtn').setAttribute('aria-expanded', 'false');
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  document.getElementById('langMenu').classList.remove('open');
+  document.getElementById('langBtn').setAttribute('aria-expanded', 'false');
+  document.getElementById('privacyModal').style.display = 'none';
+  document.getElementById('termsModal').style.display = 'none';
+  document.getElementById('lightbox').style.display = 'none';
 });
 
 function detectLanguage() {
@@ -2177,10 +2219,34 @@ function setLanguage(lang, saveManual = false) {
     const key = el.getAttribute('data-i18n-placeholder');
     if (dict[key]) el.placeholder = dict[key];
   });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+    const key = el.getAttribute('data-i18n-alt');
+    if (dict[key]) el.alt = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    const key = el.getAttribute('data-i18n-title');
+    if (dict[key]) el.title = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const key = el.getAttribute('data-i18n-aria');
+    if (dict[key]) el.setAttribute('aria-label', dict[key]);
+  });
+  document.title = 'APO STREAM — Next-Gen IPTV Player';
 }
 
 function openModal(id) {
-  document.getElementById(id).style.display = 'flex';
+  const modal = document.getElementById(id);
+  modal.style.display = 'flex';
+  const closeBtn = modal.querySelector('.modal-close');
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
 }
 
 function formatMac(input) {
@@ -2207,6 +2273,8 @@ function selectMode(mode) {
   currentMode = mode;
   document.getElementById('tabXtream').classList.toggle('active', mode === 'xtream');
   document.getElementById('tabM3u').classList.toggle('active', mode === 'm3u');
+  document.getElementById('tabXtream').setAttribute('aria-pressed', String(mode === 'xtream'));
+  document.getElementById('tabM3u').setAttribute('aria-pressed', String(mode === 'm3u'));
   document.getElementById('xtreamFields').style.display = mode === 'xtream' ? 'block' : 'none';
   document.getElementById('m3uFields').style.display = mode === 'm3u' ? 'block' : 'none';
 }
@@ -2476,8 +2544,10 @@ function showMsg(elId, msg, isSuccess) {
   el.style.display = 'block';
 }
 
-function openLightbox(src) {
-  document.getElementById('lightboxImg').src = src;
+function openLightbox(src, altText) {
+  const img = document.getElementById('lightboxImg');
+  img.src = src;
+  if (altText) img.alt = altText;
   document.getElementById('lightbox').style.display = 'flex';
 }
 </script>
