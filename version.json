@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "2.0.1",
+  "versionCode": 13,
+  "versionName": "2.0.2",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "• Performans iyileştirmeleri ve hata düzeltmeleri.\n• Telefon ve Tablet icin Dikey/Yatay calisma sistemi eklendi."
+  "releaseNotes": "• Performans ve akıcılık iyileştirildi; uygulama daha hızlı açılıyor, afişler daha çabuk yükleniyor.\n• Kumanda odağı iyileştirildi; afişlerde basılı tutarak gezinme artık kesintisiz çalışıyor.\n• TV görünümü daha minimalist: ekrana daha fazla afiş sığıyor.\n• Açılış introsu düzeltildi; Telegram topluluğu ve Destek bölümü eklendi.\n• Güvenlik: webden liste gönderme artık eşleştirme koduyla korunuyor."
 }
