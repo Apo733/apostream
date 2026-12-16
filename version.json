@@ -2,7 +2,7 @@
   "versionCode": 13,
   "versionName": "2.0.2",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "• Performans ve akıcılık iyileştirildi; uygulama daha hızlı açılıyor, afişler daha çabuk yükleniyor.\n• Kumanda odağı iyileştirildi; afişlerde basılı tutarak gezinme artık kesintisiz çalışıyor.\n• TV görünümü daha minimalist: ekrana daha fazla afiş sığıyor.\n• Açılış introsu düzeltildi; Telegram topluluğu ve Destek bölümü eklendi.\n• Güvenlik: webden liste gönderme artık eşleştirme koduyla korunuyor.",
+  "releaseNotes": "• 📅 EPG yayın rehberi: tüm kanallar ızgara görünümünde, program hatırlatmasıyla.\n• ⏪ Canlı yayında geri sarma: kaçırdığınız anı geri alıp tek dokunuşla canlıya dönün.\n• 🔒 Çocuk kilidi / kategori PIN'i: seçtiğiniz kategoriler kodla korunuyor.\n• ☁️ Hesap senkronu ve yerel yedek: favorileriniz ve ayarlarınız güvende.\n• ⊞ Çoklu ekran: iki yayını aynı anda yan yana izleyin.\n• 🔢 Numarayla kanal değiştirme: kumandadan numarayı yazın, kanal açılsın.\n• 👥 Çoklu sunucu: birden fazla hesabı tek uygulamadan yönetin.\n• 💬 İnternetten altyazı: film ve dizilere uygun altyazıyı otomatik bulun.\n• 🎨 Yeni logo ve yenilenen tasarım; daha hızlı açılış ve akıcı gezinme.",
   "announcement": {
     "id": "ornek-duyuru-1",
     "active": false,
