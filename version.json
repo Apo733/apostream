@@ -1,8 +1,8 @@
 {
-  "versionCode": 14,
-  "versionName": "2.1.0",
+  "versionCode": 15,
+  "versionName": "2.1.1",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "• 📅 Program Rehberi (EPG) ve program hatırlatma\n• ⏪ Canlı yayında geri sarma (sunucu destekliyorsa)\n• 🔒 Çocuk kilidi / kategori PIN'i\n• ☁️ Hesap senkronu, yerel yedek ve Google ile giriş\n• ⊞ Çoklu ekran: iki yayın aynı anda\n• 🔢 Numarayla kanal değiştirme\n• 👥 Birden fazla sunucu aynı anda aktif\n• 💬 İnternetten altyazı: Wyzie, SubDL ve SubDB (ücretsiz)\n• 🧭 Yeni kurulum sihirbazı ve gerçek Apo Stream logosu",
+  "releaseNotes": "• 💬 Altyazı iyileştirildi: doğru altyazı daha hızlı bulunuyor, senkron düzeltildi\n• ⚙️ Ayarlar yenilendi: arama, Canlı TV, Filmler/Diziler, Ağ ve daha fazlası\n• 🌙 Gece / gündüz / sistem modu\n• ➕ Sunucu ekleme kolaylaştı: QR, Stalker ve M3U dosyası desteği\n• 🔢 Tam ekranda numarayla kanal değiştirme\n• ▶️ Dizi detayında İzle / Devam et butonu\n• ⚡ Daha hızlı açılış ve akıcı intro\n• 📱 Telefon ve tablet düzeni iyileştirildi, yeni logo\n• 🛠️ Hata düzeltmeleri ve performans iyileştirmeleri",
   "announcement": {
     "id": "ornek-duyuru-1",
     "active": false,
