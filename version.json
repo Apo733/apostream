@@ -2,7 +2,7 @@
   "versionCode": 16,
   "versionName": "2.1.2",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "• 🔄 Güncelleme ve yenilikler ekranı düzeltildi: notlar artık kaydırılarak okunabiliyor\n• ✨ Minimalist güncelleme tasarımı\n• 🛠️ Hata düzeltmeleri",
+  "releaseNotes": "• 💬 Altyazı iyileştirildi: doğru altyazı daha hızlı bulunuyor, senkron düzeltildi\n• ⚙️ Ayarlar yenilendi: arama, Canlı TV, Filmler/Diziler, Ağ ve daha fazlası\n• 🌙 Gece / gündüz / sistem modu\n• ➕ Sunucu ekleme kolaylaştı: QR, Stalker ve M3U dosyası desteği\n• 🔢 Tam ekranda numarayla kanal değiştirme\n• ▶️ Dizi detayında İzle / Devam et butonu\n• ⚡ Daha hızlı açılış ve akıcı intro\n• 📱 Telefon ve tablet düzeni iyileştirildi, yeni logo\n• 🛠️ Hata düzeltmeleri ve performans iyileştirmeleri",
   "announcement": {
     "id": "ornek-duyuru-1",
     "active": false,
