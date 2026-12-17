@@ -208,15 +208,15 @@ footer strong{color:var(--ink);font-size:15px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .device-logo{width:44px;height:44px;object-fit:contain;flex:0 0 44px}.device-head h3{margin-right:auto}
-/* Sol üst logo etrafında dönen mor ışık */
+/* Sol üst logonun dış çevresinde dönen ince mor ışık şeridi */
 @property --apo-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
-.brand-wrap{position:relative;padding:3px;background:conic-gradient(from var(--apo-angle),rgba(124,58,237,.15) 0deg,#a855f7 55deg,#e9d5ff 85deg,#22d3ee 120deg,rgba(124,58,237,.15) 175deg,rgba(124,58,237,.15) 360deg);animation:apoLogoOrbit 3.2s linear infinite,apoLogoGlow 3.2s ease-in-out infinite}
-header img.site-logo{border-radius:15px}
+.brand-wrap{position:relative;overflow:visible;padding:0;background:#0b0b12;box-shadow:0 6px 18px rgba(124,58,237,.22)}
+.brand-wrap::before{content:"";position:absolute;inset:-4px;border-radius:22px;padding:2px;background:conic-gradient(from var(--apo-angle),transparent 0deg,transparent 205deg,#7c3aed 255deg,#e9d5ff 295deg,#22d3ee 325deg,transparent 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:apoLogoOrbit 3.2s linear infinite;pointer-events:none}
+header img.site-logo{border-radius:18px}
 @keyframes apoLogoOrbit{to{--apo-angle:360deg}}
-@keyframes apoLogoGlow{0%,100%{box-shadow:0 10px 26px rgba(124,58,237,.35),0 0 14px rgba(168,85,247,.45)}50%{box-shadow:0 10px 30px rgba(124,58,237,.5),0 0 30px rgba(168,85,247,.75)}}
 .device-logo-tv{width:92px;height:44px;flex:0 0 92px;object-fit:contain;background:#0b0b12;border-radius:10px}
-@media(max-width:640px){.brand-wrap{padding:3px}}
-@media(prefers-reduced-motion:reduce){.brand-wrap{animation:none}}
+@media(max-width:640px){.brand-wrap{padding:0}.brand-wrap::before{inset:-3px;border-radius:21px}}
+@media(prefers-reduced-motion:reduce){.brand-wrap::before{animation:none}}
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"APO STREAM","applicationCategory":"MultimediaApplication","operatingSystem":"Android 7.0+, Android TV, Google TV","softwareVersion":"2.1.4","url":"https://apostream.de/","downloadUrl":"https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
