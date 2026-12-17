@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "2.1.4",
+  "versionCode": 19,
+  "versionName": "2.1.5",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "• 🎯 Kumanda odağı iyileştirildi: tek basışla akıcı geçişler\n• ↩️ Film/dizi detayından dönünce odak aynı afişte\n• ➡️ Kategoride sağ tuş kategoriyi açar, odak en başta\n• ⚙️ Ayarlarda odak klasörlerin en üstünde, geri dönüşte açık klasörde\n• 🔴 CANLI rozeti kırmızı oldu\n• ✨ HD/FHD/4K kalite rozeti altın sarısı premium görünüm\n• 🛠️ Hata düzeltmeleri",
+  "releaseNotes": "• 🚀 Apo Stream artık cihazla birlikte güvenilir şekilde açılıyor\n• 🖼️ Canlı TV'de resim içinde resim (PiP) düzeltildi\n• ⏱️ Alt bilgi barı ayarlanan süre kadar tam kalıyor\n• 👥 Bağlantı göstergesi anlık: boş yer varsa yeşil, doluysa kırmızı\n• ⏩ İleri/geri sarma toplamı gösteriyor, örn. +45 veya +150 saniye\n• 📡 Daha az tamponlama, daha stabil yayın ve zayıf cihazlarda akıcı kumanda\n• 🔒 Güvenlik iyileştirmeleri ve hata düzeltmeleri",
   "announcement": {
     "id": "ornek-duyuru-1",
     "active": false,
