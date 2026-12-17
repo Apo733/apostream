@@ -1,8 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "2.1.5",
+  "versionCode": 20,
+  "versionName": "2.1.6",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "• 🚀 Apo Stream artık cihazla birlikte güvenilir şekilde açılıyor\n• 🖼️ Canlı TV'de resim içinde resim (PiP) düzeltildi\n• ⏱️ Alt bilgi barı ayarlanan süre kadar tam kalıyor\n• 👥 Bağlantı göstergesi anlık: boş yer varsa yeşil, doluysa kırmızı\n• ⏩ İleri/geri sarma toplamı gösteriyor, örn. +45 veya +150 saniye\n• 📡 Daha az tamponlama, daha stabil yayın ve zayıf cihazlarda akıcı kumanda\n• 🔒 Güvenlik iyileştirmeleri ve hata düzeltmeleri",
+  "releaseNotes": "• 🕐 İzlerken köşede saat göstergesi — Ayarlar > Oynatıcı kısmından canlı TV, film ve dizi için ayrı ayrı açıp kapatabilir, yerini seçebilirsiniz\n• 👥 Bağlantı göstergesi artık \"2 Kişilik • 1 Bağlı\" formatında, doluysa kırmızı\n• ⚙️ Yeni çalışan ayarlar: son kanalla başla, kanal sıralama, izlenenleri gizle, uzun basınca favori — Ayarlar kısmında bulabilirsiniz\n• ⚡ Açılış hızlandı, intro biter bitmez ana ekran geliyor\n• 🎮 Kumanda gezinmesi daha akıcı\n• 📡 Daha stabil bağlantı, daha az tamponlama\n• 🔒 Güvenlik iyileştirmeleri ve hata düzeltmeleri",
   "announcement": {
     "id": "ornek-duyuru-1",
     "active": false,
