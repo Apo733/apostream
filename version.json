@@ -1,8 +1,8 @@
 {
-  "versionCode": 13,
-  "versionName": "2.0.2",
+  "versionCode": 14,
+  "versionName": "2.1.0",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "• 📅 EPG yayın rehberi: tüm kanallar ızgara görünümünde, program hatırlatmasıyla.\n• ⏪ Canlı yayında geri sarma: kaçırdığınız anı geri alıp tek dokunuşla canlıya dönün.\n• 🔒 Çocuk kilidi / kategori PIN'i: seçtiğiniz kategoriler kodla korunuyor.\n• ☁️ Hesap senkronu ve yerel yedek: favorileriniz ve ayarlarınız güvende.\n• ⊞ Çoklu ekran: iki yayını aynı anda yan yana izleyin.\n• 🔢 Numarayla kanal değiştirme: kumandadan numarayı yazın, kanal açılsın.\n• 👥 Çoklu sunucu: birden fazla hesabı tek uygulamadan yönetin.\n• 💬 İnternetten altyazı: film ve dizilere uygun altyazıyı otomatik bulun.\n• 🎨 Yeni logo ve yenilenen tasarım; daha hızlı açılış ve akıcı gezinme.",
+  "releaseNotes": "• 📅 Program Rehberi (EPG) ve program hatırlatma\n• ⏪ Canlı yayında geri sarma (sunucu destekliyorsa)\n• 🔒 Çocuk kilidi / kategori PIN'i\n• ☁️ Hesap senkronu, yerel yedek ve Google ile giriş\n• ⊞ Çoklu ekran: iki yayın aynı anda\n• 🔢 Numarayla kanal değiştirme\n• 👥 Birden fazla sunucu aynı anda aktif\n• 💬 İnternetten altyazı: Wyzie, SubDL ve SubDB (ücretsiz)\n• 🧭 Yeni kurulum sihirbazı ve gerçek Apo Stream logosu",
   "announcement": {
     "id": "ornek-duyuru-1",
     "active": false,
