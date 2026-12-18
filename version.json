@@ -1,8 +1,8 @@
 {
-  "versionCode": 21,
-  "versionName": "2.1.7",
+  "versionCode": 22,
+  "versionName": "2.1.8",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "• 🎮 Kumanda gezinmesi çok daha akıcı — basılı tutarak gezinmede takılma giderildi\n• ↩️ Canlıda sol tuş önceki kanala döner, sağ tuş kanal listesi, bir daha sağ tuş kategoriler\n• 👥 Bağlantı göstergesi yeni sade tasarımıyla bilgi barında saatin altında; köşe konumları da seçilebilir\n• 🔑 Webden liste göndermede eşleştirme kodu hatası düzeltildi\n• ⚡ Stalker listeleri çok daha hızlı yükleniyor, geri tuşuyla iptal edilebilir\n• 🎬 M3U eklerken içerik türü seçimi (Otomatik/Canlı/Film/Dizi) ve daha doğru algılama\n• 📱 Telefonda dikey görünüm düzeltmeleri, MAC ve kod artık tam görünüyor\n• 🌍 Tüm yazılar 6 dilde (TR/DE/EN/FR/AR/RU)\n• ✨ Daha canlı arayüz, Top 10 ve açılış düzeltmeleri",
+  "releaseNotes": "• 🛠️ Açılış sorunu düzeltildi, uygulama artık sorunsuz açılıyor\n• 🎮 Kumanda gezinmesi çok daha akıcı — basılı tutarak gezinmede takılma giderildi\n• ↩️ Canlıda sol tuş önceki kanala döner, sağ tuş kanal listesi, bir daha sağ tuş kategoriler\n• 👥 Bağlantı göstergesi yeni sade tasarımıyla bilgi barında saatin altında; köşe konumları da seçilebilir\n• 🔑 Webden liste göndermede eşleştirme kodu hatası düzeltildi\n• ⚡ Stalker listeleri çok daha hızlı yükleniyor, geri tuşuyla iptal edilebilir\n• 🎬 M3U eklerken içerik türü seçimi (Otomatik/Canlı/Film/Dizi) ve daha doğru algılama\n• 📱 Telefonda dikey görünüm düzeltmeleri, MAC ve kod artık tam görünüyor\n• 🌍 Tüm yazılar 6 dilde (TR/DE/EN/FR/AR/RU)\n• ✨ Daha canlı arayüz, Top 10 ve açılış düzeltmeleri",
   "announcement": {
     "id": "ornek-duyuru-1",
     "active": false,
