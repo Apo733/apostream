@@ -118,7 +118,7 @@ nav>a:not(.nav-connect):not(.nav-download):hover{color:var(--orange);background:
 .mac-input{direction:ltr;text-align:left;font-weight:700;letter-spacing:.06em}
 .input-action-btn{position:absolute;top:50%;inset-inline-end:8px;transform:translateY(-50%);border:1px solid var(--border);background:#fff;color:#6d28d9;font-size:12.5px;font-weight:800;padding:8px 13px;border-radius:10px;cursor:pointer}
 .input-action-btn:hover{background:var(--orange-soft)}
-.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f1f2f6;border-radius:14px;padding:6px;margin-bottom:8px}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#f1f2f6;border-radius:14px;padding:6px;margin-bottom:8px}
 .mode-tab{border:0;background:transparent;padding:13px;border-radius:10px;font-size:14.5px;font-weight:800;color:var(--muted);cursor:pointer;transition:.2s}
 .mode-tab.active{background:linear-gradient(135deg,var(--orange2),#7c3aed);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.35)}
 .row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -417,6 +417,7 @@ header img.site-logo{border-radius:16px;background:transparent}
       <div class="mode-tabs">
         <button type="button" class="mode-tab active" id="tabXtream" aria-pressed="true" onclick="selectMode('xtream')">Xtream</button>
         <button type="button" class="mode-tab" id="tabM3u" aria-pressed="false" onclick="selectMode('m3u')">M3U Link</button>
+        <button type="button" class="mode-tab" id="tabStalker" aria-pressed="false" onclick="selectMode('stalker')">Stalker</button>
       </div>
 
       <label class="form-label" for="playlistName" data-i18n="lbl_name">Ad (isteğe bağlı)</label>
@@ -451,6 +452,19 @@ header img.site-logo{border-radius:16px;background:transparent}
         <div class="input-group">
           <input type="url" id="m3uUrl" class="form-input" autocomplete="url" spellcheck="false" placeholder="http://sunucuadresi.com/get.php?username=...">
         </div>
+      </div>
+
+      <div id="stalkerFields" style="display:none;">
+        <label class="form-label" for="stalkerPortal" data-i18n="lbl_stalker_portal">Stalker portal adresi *</label>
+        <div class="input-group">
+          <input type="url" id="stalkerPortal" class="form-input" autocomplete="url" spellcheck="false" placeholder="http://portal.example.com/c">
+        </div>
+        <label class="form-label" for="stalkerMac" data-i18n="lbl_stalker_mac">Stalker MAC adresi *</label>
+        <div class="input-group">
+          <input type="text" id="stalkerMac" class="form-input mac-input" autocomplete="off" spellcheck="false" placeholder="00:1A:79:XX:XX:XX" maxlength="17" oninput="formatMac(this)">
+          <button type="button" class="input-action-btn" onclick="pasteStalkerMac()" data-i18n="btn_paste">Yapıştır</button>
+        </div>
+        <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:2px;" data-i18n="stalker_mac_hint">Sağlayıcınızın verdiği portal ve abonelik MAC adresi. Yukarıdaki cihaz MAC adresinden farklıdır.</p>
       </div>
 
       <button type="button" id="nextBtn" class="submit-btn" onclick="goToCategoriesStep()" data-i18n="btn_next">Devam →</button>
@@ -864,6 +878,12 @@ const TRANSLATIONS = {
     "lbl_user": "Kullanıcı adı *",
     "lbl_pass": "Şifre *",
     "lbl_m3u": "M3U Link (http://...) *",
+    "lbl_stalker_portal": "Stalker portal adresi *",
+    "lbl_stalker_mac": "Stalker MAC adresi *",
+    "stalker_mac_hint": "Sağlayıcınızın verdiği portal ve abonelik MAC adresi. Yukarıdaki cihaz MAC adresinden farklıdır.",
+    "err_stalker_fields": "Lütfen portal adresini ve Stalker MAC adresini doldurun.",
+    "err_stalker_mac": "Lütfen geçerli bir Stalker MAC adresi girin (örn. 00:1A:79:XX:XX:XX).",
+    "stalker_ready_note": "ℹ️ Stalker listeleri kategori önizlemesi olmadan gönderilir. Eşleştirme kodunu girip “Cihaza gönder”e bastığınızda listeniz tüm kategorileriyle TV'nize aktarılacaktır.",
     "btn_next": "Devam →",
     "lbl_pairing_code": "Eşleştirme kodu *",
     "pairing_hint": "Uygulamada Ayarlar > Hesaplar ve listeler kısmında MAC adresinin altında görünen 6 haneli kodu girin. Kod kısa süre geçerlidir.",
@@ -947,6 +967,12 @@ const TRANSLATIONS = {
     "lbl_user": "Benutzername *",
     "lbl_pass": "Passwort *",
     "lbl_m3u": "M3U-Link (http://...) *",
+    "lbl_stalker_portal": "Stalker-Portaladresse *",
+    "lbl_stalker_mac": "Stalker-MAC-Adresse *",
+    "stalker_mac_hint": "Portal und Abo-MAC-Adresse deines Anbieters. Sie unterscheidet sich von der Geräte-MAC oben.",
+    "err_stalker_fields": "Bitte fülle Portaladresse und Stalker-MAC-Adresse aus.",
+    "err_stalker_mac": "Bitte gib eine gültige Stalker-MAC-Adresse ein (z. B. 00:1A:79:XX:XX:XX).",
+    "stalker_ready_note": "ℹ️ Stalker-Listen werden ohne Kategorie-Vorschau gesendet. Gib den Pairing-Code ein und tippe auf „An Gerät senden“ – deine Liste wird mit allen Kategorien auf deinen TV übertragen.",
     "btn_next": "Weiter →",
     "lbl_pairing_code": "Verbindungscode *",
     "pairing_hint": "Gib den 6-stelligen Code ein, der in der App unter Einstellungen > Konten und Listen unter der MAC-Adresse angezeigt wird. Der Code ist nur kurz gültig.",
@@ -1030,6 +1056,12 @@ const TRANSLATIONS = {
     "lbl_user": "Username *",
     "lbl_pass": "Password *",
     "lbl_m3u": "M3U Link (http://...) *",
+    "lbl_stalker_portal": "Stalker portal address *",
+    "lbl_stalker_mac": "Stalker MAC address *",
+    "stalker_mac_hint": "The portal and subscription MAC address from your provider. It is different from the device MAC address above.",
+    "err_stalker_fields": "Please fill in the portal address and Stalker MAC address.",
+    "err_stalker_mac": "Please enter a valid Stalker MAC address (e.g. 00:1A:79:XX:XX:XX).",
+    "stalker_ready_note": "ℹ️ Stalker playlists are sent without a category preview. Enter the pairing code and press “Send to device” — your playlist will be transferred to your TV with all categories.",
     "btn_next": "Continue →",
     "lbl_pairing_code": "Pairing code *",
     "pairing_hint": "Enter the 6-digit code shown under the MAC address in Settings > Accounts and lists in the app. The code is valid for a short time.",
@@ -1113,6 +1145,12 @@ const TRANSLATIONS = {
     "lbl_user": "Nom d’utilisateur *",
     "lbl_pass": "Mot de passe *",
     "lbl_m3u": "Lien M3U (http://...) *",
+    "lbl_stalker_portal": "Adresse du portail Stalker *",
+    "lbl_stalker_mac": "Adresse MAC Stalker *",
+    "stalker_mac_hint": "Le portail et l’adresse MAC d’abonnement de votre fournisseur. Elle diffère de l’adresse MAC de l’appareil ci-dessus.",
+    "err_stalker_fields": "Veuillez remplir l’adresse du portail et l’adresse MAC Stalker.",
+    "err_stalker_mac": "Veuillez saisir une adresse MAC Stalker valide (ex. 00:1A:79:XX:XX:XX).",
+    "stalker_ready_note": "ℹ️ Les listes Stalker sont envoyées sans aperçu des catégories. Saisissez le code d’appairage et appuyez sur « Envoyer à l’appareil » : votre liste sera transférée sur votre TV avec toutes les catégories.",
     "btn_next": "Continuer →",
     "lbl_pairing_code": "Code d’association *",
     "pairing_hint": "Saisissez le code à 6 chiffres affiché sous l’adresse MAC dans Paramètres > Comptes et listes de l’application. Le code n’est valable que peu de temps.",
@@ -1196,6 +1234,12 @@ const TRANSLATIONS = {
     "lbl_user": "اسم المستخدم *",
     "lbl_pass": "كلمة المرور *",
     "lbl_m3u": "رابط M3U ‏(http://...) *",
+    "lbl_stalker_portal": "عنوان بوابة Stalker *",
+    "lbl_stalker_mac": "عنوان MAC الخاص بـ Stalker *",
+    "stalker_mac_hint": "البوابة وعنوان MAC الخاص بالاشتراك من مزوّدك. يختلف عن عنوان MAC الخاص بالجهاز أعلاه.",
+    "err_stalker_fields": "يرجى ملء عنوان البوابة وعنوان MAC الخاص بـ Stalker.",
+    "err_stalker_mac": "يرجى إدخال عنوان MAC صالح لـ Stalker (مثال: 00:1A:79:XX:XX:XX).",
+    "stalker_ready_note": "ℹ️ تُرسل قوائم Stalker دون معاينة للفئات. أدخل رمز الاقتران واضغط «إرسال إلى الجهاز» وستُنقل قائمتك إلى تلفازك بجميع الفئات.",
     "btn_next": "متابعة ←",
     "lbl_pairing_code": "رمز الاقتران *",
     "pairing_hint": "أدخل الرمز المكون من 6 أرقام الظاهر أسفل عنوان MAC في الإعدادات > الحسابات والقوائم داخل التطبيق. الرمز صالح لفترة قصيرة.",
@@ -1279,6 +1323,12 @@ const TRANSLATIONS = {
     "lbl_user": "Имя пользователя *",
     "lbl_pass": "Пароль *",
     "lbl_m3u": "Ссылка M3U (http://...) *",
+    "lbl_stalker_portal": "Адрес портала Stalker *",
+    "lbl_stalker_mac": "MAC-адрес Stalker *",
+    "stalker_mac_hint": "Портал и MAC-адрес подписки от вашего провайдера. Он отличается от MAC-адреса устройства выше.",
+    "err_stalker_fields": "Заполните адрес портала и MAC-адрес Stalker.",
+    "err_stalker_mac": "Введите действительный MAC-адрес Stalker (например, 00:1A:79:XX:XX:XX).",
+    "stalker_ready_note": "ℹ️ Списки Stalker отправляются без предпросмотра категорий. Введите код сопряжения и нажмите «Отправить на устройство» — список будет передан на ТВ со всеми категориями.",
     "btn_next": "Продолжить →",
     "lbl_pairing_code": "Код подключения *",
     "pairing_hint": "Введите 6-значный код, показанный под MAC-адресом в разделе Настройки > Аккаунты и списки в приложении. Код действует недолго.",
@@ -1407,6 +1457,9 @@ function setLanguage(lang, saveManual = false) {
     const key = el.getAttribute('data-i18n-aria');
     if (dict[key]) el.setAttribute('aria-label', dict[key]);
   });
+  if (preparedConfig && preparedConfig.playlist_type === 'stalker') {
+    document.getElementById('fallbackBanner').innerText = t('stalker_ready_note');
+  }
   document.title = 'APO STREAM — Next-Gen IPTV Player';
 }
 
@@ -1436,6 +1489,15 @@ async function pasteMac() {
   } catch (e) {}
 }
 
+async function pasteStalkerMac() {
+  try {
+    const text = await navigator.clipboard.readText();
+    const el = document.getElementById('stalkerMac');
+    el.value = text;
+    formatMac(el);
+  } catch (e) {}
+}
+
 function togglePassVisibility() {
   const inp = document.getElementById('xtreamPass');
   inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -1445,10 +1507,13 @@ function selectMode(mode) {
   currentMode = mode;
   document.getElementById('tabXtream').classList.toggle('active', mode === 'xtream');
   document.getElementById('tabM3u').classList.toggle('active', mode === 'm3u');
+  document.getElementById('tabStalker').classList.toggle('active', mode === 'stalker');
   document.getElementById('tabXtream').setAttribute('aria-pressed', String(mode === 'xtream'));
   document.getElementById('tabM3u').setAttribute('aria-pressed', String(mode === 'm3u'));
+  document.getElementById('tabStalker').setAttribute('aria-pressed', String(mode === 'stalker'));
   document.getElementById('xtreamFields').style.display = mode === 'xtream' ? 'block' : 'none';
   document.getElementById('m3uFields').style.display = mode === 'm3u' ? 'block' : 'none';
+  document.getElementById('stalkerFields').style.display = mode === 'stalker' ? 'block' : 'none';
 }
 
 function parseM3uToXtream(rawUrl) {
@@ -1470,6 +1535,9 @@ async function goToCategoriesStep() {
   let xtreamUser = document.getElementById('xtreamUser').value.trim();
   let xtreamPass = document.getElementById('xtreamPass').value.trim();
   let m3uUrl = document.getElementById('m3uUrl').value.trim();
+  let stalkerPortal = document.getElementById('stalkerPortal').value.trim().replace(/\/+$/, '');
+  const stalkerMac = document.getElementById('stalkerMac').value.trim().toUpperCase();
+  if (stalkerPortal && !/^https?:\/\//i.test(stalkerPortal)) stalkerPortal = 'http://' + stalkerPortal;
 
   if (mac.length < 17) {
     showMsg('step1Status', t('err_mac'), false);
@@ -1480,6 +1548,15 @@ async function goToCategoriesStep() {
   if (type === 'xtream') {
     if (!xtreamUrl || !xtreamUser || !xtreamPass) {
       showMsg('step1Status', t('err_xtream_fields'), false);
+      return;
+    }
+  } else if (type === 'stalker') {
+    if (!stalkerPortal || !stalkerMac) {
+      showMsg('step1Status', t('err_stalker_fields'), false);
+      return;
+    }
+    if (!/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(stalkerMac)) {
+      showMsg('step1Status', t('err_stalker_mac'), false);
       return;
     }
   } else {
@@ -1507,8 +1584,8 @@ async function goToCategoriesStep() {
     playlist_type: type,
     playlist_name: name,
     m3u_url: type === 'm3u' ? m3uUrl : null,
-    xtream_url: type === 'xtream' ? xtreamUrl : null,
-    xtream_user: type === 'xtream' ? xtreamUser : null,
+    xtream_url: type === 'xtream' ? xtreamUrl : (type === 'stalker' ? stalkerPortal : null),
+    xtream_user: type === 'xtream' ? xtreamUser : (type === 'stalker' ? stalkerMac : null),
     xtream_pass: type === 'xtream' ? xtreamPass : null
   };
 
@@ -1517,6 +1594,7 @@ async function goToCategoriesStep() {
   let series = [];
 
   try {
+    if (type === 'stalker') throw new Error('stalker-no-preview');
     const res = await fetch(`${SUPABASE_URL}/functions/v1/get-categories`, {
       method: 'POST',
       headers: {
@@ -1542,6 +1620,7 @@ async function goToCategoriesStep() {
   if (live.length === 0 && movies.length === 0 && series.length === 0) {
     isFallbackNoCategories = true;
     document.getElementById('catColumnsContainer').style.display = 'none';
+    document.getElementById('fallbackBanner').innerText = type === 'stalker' ? t('stalker_ready_note') : t('fallback_text');
     document.getElementById('fallbackBanner').style.display = 'block';
     document.getElementById('step2Title').innerText = t('ready_title');
     document.getElementById('step2Desc').innerText = t('ready_desc');
@@ -1695,6 +1774,8 @@ async function sendFinalToDevice() {
     } else if (String(resultCode).includes('pairing_code_invalid')) {
       showMsg('step2Status', t('err_pairing_invalid'), false);
       document.getElementById('pairingCode').focus();
+    } else if (String(resultCode).includes('invalid_playlist')) {
+      showMsg('step2Status', t('err_stalker_fields'), false);
     } else if (String(resultCode).includes('pairing_code_expired')) {
       showMsg('step2Status', t('err_pairing_expired'), false);
       document.getElementById('pairingCode').focus();
