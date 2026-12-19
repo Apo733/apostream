@@ -1,8 +1,8 @@
 {
-  "versionCode": 25,
-  "versionName": "2.1.9.2",
+  "versionCode": 26,
+  "versionName": "2.1.9.3",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "• ⚡ Çok daha hızlı ve akıcı → Listeler yağ gibi kayıyor\n• 🔁 Otomatik yeniden bağlanma → Yayın donarsa uygulama kendiliğinden tekrar bağlanır\n• 📨 Hata raporu anında → Raporunuz gönderdiğiniz gibi bize ulaşır\n• 🎬 Film/dizi alt barı → Bağlantı bilgisi ve kategori/sunucu ismi artık burada da var\n• 🖼️ Afişler ve IMDb → Afişler tam görünüyor, IMDb rozetleri net ve altın parlaklığında\n• 📂 Kategori menüsü → Gizleme/şifreleme menüsü düzeltildi\n• 🔒 Düşük bellek → Düşük bellekli cihazlarda kapanma sorunu giderildi\n• 📺 Donma ve intro → Kanal donması ve intro takılması düzeltildi\n• ✨ Alt bar → Renkler ve odak halkası yenilendi",
+  "releaseNotes": "🇮🇹 İtalyanca dil • 🎨 Yeni açık mor tasarım • 👁️ Göz işareti • 🔗 Yedek sunucu adresi • ⚫ AMOLED • 🔠 XXL yazı • 🛠️ Detaylı hata raporu • 🚀 Hız iyileştirmeleri",
   "announcement": {
     "id": "ornek-duyuru-1",
     "active": false,
