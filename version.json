@@ -1,8 +1,8 @@
 {
-  "versionCode": 24,
-  "versionName": "2.1.9.1",
+  "versionCode": 25,
+  "versionName": "2.1.9.2",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "• 🔔 Güncelleme penceresi → Uygulama açıkken yeni sürüm gelirse ana sayfaya/kategoriye geçince ekrana düşer; izlerken bölmez\n• 📁 Ayarlar toplandı → İlgili ayarlar 11 klasörde; aradığını Ayarlar üstündeki aramadan da bulabilirsin\n• ⏰ Süresi biten sunucu uyarısı → Sunucunun süresi gerçekten biterse tarihle birlikte uyarı çıkar; yanlış alarm vermez\n• 🎬 Favoriler seri sırası → Film/dizi serileri kendi aralarında doğru sıraya girer; tekil içeriklerin yeri değişmez\n• 🛠️ HLS çökmesi düzeltildi → Canlı ve film/dizi açılışındaki kapanma giderildi\n• 🎯 Yağ gibi kaydırma → Kategori/afiş/kanal listelerinde basılı tut, liste pürüzsüz kayar, odak kaçmaz\n• 🚀 Performans hafifletildi → Liste hazırlığı arka plana alındı, uygulama daha akıcı\n• 📺 Eski cihazlarda kanal açma → Kanal açılmazsa uygulama alternatif yolları kendiliğinden dener\n• 🖼️ Görüntü iyileştirme kaldırıldı → Görüntü artık olduğu gibi net; ayar da kaldırıldı",
+  "releaseNotes": "• ⚡ Çok daha hızlı ve akıcı → Listeler yağ gibi kayıyor\n• 🔁 Otomatik yeniden bağlanma → Yayın donarsa uygulama kendiliğinden tekrar bağlanır\n• 📨 Hata raporu anında → Raporunuz gönderdiğiniz gibi bize ulaşır\n• 🎬 Film/dizi alt barı → Bağlantı bilgisi ve kategori/sunucu ismi artık burada da var\n• 🖼️ Afişler ve IMDb → Afişler tam görünüyor, IMDb rozetleri net ve altın parlaklığında\n• 📂 Kategori menüsü → Gizleme/şifreleme menüsü düzeltildi\n• 🔒 Düşük bellek → Düşük bellekli cihazlarda kapanma sorunu giderildi\n• 📺 Donma ve intro → Kanal donması ve intro takılması düzeltildi\n• ✨ Alt bar → Renkler ve odak halkası yenilendi",
   "announcement": {
     "id": "ornek-duyuru-1",
     "active": false,
