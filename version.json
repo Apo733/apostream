@@ -2,14 +2,5 @@
   "versionCode": 28,
   "versionName": "2.1.9.5",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "✨ Yenilikler\n• ℹ️ Bilgi butonu: kanal, film ve dizi detayları tek dokunuşla\n• 🎬 Sonraki bölüm cam tüpü, altın play\n• 🖤 Siyah AMOLED varsayılan tema\n• 👤 Hesap QR ile girme, senkron seçimi\n• 🗂️ Kategori Tümünü Gizle/Göster, logosuz kanallara otomatik logo\n• 🔔 Duyurular anında geliyor\n\n🔧 Düzeltmeler\n• Film açılmama ve çökme düzeltmeleri\n• Bağlı sayısı gerçek ve hızlı\n• Yapıştırma desteği\n• Buton yazıları her dilde tam görünüyor\n• Kanal logoları düzeltildi\n• Hız ve akıcılık iyileştirmeleri\n\n📱 Telegram: t.me/apostreamapp",
-  "announcement": {
-    "id": "surum-2195-20261220",
-    "active": true,
-    "title": "🚀 Apo Stream 2.1.9.5 Yayınlandı!",
-    "message": "✨ Yenilikler\n• ℹ️ Bilgi butonu: kanal, film ve dizi detayları tek dokunuşla\n• 🎬 Sonraki bölüm cam tüpü, altın play\n• 🖤 Siyah AMOLED varsayılan tema\n• 👤 Hesap QR ile girme, senkron seçimi\n• 🗂️ Kategori Tümünü Gizle/Göster, logosuz kanallara otomatik logo\n• 🔔 Duyurular anında geliyor\n\n🔧 Düzeltmeler\n• Film açılmama ve çökme düzeltmeleri\n• Bağlı sayısı gerçek ve hızlı\n• Yapıştırma desteği\n• Buton yazıları her dilde tam görünüyor\n• Kanal logoları düzeltildi\n• Hız ve akıcılık iyileştirmeleri\n\n📱 Telegram: t.me/apostreamapp",
-    "buttonText": "",
-    "buttonUrl": "",
-    "expiresAt": ""
-  }
+  "releaseNotes": "✨ Yenilikler\n• ℹ️ Bilgi butonu: kanal, film ve dizi detayları tek dokunuşla\n• 🎬 Sonraki bölüm cam tüpü, altın play\n• 🖤 Siyah AMOLED varsayılan tema\n• 👤 Hesap QR ile girme, senkron seçimi\n• 🗂️ Kategori Tümünü Gizle/Göster, logosuz kanallara otomatik logo\n• 🔔 Duyurular anında geliyor\n\n🔧 Düzeltmeler\n• Film açılmama ve çökme düzeltmeleri\n• Bağlı sayısı gerçek ve hızlı\n• Yapıştırma desteği\n• Buton yazıları her dilde tam görünüyor\n• Kanal logoları düzeltildi\n• Hız ve akıcılık iyileştirmeleri\n\n📱 Telegram: t.me/apostreamapp"
 }
