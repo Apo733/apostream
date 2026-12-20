@@ -4,10 +4,10 @@
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
   "releaseNotes": "🎨 12 premium tema, varsayılan Grafit • 🌍 39 dil • 🖼️ 6 ikon seti • 📱 Telefon dikey modu yenilendi • ⚡ Çok hızlı kanal geçişi ve sunucu ekleme (maks. 10 sn) • 🏷️ Logosuz kanallara otomatik logo • 👁️ Kil göz rozeti",
   "announcement": {
-    "id": "ornek-duyuru-1",
-    "active": false,
-    "title": "Duyuru başlığı buraya",
-    "message": "Duyuru mesajı buraya yazılır.",
+    "id": "yeni-surum-yolda-20261220",
+    "active": true,
+    "title": "🚀 Apo Stream Yeni Sürüm Yolda!",
+    "message": "Yaklaşan güncellemede sizleri neler bekliyor:\n\nℹ️ Bilgi Butonu: İzlerken çıkmadan kanal/film/dizi bilgisi; açıklama, IMDb puanı, oyuncular, şu an/sonraki program.\n\n🔧 Düzeltmeler:\n- Kategori seçiminde odak sorunu kökten düzeltildi\n- Yazı kutularında imleç artık belirgin\n- Bilgi bandı ayarladığınız süre kadar kalıyor\n- Logosuz kanallarda boş kutu yok, gerçek logo eşleştirme geldi\n- Tünel modu siyah ekran yapan cihazlarda kendiliğinden kapanıyor\n- Bağlantı sayısı her yerde doğru ve taze\n- Uygulama donmasına yol açan sorun giderildi\n\n⚡ Hız ve hafiflik:\n- Arama çok daha hızlı (büyük listelerde bile anında)\n- Program rehberi arka planda hazır geliyor\n- Kanal geçişi hızı korundu, tampon kendini ayarlıyor\n- Uygulama boyutu küçüldü, RAM kullanımı azaldı\n\n🔔 Güncelleme bildirimi artık anında geliyor, izlerken rahatsız etmiyor.\n🌍 Altyazı 39 dilde çalışıyor.\n📋 Yenilikler ekranı artık alt alta liste hâlinde.\n\nÇok yakında! ❤️",
     "buttonText": "",
     "buttonUrl": "",
     "expiresAt": ""
