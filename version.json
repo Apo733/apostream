@@ -1,6 +1,6 @@
 {
-  "versionCode": 29,
-  "versionName": "2.1.9.6",
+  "versionCode": 30,
+  "versionName": "2.1.9.7",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "✨ Yenilikler\n• 🎁 Ekstra merkezi: uyku zamanlayıcı, çocuk profili, sesle arama, sonra izle, koleksiyonlar, rozetler\n• 📱 Telefon/tablet dikey+yatay yenilendi, döndür butonu geldi\n• 🖼️ Afişler anında ve şablonu tam dolduruyor, kategori hapları daraldı\n• 🔔 Güncelleme hatırlatması her açılışta bir kez\n\n🔧 Düzeltmeler\n• Favori kopyaları, canlı kategoriler, bölüm oynatma/VPN, eski cihazlarda film/dizi sesi, sabit MAC, dikey intro dolgu\n\n📱 Telegram: t.me/apostreamapp"
+  "releaseNotes": "✨ Yenilikler\n• 🎤 Her arama kutusunda mikrofon, sesle arama; dokunmatik de çalışıyor\n• 🖼️ Ana sayfa, kategori ve detayda tam ekran net afiş arka planı\n• 📺 Anında kanal önizleme\n• 🔔 Yeni bölüm rozeti + ana sayfada bilgi bandı\n• 📱 Telefon/tablet yatayda TV düzeninde alt bar, tam ekran\n• ◀️ Sol bar hep dar sabit, odak sıçraması yok\n• 🗂️ Çok sunucuda kategori başlıkları geri geldi\n\n🔧 Düzeltmeler\n• TV alt barı, yapıştırma, bağlantı ve donma düzeltmeleri\n\nNasıl kullanılır: Arama kutusunda mikrofona basıp konuşun, takip ettiğiniz dizide yeni bölüm gelince rozet çıkar.\n\n📱 Telegram: t.me/apostreamapp"
 }
