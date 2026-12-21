@@ -1,6 +1,6 @@
 {
-  "versionCode": 28,
-  "versionName": "2.1.9.5",
+  "versionCode": 29,
+  "versionName": "2.1.9.6",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "✨ Yenilikler\n• ℹ️ Bilgi butonu: kanal, film ve dizi detayları tek dokunuşla\n• 🎬 Sonraki bölüm cam tüpü, altın play\n• 🖤 Siyah AMOLED varsayılan tema\n• 👤 Hesap QR ile girme, senkron seçimi\n• 🗂️ Kategori Tümünü Gizle/Göster, logosuz kanallara otomatik logo\n• 🔔 Duyurular anında geliyor\n\n🔧 Düzeltmeler\n• Film açılmama ve çökme düzeltmeleri\n• Bağlı sayısı gerçek ve hızlı\n• Yapıştırma desteği\n• Buton yazıları her dilde tam görünüyor\n• Kanal logoları düzeltildi\n• Hız ve akıcılık iyileştirmeleri\n\n📱 Telegram: t.me/apostreamapp"
+  "releaseNotes": "✨ Yenilikler\n• 🎁 Ekstra merkezi: uyku zamanlayıcı, çocuk profili, sesle arama, sonra izle, koleksiyonlar, rozetler\n• 📱 Telefon/tablet dikey+yatay yenilendi, döndür butonu geldi\n• 🖼️ Afişler anında ve şablonu tam dolduruyor, kategori hapları daraldı\n• 🔔 Güncelleme hatırlatması her açılışta bir kez\n\n🔧 Düzeltmeler\n• Favori kopyaları, canlı kategoriler, bölüm oynatma/VPN, eski cihazlarda film/dizi sesi, sabit MAC, dikey intro dolgu\n\n📱 Telegram: t.me/apostreamapp"
 }
