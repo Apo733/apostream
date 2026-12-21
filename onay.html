@@ -10,7 +10,7 @@
 .card{max-width:520px;width:100%;text-align:center;background:#17171d;border:1px solid #2c2c36;border-radius:24px;padding:40px 32px}
 img{width:260px;max-width:80%;height:auto}
 h1{font-size:28px;margin:24px 0 12px}p{color:#c9c9d4;line-height:1.6;font-size:16px}
-a.btn{display:inline-block;margin-top:20px;background:linear-gradient(135deg,#8b3dff,#00c2ff);color:#fff;font-weight:700;text-decoration:none;padding:14px 36px;border-radius:999px}
+input{width:100%;padding:14px 16px;margin-top:14px;border-radius:14px;border:1px solid #3a3a48;background:#101016;color:#fff;font-size:16px}button.btn{display:inline-block;border:0;cursor:pointer;font-size:16px}a.btn{display:inline-block;margin-top:20px;background:linear-gradient(135deg,#8b3dff,#00c2ff);color:#fff;font-weight:700;text-decoration:none;padding:14px 36px;border-radius:999px}
 .check{font-size:54px}
 </style>
 </head>
@@ -21,6 +21,11 @@ a.btn{display:inline-block;margin-top:20px;background:linear-gradient(135deg,#8b
 <h1 id="title"></h1>
 <p id="body"></p>
 <p id="enjoy"></p>
+<form id="resetForm" style="display:none">
+<input type="password" id="newPass" autocomplete="new-password" minlength="6" required>
+<input type="password" id="newPass2" autocomplete="new-password" minlength="6" required>
+<button class="btn" id="resetBtn" type="submit"></button>
+</form>
 <a class="btn" id="btn" href="https://apostream.de"></a>
 </div>
 <script>
@@ -49,6 +54,30 @@ document.getElementById('title').textContent=failed?t[4]:t[0];
 document.getElementById('body').textContent=failed?t[5]:t[1];
 document.getElementById('enjoy').textContent=failed?'':t[2];
 document.getElementById('btn').textContent=t[3];
+var R={"tr":["Yeni şifrenizi belirleyin","Hesabınız için yeni bir şifre yazın.","Yeni şifre","Yeni şifre (tekrar)","Şifreyi Kaydet","Şifreniz güncellendi! Uygulamaya dönüp yeni şifrenizle giriş yapabilirsiniz.","Şifreler uyuşmuyor veya çok kısa (en az 6 karakter).","Bir hata oluştu, bağlantının süresi dolmuş olabilir. Uygulamadan yeni bağlantı isteyin."]};
+var r=R[lang]||["Set your new password","Enter a new password for your account.","New password","New password (again)","Save Password","Your password has been updated! Return to the app and sign in with your new password.","Passwords do not match or are too short (at least 6 characters).","Something went wrong; the link may have expired. Request a new link in the app."];
+if(hash.get('type')==='recovery'&&hash.get('access_token')&&!failed){
+  document.getElementById('icon').textContent='🔑';
+  document.getElementById('title').textContent=r[0];
+  document.getElementById('body').textContent=r[1];
+  document.getElementById('enjoy').textContent='';
+  document.getElementById('btn').style.display='none';
+  var form=document.getElementById('resetForm');form.style.display='block';
+  document.getElementById('newPass').placeholder=r[2];
+  document.getElementById('newPass2').placeholder=r[3];
+  document.getElementById('resetBtn').textContent=r[4];
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var p1=document.getElementById('newPass').value,p2=document.getElementById('newPass2').value;
+    if(p1.length<6||p1!==p2){document.getElementById('body').textContent=r[6];return;}
+    document.getElementById('resetBtn').disabled=true;
+    fetch('https://lbrzdejeujvyeyutuwrw.supabase.co/auth/v1/user',{method:'PUT',headers:{'apikey':'sb_publishable_enE2PMS8aVyG__yPWEZ4Fg_DM3sfoet','Authorization':'Bearer '+hash.get('access_token'),'Content-Type':'application/json'},body:JSON.stringify({password:p1})})
+    .then(function(res){
+      if(res.ok){form.style.display='none';document.getElementById('icon').textContent='✅';document.getElementById('title').textContent=r[5];document.getElementById('body').textContent='';var b=document.getElementById('btn');b.style.display='inline-block';}
+      else{document.getElementById('body').textContent=r[7];document.getElementById('resetBtn').disabled=false;}
+    }).catch(function(){document.getElementById('body').textContent=r[7];document.getElementById('resetBtn').disabled=false;});
+  });
+}
 </script>
 </body>
 </html>
