@@ -1,10 +1,10 @@
 {
-  "versionCode": 30,
+  "versionCode": 31,
   "versionName": "2.1.9.7",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "✨ Yenilikler\n• 🎤 Her arama kutusunda mikrofon, sesle arama; dokunmatik de çalışıyor\n• 🖼️ Ana sayfa, kategori ve detayda tam ekran net afiş arka planı\n• 📺 Anında kanal önizleme\n• 🔔 Yeni bölüm rozeti + ana sayfada bilgi bandı\n• 📱 Telefon/tablet yatayda TV düzeninde alt bar, tam ekran\n• ◀️ Sol bar hep dar sabit, odak sıçraması yok\n• 🗂️ Çok sunucuda kategori başlıkları geri geldi\n\n🔧 Düzeltmeler\n• TV alt barı, yapıştırma, bağlantı ve donma düzeltmeleri\n\nNasıl kullanılır: Arama kutusunda mikrofona basıp konuşun, takip ettiğiniz dizide yeni bölüm gelince rozet çıkar.\n\n📱 Telegram: t.me/apostreamapp",
+  "releaseNotes": "🚀 Mini güncelleme\n\n✨ Eklenenler\n• ⚽ Spor Merkezi sol barda: maçlar, puan durumu, gol krallığı, kulüpler\n• ⭐ Kulübe basılı tut, takımın olsun; maç yaklaşınca ana sayfada skor panosu ve uyuşan kanallar çıksın, tıkla izle\n• 🛡️ Süper Lig kulüplerinin güncel logoları, kare zemin olmadan\n• 🎬 Afişte bekleyince büyüyen detay kartı, odak İzle butonunda\n• 💡 Odaklanan kanal logosu daha canlı\n\n🛠️ Düzeltilenler\n• 🖼️ Afişler daha hızlı, arka plan net ve kesilmeden tam ekran\n• 📺 Kanal önizlemesi siyah parlamadan açılıyor\n• 🌑 AMOLED tema varsayılan, odak halkası mor\n• 😴 Ekran koruyucu açıkken TV uyku moduna geçmiyor\n• 👆 Arama ve mikrofon dokunması düzeltildi\n\n📱 Telegram: t.me/apostreamapp",
   "announcement": {
-    "active": true,
+    "active": false,
     "id": "guncelleme-hatirlatma-2026-12-22",
     "maxVersionCode": 29,
     "expiresAt": "2027-01-31",
