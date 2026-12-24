@@ -416,7 +416,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #bf5af2!important;outline
 
 /* 2026-12-24 düzeltme: şeffaf logo, ortalı hero/bağlan, maskot, diller */
 .brand-wrap{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible}
-header img.site-logo{height:106px;width:auto;max-width:470px;object-fit:contain;background:transparent}
+header img.site-logo{height:106px;width:310px;max-width:470px;object-fit:fill;background:transparent}
 .hero{grid-template-columns:1fr;max-width:860px;text-align:center;justify-items:center}
 .hero-text{display:flex;flex-direction:column;align-items:center;width:100%}
 .hero-text p{margin-inline:auto}
@@ -427,7 +427,7 @@ header img.site-logo{height:106px;width:auto;max-width:470px;object-fit:contain;
 .connect-box,.cat-panel{margin-inline:auto}
 .device-logo-wrap .device-logo{object-fit:contain;background:transparent}
 .specs-grid .spec-item:nth-child(7) .spec-val{font-size:17px;letter-spacing:.02em}
-@media(max-width:640px){header img.site-logo{height:70px;max-width:58vw}.hero{padding-inline:18px}}
+@media(max-width:640px){header img.site-logo{height:70px;width:min(205px,58vw);max-width:58vw;object-fit:fill}.hero{padding-inline:18px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"APO STREAM","applicationCategory":"MultimediaApplication","operatingSystem":"Android 7.0+, Android TV, Google TV","softwareVersion":"2.1.9.8","url":"https://apostream.de/","downloadUrl":"https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
