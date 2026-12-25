@@ -109,6 +109,36 @@ nav>a:not(.nav-connect):not(.nav-download):hover{color:var(--orange);background:
 .step-num{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#eef0f4;color:var(--muted);font-size:13px;font-weight:800}
 .step-item.active{color:var(--ink)}
 .step-item.active .step-num{background:linear-gradient(135deg,var(--orange2),#7c3aed);color:#fff;box-shadow:0 8px 18px rgba(124,58,237,.4)}
+
+.connect-box,.cat-panel,.registered-box{margin-inline:auto;text-align:start}
+.gate-code{letter-spacing:6px!important;text-align:center!important;font-size:20px!important;font-weight:800}
+.connected-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;padding:13px 16px;margin-bottom:22px;font-size:13.5px;font-weight:800}
+.connected-bar button{border:1.5px solid var(--border);background:#fff;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;color:var(--ink)}
+.registered-box{max-width:820px;background:#fff;border:1px solid var(--border);border-radius:22px;padding:34px;box-shadow:var(--shadow);margin-top:22px}
+.registered-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.registered-head h3{font-size:22px;font-weight:800;margin:0}
+.registered-note{color:var(--muted);font-size:13px;line-height:1.55;margin:8px 0 20px}
+.server-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.server-card{border:1px solid var(--border);border-radius:18px;padding:20px;background:linear-gradient(180deg,#fff,#faf9ff);min-width:0}
+.server-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.server-name{font-size:17px;font-weight:900;overflow-wrap:anywhere}
+.server-badges{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.server-badge{font-size:11px;font-weight:900;letter-spacing:.04em;padding:5px 9px;border-radius:999px;background:#ede9fe;color:#6d28d9;white-space:nowrap}
+.server-badge.active{background:#dcfce7;color:#15803d}
+.server-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.server-meta div{background:#f8f9fb;border-radius:12px;padding:11px 12px;min-width:0}
+.server-meta span{display:block;color:var(--muted);font-size:11.5px;font-weight:800;margin-bottom:4px}
+.server-meta strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.server-actions{display:flex;gap:10px}
+.server-actions button{flex:1;min-height:46px;border-radius:12px;font-weight:900;cursor:pointer}
+.server-edit-btn{border:0;background:linear-gradient(135deg,var(--orange2),#7c3aed);color:#fff}
+.server-delete-btn{border:1.5px solid #fecaca;background:#fff1f2;color:#be123c}
+.server-delete-btn.confirm{background:#e11d48;color:#fff;border-color:#e11d48}
+.server-actions button:disabled{opacity:.55;cursor:wait}
+.edit-server-panel{margin-top:22px;border:1.5px solid #ddd6fe;border-radius:18px;padding:24px;background:#fbfaff}
+.edit-server-panel h4{font-size:18px;font-weight:900;margin:0 0 6px}
+@media(max-width:720px){.server-grid{grid-template-columns:1fr}.registered-box{padding:24px 18px}.server-meta{grid-template-columns:1fr 1fr}}
+
 .connect-box,.cat-panel{max-width:820px;background:#fff;border:1px solid var(--border);border-radius:22px;padding:34px;box-shadow:var(--shadow)}
 .form-label{display:block;font-size:13.5px;font-weight:800;margin:18px 0 9px}
 .form-label:first-child{margin-top:0}
@@ -651,22 +681,39 @@ nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:c
       <p data-i18n="wiz_desc">Cihazınızın APO STREAM MAC adresini girin, çalma listenizi buradan ekleyin, kategorileri seçin ve cihazda kabul edin.</p>
 
       <div class="wizard-steps">
-        <div class="step-item active" id="stepInd1"><span class="step-num">1</span> <span data-i18n="step_1">Playlist</span></div>
+        <div class="step-item active" id="stepInd1"><span class="step-num">1</span> <span data-i18n="step_device">Cihaz</span></div>
         <div style="color:#d1d5db;">—</div>
-        <div class="step-item" id="stepInd2"><span class="step-num">2</span> <span data-i18n="step_2">Kategoriler</span></div>
+        <div class="step-item" id="stepInd2"><span class="step-num">2</span> <span data-i18n="step_playlist">Sunucu</span></div>
         <div style="color:#d1d5db;">—</div>
-        <div class="step-item" id="stepInd3"><span class="step-num">3</span> <span data-i18n="step_3">Gönder</span></div>
+        <div class="step-item" id="stepInd3"><span class="step-num">3</span> <span data-i18n="step_categories">Kategoriler</span></div>
       </div>
     </div>
 
-    <!-- ADIM 1 -->
-    <div class="connect-box" id="step1Box">
+    <!-- ADIM 1: MAC + GÜVENLİK KODU -->
+    <div class="connect-box" id="gateBox">
       <label class="form-label" for="macAddress" data-i18n="lbl_mac">Cihazın APO STREAM MAC adresi *</label>
       <div class="input-group">
         <input type="text" id="macAddress" class="form-input mac-input" autocomplete="off" spellcheck="false" placeholder="00:1A:E1:XX:XX:XX" maxlength="17" oninput="formatMac(this)">
         <button type="button" class="input-action-btn" onclick="pasteMac()" data-i18n="btn_paste">Yapıştır</button>
       </div>
       <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:2px;margin-bottom:20px;" data-i18n="mac_hint">Uygulamada görünür: Ayarlar > Hesaplar ve listeler, en altta. Cihazın donanım MAC adresi değildir.</p>
+
+      <label class="form-label" for="gatePairingCode" data-i18n="lbl_pairing_code">Eşleştirme kodu *</label>
+      <div class="input-group">
+        <input type="text" id="gatePairingCode" class="form-input mac-input gate-code" placeholder="123456" maxlength="6" inputmode="numeric" autocomplete="one-time-code" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
+      </div>
+      <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:2px;margin-bottom:0;" data-i18n="pairing_hint">Uygulamada Ayarlar > Hesaplar ve listeler kısmında MAC adresinin altında görünen 6 haneli kodu girin. Kod kısa süre geçerlidir.</p>
+
+      <button type="button" id="gateBtn" class="submit-btn" onclick="openWebSession()" data-i18n="btn_connect_device">Cihaza bağlan</button>
+      <div id="gateStatus" class="status-msg" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- ADIM 2: SUNUCU EKLE -->
+    <div class="connect-box" id="step1Box" style="display:none;">
+      <div class="connected-bar">
+        <span><span data-i18n="connected_device">Bağlı cihaz</span>: <span id="connectedMac" dir="ltr"></span></span>
+        <button type="button" onclick="changeDevice()" data-i18n="btn_change_device">Cihazı değiştir</button>
+      </div>
 
       <label class="form-label" data-i18n="lbl_conn_type">Çalma listeniz</label>
       <div class="mode-tabs">
@@ -726,7 +773,59 @@ nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:c
       <div id="step1Status" class="status-msg" role="status" aria-live="polite"></div>
     </div>
 
-    <!-- ADIM 2 -->
+
+    <!-- KAYITLI SUNUCULAR -->
+    <div class="registered-box" id="registeredBox" style="display:none;">
+      <div class="registered-head">
+        <h3 data-i18n="registered_servers">Kayıtlı sunucular</h3>
+        <button type="button" class="secondary-btn" style="min-height:44px;padding:0 18px;" onclick="refreshRegisteredServers()" data-i18n="btn_refresh">Yenile</button>
+      </div>
+      <p class="registered-note" data-i18n="registered_note">Sunucu adresi, kullanıcı adı ve şifre burada gösterilmez. Düzenlerken yeni bilgileri girmeniz gerekir.</p>
+      <div class="server-grid" id="registeredServers"></div>
+      <div id="registeredStatus" class="status-msg" role="status" aria-live="polite"></div>
+
+      <div class="edit-server-panel" id="editServerPanel" style="display:none;">
+        <h4 data-i18n="edit_server">Sunucuyu düzenle</h4>
+        <p class="registered-note" data-i18n="edit_server_note">Mevcut bilgiler güvenlik için gösterilmez; yeni bilgilerin tamamını girin.</p>
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" id="editTabXtream" onclick="selectEditMode('xtream')">Xtream</button>
+          <button type="button" class="mode-tab" id="editTabM3u" onclick="selectEditMode('m3u')">M3U Link</button>
+          <button type="button" class="mode-tab" id="editTabStalker" onclick="selectEditMode('stalker')">Stalker</button>
+        </div>
+        <label class="form-label" for="editPlaylistName" data-i18n="lbl_name">Ad (isteğe bağlı)</label>
+        <div class="input-group"><input type="text" id="editPlaylistName" class="form-input" autocomplete="off"></div>
+        <div id="editXtreamFields">
+          <label class="form-label" for="editXtreamUrl" data-i18n="lbl_host">Sunucu adresi *</label>
+          <div class="input-group"><input type="url" id="editXtreamUrl" class="form-input" autocomplete="off" spellcheck="false" placeholder="http://..."></div>
+          <div class="row-2">
+            <div>
+              <label class="form-label" for="editXtreamUser" data-i18n="lbl_user">Kullanıcı adı *</label>
+              <div class="input-group"><input type="text" id="editXtreamUser" class="form-input" autocomplete="off" spellcheck="false"></div>
+            </div>
+            <div>
+              <label class="form-label" for="editXtreamPass" data-i18n="lbl_pass">Şifre *</label>
+              <div class="input-group"><input type="password" id="editXtreamPass" class="form-input" autocomplete="new-password" spellcheck="false"></div>
+            </div>
+          </div>
+        </div>
+        <div id="editM3uFields" style="display:none;">
+          <label class="form-label" for="editM3uUrl" data-i18n="lbl_m3u">M3U Link (http://...) *</label>
+          <div class="input-group"><input type="url" id="editM3uUrl" class="form-input" autocomplete="off" spellcheck="false" placeholder="http://..."></div>
+        </div>
+        <div id="editStalkerFields" style="display:none;">
+          <label class="form-label" for="editStalkerPortal" data-i18n="lbl_stalker_portal">Stalker portal adresi *</label>
+          <div class="input-group"><input type="url" id="editStalkerPortal" class="form-input" autocomplete="off" spellcheck="false" placeholder="http://portal.example.com/c"></div>
+          <label class="form-label" for="editStalkerMac" data-i18n="lbl_stalker_mac">Stalker MAC adresi *</label>
+          <div class="input-group"><input type="text" id="editStalkerMac" class="form-input mac-input" autocomplete="off" spellcheck="false" placeholder="00:1A:79:XX:XX:XX" maxlength="17" oninput="formatMac(this)"></div>
+        </div>
+        <div class="cat-actions">
+          <button type="button" class="secondary-btn" onclick="cancelEditServer()" data-i18n="btn_cancel">Vazgeç</button>
+          <button type="button" id="saveEditBtn" class="submit-btn" onclick="saveEditServer()" data-i18n="btn_save_device">Cihazda kaydet</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADIM 3: KATEGORİLER -->
     <div class="cat-panel" id="step2Box" style="display:none;">
       <h3 style="font-size:22px;font-weight:800;margin-bottom:4px;" id="step2Title" data-i18n="cat_title">Kategorileri Özelleştir</h3>
       <p style="color:var(--muted);font-size:13px;" id="step2Desc" data-i18n="cat_desc">Yalnızca işaretli kategoriler TV'de görünür. İstediğiniz zaman uygulama ayarlarından değiştirebilirsiniz.</p>
@@ -777,7 +876,7 @@ nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:c
         </div>
       </div>
 
-      <div style="margin-top:22px;">
+      <div id="legacyPairingBox" style="margin-top:22px;display:none;">
         <label class="form-label" for="pairingCode" data-i18n="lbl_pairing_code">Eşleştirme kodu *</label>
         <div class="input-group">
           <input type="text" id="pairingCode" class="form-input mac-input" placeholder="123456" maxlength="6" inputmode="numeric" autocomplete="one-time-code" style="direction:ltr;text-align:center;letter-spacing:6px;font-size:20px;font-weight:800;" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
@@ -1137,6 +1236,33 @@ const TRANSLATIONS = {
     "ac5_d": "Kanal, film ve dizi tek yerde.",
     "wiz_badge": "KUMANDAYLA YAZMADAN",
     "wiz_title": "Cihazınıza bağlanın bir dakikada",
+    "step_device": "Cihaz",
+    "step_playlist": "Sunucu",
+    "step_categories": "Kategoriler",
+    "btn_connect_device": "Cihaza bağlan",
+    "connected_device": "Bağlı cihaz",
+    "btn_change_device": "Cihazı değiştir",
+    "registered_servers": "Kayıtlı sunucular",
+    "btn_refresh": "Yenile",
+    "registered_note": "Sunucu adresi, kullanıcı adı ve şifre burada gösterilmez. Düzenlerken yeni bilgileri girmeniz gerekir.",
+    "edit_server": "Sunucuyu düzenle",
+    "edit_server_note": "Mevcut bilgiler güvenlik için gösterilmez; yeni bilgilerin tamamını girin.",
+    "btn_cancel": "Vazgeç",
+    "btn_save_device": "Cihazda kaydet",
+    "btn_edit": "Düzenle",
+    "btn_delete": "Sil",
+    "btn_delete_confirm": "Emin misiniz? Sil",
+    "lbl_expiry": "Bitiş tarihi",
+    "lbl_connections": "Bağlantı",
+    "lbl_active_connections": "Aktif bağlantı",
+    "lbl_status": "Durum",
+    "lbl_active_server": "Aktif",
+    "lbl_unknown": "Bilinmiyor",
+    "msg_command_pending": "Cihaza gönderildi, uygulanması bekleniyor…",
+    "msg_command_done": "Cihazda uygulandı.",
+    "msg_command_failed": "Cihaz komutu uygulayamadı.",
+    "msg_command_timeout": "Komut cihaza gönderildi; cihaz çevrimiçi olunca uygulanacak.",
+    "err_session_expired": "Oturumun süresi doldu. MAC ve yeni güvenlik koduyla tekrar bağlanın.",
     "wiz_desc": "Cihazınızın APO STREAM MAC adresini girin, çalma listenizi buradan ekleyin, kategorileri seçin ve son adımda cihazda görünen eşleştirme kodunu girin.",
     "step_1": "Playlist",
     "step_2": "Kategoriler",
@@ -1226,6 +1352,33 @@ const TRANSLATIONS = {
     "ac5_d": "Kanäle, Filme und Serien an einem Ort.",
     "wiz_badge": "OHNE TIPPEN MIT DER FERNBEDIENUNG",
     "wiz_title": "In einer Minute mit deinem Gerät verbinden",
+    "step_device": "Gerät",
+    "step_playlist": "Server",
+    "step_categories": "Kategorien",
+    "btn_connect_device": "Mit Gerät verbinden",
+    "connected_device": "Verbundenes Gerät",
+    "btn_change_device": "Gerät wechseln",
+    "registered_servers": "Gespeicherte Server",
+    "btn_refresh": "Aktualisieren",
+    "registered_note": "Serveradresse, Benutzername und Passwort werden hier nicht angezeigt. Geben Sie beim Bearbeiten die neuen Daten ein.",
+    "edit_server": "Server bearbeiten",
+    "edit_server_note": "Aktuelle Daten sind aus Sicherheitsgründen ausgeblendet; geben Sie alle neuen Daten ein.",
+    "btn_cancel": "Abbrechen",
+    "btn_save_device": "Auf Gerät speichern",
+    "btn_edit": "Bearbeiten",
+    "btn_delete": "Löschen",
+    "btn_delete_confirm": "Sicher? Löschen",
+    "lbl_expiry": "Ablaufdatum",
+    "lbl_connections": "Verbindungen",
+    "lbl_active_connections": "Aktive Verbindungen",
+    "lbl_status": "Status",
+    "lbl_active_server": "Aktiv",
+    "lbl_unknown": "Unbekannt",
+    "msg_command_pending": "An Gerät gesendet, Anwendung läuft…",
+    "msg_command_done": "Auf dem Gerät angewendet.",
+    "msg_command_failed": "Das Gerät konnte den Befehl nicht anwenden.",
+    "msg_command_timeout": "Befehl gesendet; er wird angewendet, sobald das Gerät online ist.",
+    "err_session_expired": "Sitzung abgelaufen. Verbinden Sie sich erneut mit MAC und neuem Sicherheitscode.",
     "wiz_desc": "Gib die APO STREAM MAC-Adresse deines Geräts ein, füge hier deine Playlist hinzu, wähle die Kategorien und gib im letzten Schritt den auf dem Gerät angezeigten Verbindungscode ein.",
     "step_1": "Playlist",
     "step_2": "Kategorien",
@@ -1315,6 +1468,33 @@ const TRANSLATIONS = {
     "ac5_d": "Channels, movies, and series in one place.",
     "wiz_badge": "NO TYPING WITH THE REMOTE",
     "wiz_title": "Connect to your device in a minute",
+    "step_device": "Device",
+    "step_playlist": "Server",
+    "step_categories": "Categories",
+    "btn_connect_device": "Connect to device",
+    "connected_device": "Connected device",
+    "btn_change_device": "Change device",
+    "registered_servers": "Registered servers",
+    "btn_refresh": "Refresh",
+    "registered_note": "Server address, username and password are not shown here. Enter the new details when editing.",
+    "edit_server": "Edit server",
+    "edit_server_note": "Current details are hidden for security; enter all new details.",
+    "btn_cancel": "Cancel",
+    "btn_save_device": "Save on device",
+    "btn_edit": "Edit",
+    "btn_delete": "Delete",
+    "btn_delete_confirm": "Are you sure? Delete",
+    "lbl_expiry": "Expiry date",
+    "lbl_connections": "Connections",
+    "lbl_active_connections": "Active connections",
+    "lbl_status": "Status",
+    "lbl_active_server": "Active",
+    "lbl_unknown": "Unknown",
+    "msg_command_pending": "Sent to the device, waiting to be applied…",
+    "msg_command_done": "Applied on the device.",
+    "msg_command_failed": "The device could not apply the command.",
+    "msg_command_timeout": "Command sent; it will be applied when the device is online.",
+    "err_session_expired": "Session expired. Connect again with the MAC and a new security code.",
     "wiz_desc": "Enter your device’s APO STREAM MAC address, add your playlist here, choose the categories, and enter the pairing code shown on the device in the final step.",
     "step_1": "Playlist",
     "step_2": "Categories",
@@ -1404,6 +1584,33 @@ const TRANSLATIONS = {
     "ac5_d": "Chaînes, films et séries au même endroit.",
     "wiz_badge": "SANS TAPER À LA TÉLÉCOMMANDE",
     "wiz_title": "Connectez votre appareil en une minute",
+    "step_device": "Appareil",
+    "step_playlist": "Serveur",
+    "step_categories": "Catégories",
+    "btn_connect_device": "Se connecter à l'appareil",
+    "connected_device": "Appareil connecté",
+    "btn_change_device": "Changer d'appareil",
+    "registered_servers": "Serveurs enregistrés",
+    "btn_refresh": "Actualiser",
+    "registered_note": "L'adresse, l'utilisateur et le mot de passe ne sont pas affichés ici. Saisissez les nouvelles informations pour modifier.",
+    "edit_server": "Modifier le serveur",
+    "edit_server_note": "Les informations actuelles sont masquées; saisissez toutes les nouvelles informations.",
+    "btn_cancel": "Annuler",
+    "btn_save_device": "Enregistrer sur l'appareil",
+    "btn_edit": "Modifier",
+    "btn_delete": "Supprimer",
+    "btn_delete_confirm": "Confirmer la suppression",
+    "lbl_expiry": "Date d'expiration",
+    "lbl_connections": "Connexions",
+    "lbl_active_connections": "Connexions actives",
+    "lbl_status": "Statut",
+    "lbl_active_server": "Actif",
+    "lbl_unknown": "Inconnu",
+    "msg_command_pending": "Envoyé à l'appareil, application en cours…",
+    "msg_command_done": "Appliqué sur l'appareil.",
+    "msg_command_failed": "L'appareil n'a pas pu appliquer la commande.",
+    "msg_command_timeout": "Commande envoyée; elle sera appliquée quand l'appareil sera en ligne.",
+    "err_session_expired": "Session expirée. Reconnectez-vous avec le MAC et un nouveau code.",
     "wiz_desc": "Saisissez l’adresse MAC APO STREAM de votre appareil, ajoutez votre playlist ici, choisissez les catégories, puis saisissez à la dernière étape le code d’association affiché sur l’appareil.",
     "step_1": "Playlist",
     "step_2": "Catégories",
@@ -1493,6 +1700,33 @@ const TRANSLATIONS = {
     "ac5_d": "القنوات والأفلام والمسلسلات في مكان واحد.",
     "wiz_badge": "بدون الكتابة بالريموت",
     "wiz_title": "اربط جهازك خلال دقيقة",
+    "step_device": "الجهاز",
+    "step_playlist": "الخادم",
+    "step_categories": "الفئات",
+    "btn_connect_device": "الاتصال بالجهاز",
+    "connected_device": "الجهاز المتصل",
+    "btn_change_device": "تغيير الجهاز",
+    "registered_servers": "الخوادم المسجلة",
+    "btn_refresh": "تحديث",
+    "registered_note": "لا يظهر عنوان الخادم واسم المستخدم وكلمة المرور هنا. أدخل البيانات الجديدة عند التعديل.",
+    "edit_server": "تعديل الخادم",
+    "edit_server_note": "البيانات الحالية مخفية للأمان؛ أدخل جميع البيانات الجديدة.",
+    "btn_cancel": "إلغاء",
+    "btn_save_device": "الحفظ على الجهاز",
+    "btn_edit": "تعديل",
+    "btn_delete": "حذف",
+    "btn_delete_confirm": "هل أنت متأكد؟ حذف",
+    "lbl_expiry": "تاريخ الانتهاء",
+    "lbl_connections": "الاتصالات",
+    "lbl_active_connections": "الاتصالات النشطة",
+    "lbl_status": "الحالة",
+    "lbl_active_server": "نشط",
+    "lbl_unknown": "غير معروف",
+    "msg_command_pending": "تم الإرسال إلى الجهاز، بانتظار التطبيق…",
+    "msg_command_done": "تم التطبيق على الجهاز.",
+    "msg_command_failed": "تعذر على الجهاز تطبيق الأمر.",
+    "msg_command_timeout": "تم إرسال الأمر؛ سيطبق عندما يكون الجهاز متصلاً.",
+    "err_session_expired": "انتهت الجلسة. اتصل مجدداً باستخدام MAC ورمز جديد.",
     "wiz_desc": "أدخل عنوان MAC الخاص بـ APO STREAM لجهازك، وأضف قائمة التشغيل هنا، واختر الفئات، ثم أدخل رمز الاقتران الظاهر على الجهاز في الخطوة الأخيرة.",
     "step_1": "قائمة التشغيل",
     "step_2": "الفئات",
@@ -1582,6 +1816,33 @@ const TRANSLATIONS = {
     "ac5_d": "Каналы, фильмы и сериалы в одном месте.",
     "wiz_badge": "БЕЗ ВВОДА С ПУЛЬТА",
     "wiz_title": "Подключите устройство за минуту",
+    "step_device": "Устройство",
+    "step_playlist": "Сервер",
+    "step_categories": "Категории",
+    "btn_connect_device": "Подключиться к устройству",
+    "connected_device": "Подключённое устройство",
+    "btn_change_device": "Сменить устройство",
+    "registered_servers": "Зарегистрированные серверы",
+    "btn_refresh": "Обновить",
+    "registered_note": "Адрес, имя пользователя и пароль здесь не показываются. При редактировании введите новые данные.",
+    "edit_server": "Редактировать сервер",
+    "edit_server_note": "Текущие данные скрыты; введите все новые данные.",
+    "btn_cancel": "Отмена",
+    "btn_save_device": "Сохранить на устройстве",
+    "btn_edit": "Изменить",
+    "btn_delete": "Удалить",
+    "btn_delete_confirm": "Вы уверены? Удалить",
+    "lbl_expiry": "Дата окончания",
+    "lbl_connections": "Подключения",
+    "lbl_active_connections": "Активные подключения",
+    "lbl_status": "Статус",
+    "lbl_active_server": "Активен",
+    "lbl_unknown": "Неизвестно",
+    "msg_command_pending": "Отправлено на устройство, ожидание…",
+    "msg_command_done": "Применено на устройстве.",
+    "msg_command_failed": "Устройство не применило команду.",
+    "msg_command_timeout": "Команда отправлена; применится, когда устройство будет онлайн.",
+    "err_session_expired": "Сессия истекла. Подключитесь снова с MAC и новым кодом.",
     "wiz_desc": "Введите MAC-адрес APO STREAM вашего устройства, добавьте здесь плейлист, выберите категории и на последнем шаге введите код подключения, показанный на устройстве.",
     "step_1": "Плейлист",
     "step_2": "Категории",
@@ -1671,6 +1932,33 @@ const TRANSLATIONS = {
     "ac5_d": "Canali, film e serie in un unico posto.",
     "wiz_badge": "SENZA DIGITARE COL TELECOMANDO",
     "wiz_title": "Connetti il tuo dispositivo in un minuto",
+    "step_device": "Dispositivo",
+    "step_playlist": "Server",
+    "step_categories": "Categorie",
+    "btn_connect_device": "Connetti al dispositivo",
+    "connected_device": "Dispositivo connesso",
+    "btn_change_device": "Cambia dispositivo",
+    "registered_servers": "Server registrati",
+    "btn_refresh": "Aggiorna",
+    "registered_note": "Indirizzo, utente e password non sono mostrati qui. Inserisci i nuovi dati per modificare.",
+    "edit_server": "Modifica server",
+    "edit_server_note": "I dati attuali sono nascosti per sicurezza; inserisci tutti i nuovi dati.",
+    "btn_cancel": "Annulla",
+    "btn_save_device": "Salva sul dispositivo",
+    "btn_edit": "Modifica",
+    "btn_delete": "Elimina",
+    "btn_delete_confirm": "Confermi? Elimina",
+    "lbl_expiry": "Data di scadenza",
+    "lbl_connections": "Connessioni",
+    "lbl_active_connections": "Connessioni attive",
+    "lbl_status": "Stato",
+    "lbl_active_server": "Attivo",
+    "lbl_unknown": "Sconosciuto",
+    "msg_command_pending": "Inviato al dispositivo, in attesa…",
+    "msg_command_done": "Applicato sul dispositivo.",
+    "msg_command_failed": "Il dispositivo non ha applicato il comando.",
+    "msg_command_timeout": "Comando inviato; sarà applicato quando il dispositivo sarà online.",
+    "err_session_expired": "Sessione scaduta. Riconnettiti con MAC e nuovo codice.",
     "wiz_desc": "Inserisci l'indirizzo MAC APO STREAM del tuo dispositivo, aggiungi qui la tua playlist, scegli le categorie e inserisci nell'ultimo passaggio il codice di abbinamento mostrato sul dispositivo.",
     "step_1": "Playlist",
     "step_2": "Categorie",
@@ -1740,6 +2028,13 @@ let currentLang = 'en';
 let preparedConfig = null;
 let fetchedCategories = { live: [], movies: [], series: [] };
 let isFallbackNoCategories = false;
+let webSessionToken = '';
+let webSessionMac = '';
+let legacyConnectMode = false;
+let registeredServers = [];
+let editingServerKey = '';
+let editMode = 'xtream';
+let pendingDeleteKey = '';
 
 window.addEventListener('DOMContentLoaded', () => {
   const savedMac = localStorage.getItem('apo_last_mac');
@@ -1802,28 +2097,29 @@ function setLanguage(lang, saveManual = false) {
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.innerText = dict[key];
+    const v = dict[key] || TRANSLATIONS.en[key]; if (v) el.innerText = v;
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     const key = el.getAttribute('data-i18n-placeholder');
-    if (dict[key]) el.placeholder = dict[key];
+    const v = dict[key] || TRANSLATIONS.en[key]; if (v) el.placeholder = v;
   });
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     const key = el.getAttribute('data-i18n-html');
-    if (dict[key]) el.innerHTML = dict[key];
+    const v = dict[key] || TRANSLATIONS.en[key]; if (v) el.innerHTML = v;
   });
   document.querySelectorAll('[data-i18n-alt]').forEach(el => {
     const key = el.getAttribute('data-i18n-alt');
-    if (dict[key]) el.alt = dict[key];
+    const v = dict[key] || TRANSLATIONS.en[key]; if (v) el.alt = v;
   });
   document.querySelectorAll('[data-i18n-title]').forEach(el => {
     const key = el.getAttribute('data-i18n-title');
-    if (dict[key]) el.title = dict[key];
+    const v = dict[key] || TRANSLATIONS.en[key]; if (v) el.title = v;
   });
   document.querySelectorAll('[data-i18n-aria]').forEach(el => {
     const key = el.getAttribute('data-i18n-aria');
-    if (dict[key]) el.setAttribute('aria-label', dict[key]);
+    const v = dict[key] || TRANSLATIONS.en[key]; if (v) el.setAttribute('aria-label', v);
   });
+  if (registeredServers.length) renderRegisteredServers();
   if (preparedConfig && preparedConfig.playlist_type === 'stalker') {
     document.getElementById('fallbackBanner').innerText = t('stalker_ready_note');
   }
@@ -1895,7 +2191,7 @@ function parseM3uToXtream(rawUrl) {
 }
 
 async function goToCategoriesStep() {
-  const mac = document.getElementById('macAddress').value.trim().toUpperCase();
+  const mac = (webSessionMac || document.getElementById('macAddress').value).trim().toUpperCase();
   const name = document.getElementById('playlistName').value.trim() || 'APO STREAM';
   let type = currentMode;
   let xtreamUrl = document.getElementById('xtreamUrl').value.trim().replace(/\/+$/, '').replace(/:80$/, '');
@@ -1906,6 +2202,10 @@ async function goToCategoriesStep() {
   const stalkerMac = document.getElementById('stalkerMac').value.trim().toUpperCase();
   if (stalkerPortal && !/^https?:\/\//i.test(stalkerPortal)) stalkerPortal = 'http://' + stalkerPortal;
 
+  if (!webSessionToken && !legacyConnectMode) {
+    showMsg('gateStatus', t('err_pairing_code'), false);
+    return;
+  }
   if (mac.length < 17) {
     showMsg('step1Status', t('err_mac'), false);
     return;
@@ -2003,9 +2303,13 @@ async function goToCategoriesStep() {
   }
 
   document.getElementById('step1Box').style.display = 'none';
+  document.getElementById('registeredBox').style.display = 'none';
   document.getElementById('step2Box').style.display = 'block';
+  document.getElementById('legacyPairingBox').style.display =
+    legacyConnectMode ? 'block' : 'none';
   document.getElementById('stepInd1').classList.remove('active');
-  document.getElementById('stepInd2').classList.add('active');
+  document.getElementById('stepInd2').classList.remove('active');
+  document.getElementById('stepInd3').classList.add('active');
 
   nextBtn.disabled = false;
   nextBtn.innerText = t('btn_next');
@@ -2060,8 +2364,9 @@ function updateColCounter(colKey) {
 function backToStep1() {
   document.getElementById('step2Box').style.display = 'none';
   document.getElementById('step1Box').style.display = 'block';
-  document.getElementById('stepInd2').classList.remove('active');
-  document.getElementById('stepInd1').classList.add('active');
+  renderRegisteredServers();
+  document.getElementById('stepInd3').classList.remove('active');
+  document.getElementById('stepInd2').classList.add('active');
 }
 
 async function sendFinalToDevice() {
@@ -2091,7 +2396,7 @@ async function sendFinalToDevice() {
   }
 
   const pairingCode = document.getElementById('pairingCode').value.trim();
-  if (!/^[0-9]{6}$/.test(pairingCode)) {
+  if (!webSessionToken && !/^[0-9]{6}$/.test(pairingCode)) {
     showMsg('step2Status', t('err_pairing_code'), false);
     document.getElementById('pairingCode').focus();
     return;
@@ -2102,7 +2407,19 @@ async function sendFinalToDevice() {
   sendBtn.innerText = '⏳ ...';
   document.getElementById('step2Status').style.display = 'none';
 
-  const payload = {
+  const payload = webSessionToken ? {
+    p_token: webSessionToken,
+    p_playlist_type: preparedConfig.playlist_type,
+    p_playlist_name: preparedConfig.playlist_name,
+    p_m3u_url: preparedConfig.m3u_url,
+    p_xtream_url: preparedConfig.xtream_url,
+    p_xtream_user: preparedConfig.xtream_user,
+    p_xtream_pass: preparedConfig.xtream_pass,
+    p_allow_live: allowLive,
+    p_allow_movies: allowMovies,
+    p_allow_series: allowSeries,
+    p_hidden_categories: hiddenList
+  } : {
     p_mac_address: preparedConfig.mac_address,
     p_pairing_code: pairingCode,
     p_playlist_type: preparedConfig.playlist_type,
@@ -2118,7 +2435,9 @@ async function sendFinalToDevice() {
   };
 
   try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_playlist_with_code`, {
+    const rpcName = webSessionToken
+      ? 'apo_submit_playlist_with_session' : 'submit_playlist_with_code';
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${rpcName}`, {
       method: 'POST',
       headers: {
         'apikey': SUPABASE_KEY,
@@ -2133,11 +2452,16 @@ async function sendFinalToDevice() {
     try { result = responseText ? JSON.parse(responseText) : null; } catch (e) { result = responseText; }
     const resultCode = typeof result === 'string' ? result : (result && (result.message || result.code || ''));
 
-    if (response.ok && resultCode !== 'pairing_code_invalid' && resultCode !== 'pairing_code_expired') {
-      document.getElementById('stepInd2').classList.remove('active');
-      document.getElementById('stepInd3').classList.add('active');
+    if (response.ok && resultCode !== 'pairing_code_invalid' && resultCode !== 'pairing_code_expired' && resultCode !== 'session_expired' && resultCode !== 'invalid_playlist') {
       document.getElementById('pairingCode').value = '';
       showMsg('step2Status', t('success_sent').replace('{mac}', preparedConfig.mac_address), true);
+      if (webSessionToken) {
+        setTimeout(refreshRegisteredServers, 4000);
+        setTimeout(refreshRegisteredServers, 12000);
+      }
+    } else if (String(resultCode).includes('session_expired')) {
+      changeDevice();
+      showMsg('gateStatus', t('err_session_expired'), false);
     } else if (String(resultCode).includes('pairing_code_invalid')) {
       showMsg('step2Status', t('err_pairing_invalid'), false);
       document.getElementById('pairingCode').focus();
@@ -2154,6 +2478,360 @@ async function sendFinalToDevice() {
   } finally {
     sendBtn.disabled = false;
     sendBtn.innerText = t('btn_send');
+  }
+}
+
+
+async function rpcCall(name, payload) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': `Bearer ${SUPABASE_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(payload)
+  });
+  const text = await response.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch (e) { data = text; }
+  return { ok: response.ok, status: response.status, data };
+}
+
+function unlockConnect(mac, servers, legacy) {
+  webSessionMac = mac;
+  legacyConnectMode = !!legacy;
+  registeredServers = Array.isArray(servers) ? servers : [];
+  document.getElementById('connectedMac').innerText = mac;
+  document.getElementById('gateBox').style.display = 'none';
+  document.getElementById('step1Box').style.display = 'block';
+  document.getElementById('step2Box').style.display = 'none';
+  document.getElementById('stepInd1').classList.remove('active');
+  document.getElementById('stepInd2').classList.add('active');
+  document.getElementById('stepInd3').classList.remove('active');
+  renderRegisteredServers();
+}
+
+async function openWebSession() {
+  const mac = document.getElementById('macAddress').value.trim().toUpperCase();
+  const code = document.getElementById('gatePairingCode').value.trim();
+  if (mac.length < 17) {
+    showMsg('gateStatus', t('err_mac'), false);
+    return;
+  }
+  if (!/^[0-9]{6}$/.test(code)) {
+    showMsg('gateStatus', t('err_pairing_code'), false);
+    document.getElementById('gatePairingCode').focus();
+    return;
+  }
+  const btn = document.getElementById('gateBtn');
+  btn.disabled = true;
+  btn.innerText = '⏳ ...';
+  document.getElementById('gateStatus').style.display = 'none';
+  try {
+    const res = await rpcCall('apo_open_web_session', {
+      p_mac_address: mac, p_pairing_code: code
+    });
+    const data = res.data || {};
+    if (res.ok && data.ok && data.token) {
+      webSessionToken = data.token;
+      localStorage.setItem('apo_last_mac', mac);
+      document.getElementById('gatePairingCode').value = '';
+      unlockConnect(mac, data.servers || [], false);
+    } else if (!res.ok && (res.status === 404 ||
+        String((data && (data.message || data.code)) || '')
+          .includes('apo_open_web_session'))) {
+      // Sunucu tarafı henüz hazır değilse eski akışla devam:
+      // kod son adımda doğrulanır, Bağlan çalışmaya devam eder.
+      document.getElementById('pairingCode').value = code;
+      localStorage.setItem('apo_last_mac', mac);
+      unlockConnect(mac, [], true);
+    } else if (data.error === 'pairing_code_expired') {
+      showMsg('gateStatus', t('err_pairing_expired'), false);
+    } else {
+      showMsg('gateStatus', t('err_pairing_invalid'), false);
+    }
+  } catch (err) {
+    showMsg('gateStatus', t('err_connection'), false);
+  } finally {
+    btn.disabled = false;
+    btn.innerText = t('btn_connect_device');
+  }
+}
+
+function changeDevice() {
+  webSessionToken = '';
+  webSessionMac = '';
+  legacyConnectMode = false;
+  registeredServers = [];
+  editingServerKey = '';
+  pendingDeleteKey = '';
+  document.getElementById('gatePairingCode').value = '';
+  document.getElementById('gateBox').style.display = 'block';
+  document.getElementById('step1Box').style.display = 'none';
+  document.getElementById('step2Box').style.display = 'none';
+  document.getElementById('registeredBox').style.display = 'none';
+  document.getElementById('stepInd1').classList.add('active');
+  document.getElementById('stepInd2').classList.remove('active');
+  document.getElementById('stepInd3').classList.remove('active');
+}
+
+function serverMetaItem(label, value) {
+  const div = document.createElement('div');
+  const span = document.createElement('span');
+  span.innerText = label;
+  const strong = document.createElement('strong');
+  strong.innerText = value || t('lbl_unknown');
+  div.appendChild(span);
+  div.appendChild(strong);
+  return div;
+}
+
+function renderRegisteredServers() {
+  const box = document.getElementById('registeredBox');
+  const grid = document.getElementById('registeredServers');
+  if (!box || !grid) return;
+  if (!webSessionToken || !registeredServers.length) {
+    box.style.display = 'none';
+    grid.innerHTML = '';
+    return;
+  }
+  box.style.display = 'block';
+  grid.innerHTML = '';
+  registeredServers.forEach((srv) => {
+    const card = document.createElement('div');
+    card.className = 'server-card';
+    const top = document.createElement('div');
+    top.className = 'server-card-top';
+    const name = document.createElement('div');
+    name.className = 'server-name';
+    name.innerText = srv.name || 'APO STREAM';
+    const badges = document.createElement('div');
+    badges.className = 'server-badges';
+    const typeBadge = document.createElement('span');
+    typeBadge.className = 'server-badge';
+    typeBadge.innerText = String(srv.server_type || '').toUpperCase();
+    badges.appendChild(typeBadge);
+    if (srv.is_selected) {
+      const activeBadge = document.createElement('span');
+      activeBadge.className = 'server-badge active';
+      activeBadge.innerText = t('lbl_active_server');
+      badges.appendChild(activeBadge);
+    }
+    top.appendChild(name);
+    top.appendChild(badges);
+    card.appendChild(top);
+
+    const meta = document.createElement('div');
+    meta.className = 'server-meta';
+    meta.appendChild(serverMetaItem(t('lbl_expiry'), srv.expiry_date));
+    meta.appendChild(serverMetaItem(t('lbl_status'), srv.account_status));
+    meta.appendChild(serverMetaItem(
+      t('lbl_connections'),
+      srv.max_connections ? String(srv.max_connections) : ''));
+    meta.appendChild(serverMetaItem(
+      t('lbl_active_connections'),
+      srv.max_connections
+        ? `${srv.active_connections || 0} / ${srv.max_connections}`
+        : String(srv.active_connections || 0)));
+    card.appendChild(meta);
+
+    const actions = document.createElement('div');
+    actions.className = 'server-actions';
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'server-edit-btn';
+    editBtn.innerText = t('btn_edit');
+    editBtn.onclick = () => startEditServer(srv);
+    const deleteBtn = document.createElement('button');
+    deleteBtn.type = 'button';
+    deleteBtn.className = 'server-delete-btn' +
+      (pendingDeleteKey === srv.server_key ? ' confirm' : '');
+    deleteBtn.innerText = pendingDeleteKey === srv.server_key
+      ? t('btn_delete_confirm') : t('btn_delete');
+    deleteBtn.onclick = () => deleteServer(srv, deleteBtn);
+    actions.appendChild(editBtn);
+    actions.appendChild(deleteBtn);
+    card.appendChild(actions);
+    grid.appendChild(card);
+  });
+}
+
+async function refreshRegisteredServers() {
+  if (!webSessionToken) return;
+  try {
+    const res = await rpcCall('apo_list_device_servers', {
+      p_token: webSessionToken
+    });
+    const data = res.data || {};
+    if (res.ok && data.ok) {
+      registeredServers = data.servers || [];
+      renderRegisteredServers();
+    } else if (data.error === 'session_expired') {
+      changeDevice();
+      showMsg('gateStatus', t('err_session_expired'), false);
+    }
+  } catch (err) { /* sessiz: liste eski haliyle kalır */ }
+}
+
+function selectEditMode(mode) {
+  editMode = mode;
+  document.getElementById('editTabXtream').classList.toggle('active', mode === 'xtream');
+  document.getElementById('editTabM3u').classList.toggle('active', mode === 'm3u');
+  document.getElementById('editTabStalker').classList.toggle('active', mode === 'stalker');
+  document.getElementById('editXtreamFields').style.display = mode === 'xtream' ? 'block' : 'none';
+  document.getElementById('editM3uFields').style.display = mode === 'm3u' ? 'block' : 'none';
+  document.getElementById('editStalkerFields').style.display = mode === 'stalker' ? 'block' : 'none';
+}
+
+function startEditServer(srv) {
+  editingServerKey = srv.server_key;
+  pendingDeleteKey = '';
+  const type = String(srv.server_type || '').toLowerCase();
+  selectEditMode(type.includes('stalker') ? 'stalker'
+    : (type.includes('m3u') ? 'm3u' : 'xtream'));
+  document.getElementById('editPlaylistName').value = srv.name || '';
+  ['editXtreamUrl','editXtreamUser','editXtreamPass','editM3uUrl',
+   'editStalkerPortal','editStalkerMac'].forEach((id) => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('editServerPanel').style.display = 'block';
+  document.getElementById('editServerPanel')
+    .scrollIntoView({ behavior: 'smooth', block: 'center' });
+  renderRegisteredServers();
+}
+
+function cancelEditServer() {
+  editingServerKey = '';
+  document.getElementById('editServerPanel').style.display = 'none';
+}
+
+async function pollServerCommand(id) {
+  showMsg('registeredStatus', t('msg_command_pending'), true);
+  for (let i = 0; i < 20; i++) {
+    await new Promise((r) => setTimeout(r, 2000));
+    try {
+      const res = await rpcCall('apo_device_server_command_status', {
+        p_token: webSessionToken, p_id: id
+      });
+      const data = res.data || {};
+      if (res.ok && data.ok) {
+        registeredServers = data.servers || registeredServers;
+        if (data.status === 'done') {
+          pendingDeleteKey = '';
+          cancelEditServer();
+          renderRegisteredServers();
+          showMsg('registeredStatus', t('msg_command_done'), true);
+          setTimeout(refreshRegisteredServers, 1500);
+          return;
+        }
+        if (data.status === 'failed') {
+          renderRegisteredServers();
+          showMsg('registeredStatus', t('msg_command_failed'), false);
+          return;
+        }
+      } else if (data.error === 'session_expired') {
+        changeDevice();
+        showMsg('gateStatus', t('err_session_expired'), false);
+        return;
+      }
+    } catch (err) { /* tekrar dene */ }
+  }
+  showMsg('registeredStatus', t('msg_command_timeout'), true);
+  refreshRegisteredServers();
+}
+
+async function queueServerCommand(serverKey, action, payload) {
+  const res = await rpcCall('apo_queue_device_server_command', {
+    p_token: webSessionToken,
+    p_server_key: serverKey,
+    p_action: action,
+    p_payload: payload || {}
+  });
+  const data = res.data || {};
+  if (res.ok && data.ok && data.id) {
+    pollServerCommand(data.id);
+    return true;
+  }
+  if (data.error === 'session_expired') {
+    changeDevice();
+    showMsg('gateStatus', t('err_session_expired'), false);
+  } else {
+    showMsg('registeredStatus', t('msg_command_failed'), false);
+  }
+  return false;
+}
+
+async function deleteServer(srv, btn) {
+  if (pendingDeleteKey !== srv.server_key) {
+    pendingDeleteKey = srv.server_key;
+    renderRegisteredServers();
+    return;
+  }
+  btn.disabled = true;
+  const ok = await queueServerCommand(srv.server_key, 'delete', {});
+  if (!ok) {
+    pendingDeleteKey = '';
+    renderRegisteredServers();
+  }
+}
+
+async function saveEditServer() {
+  if (!editingServerKey) return;
+  let type = editMode;
+  const name = document.getElementById('editPlaylistName').value.trim();
+  let xtreamUrl = document.getElementById('editXtreamUrl').value.trim()
+    .replace(/\/+$/, '').replace(/:80$/, '');
+  let xtreamUser = document.getElementById('editXtreamUser').value.trim();
+  let xtreamPass = document.getElementById('editXtreamPass').value.trim();
+  let m3uUrl = document.getElementById('editM3uUrl').value.trim();
+  let stalkerPortal = document.getElementById('editStalkerPortal').value.trim()
+    .replace(/\/+$/, '');
+  const stalkerMac = document.getElementById('editStalkerMac').value.trim()
+    .toUpperCase();
+  if (stalkerPortal && !/^https?:\/\//i.test(stalkerPortal)) {
+    stalkerPortal = 'http://' + stalkerPortal;
+  }
+  if (type === 'xtream' && (!xtreamUrl || !xtreamUser || !xtreamPass)) {
+    showMsg('registeredStatus', t('err_xtream_fields'), false);
+    return;
+  }
+  if (type === 'stalker' && (!stalkerPortal ||
+      !/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(stalkerMac))) {
+    showMsg('registeredStatus', t('err_stalker_fields'), false);
+    return;
+  }
+  if (type === 'm3u') {
+    if (!m3uUrl) {
+      showMsg('registeredStatus', t('err_m3u'), false);
+      return;
+    }
+    const parsed = parseM3uToXtream(m3uUrl);
+    if (parsed.isXtream) {
+      type = 'xtream';
+      xtreamUrl = parsed.host;
+      xtreamUser = parsed.user;
+      xtreamPass = parsed.pass;
+      m3uUrl = '';
+    }
+  }
+  const btn = document.getElementById('saveEditBtn');
+  btn.disabled = true;
+  btn.innerText = '⏳ ...';
+  try {
+    await queueServerCommand(editingServerKey, 'edit', {
+      playlist_type: type,
+      playlist_name: name,
+      m3u_url: type === 'm3u' ? m3uUrl : null,
+      xtream_url: type === 'xtream' ? xtreamUrl
+        : (type === 'stalker' ? stalkerPortal : null),
+      xtream_user: type === 'xtream' ? xtreamUser
+        : (type === 'stalker' ? stalkerMac : null),
+      xtream_pass: type === 'xtream' ? xtreamPass : null
+    });
+  } finally {
+    btn.disabled = false;
+    btn.innerText = t('btn_save_device');
   }
 }
 
