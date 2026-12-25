@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>APO STREAM — Next-Gen IPTV Player</title>
 <meta name="description" content="APO STREAM is a fast, remote-friendly IPTV player for Android TV, Google TV, tablets and phones. Connect your Xtream Codes or M3U playlist in minutes.">
 <meta name="theme-color" content="#050508"><meta name="color-scheme" content="dark"><meta name="robots" content="index,follow">
@@ -476,6 +476,14 @@ nav{flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:c
 .lang-btn img{width:19px;height:13px}
 .nav-connect{height:40px;min-height:40px;padding:0 12px;font-size:14px}
 }
+
+/* Ust bar kesin gorunur: guvenli alan (centik/durum cubugu)
+   ust beyaz boslugu yemez, logo ustten kirpilmaz. */
+html{background:#050508}
+header{position:sticky!important;top:0!important;z-index:1000!important;padding-top:calc(10px + env(safe-area-inset-top,0px))!important;overflow:visible!important}
+.brand-wrap{overflow:visible!important;flex:0 1 auto;min-width:0}
+header img.site-logo{display:block!important;visibility:visible!important;opacity:1!important}
+@media(max-width:640px){header{padding-top:calc(10px + env(safe-area-inset-top,0px))!important}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"APO STREAM","applicationCategory":"MultimediaApplication","operatingSystem":"Android 7.0+, Android TV, Google TV","softwareVersion":"2.2.0","url":"https://apostream.de/","downloadUrl":"https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
