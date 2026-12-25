@@ -484,6 +484,29 @@ header{position:sticky!important;top:0!important;z-index:1000!important;padding-
 .brand-wrap{overflow:visible!important;flex:0 1 auto;min-width:0}
 header img.site-logo{display:block!important;visibility:visible!important;opacity:1!important}
 @media(max-width:640px){header{padding-top:calc(10px + env(safe-area-inset-top,0px))!important}}
+
+/* Baglan beyaz kisimlar siyah: bagli cihaz cubugu, kayitli sunucular,
+   sunucu karti, meta kutulari ve duzenleme paneli koyu temaya baglandi.
+   Yazilar beyaz/acik mor, kontrast yuksek. */
+.connected-bar{background:#101018!important;border:1px solid rgba(168,85,247,.45)!important;color:#f5f2ff!important;box-shadow:var(--shadow)}
+.connected-bar button{background:#151522!important;border:1.5px solid rgba(168,85,247,.50)!important;color:#f5f2ff!important}
+.connected-bar button:hover{border-color:#bf5af2!important;background:rgba(168,85,247,.20)!important}
+.registered-box{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(168,85,247,.075) 55%,rgba(16,16,24,.96))!important;color:#f5f2ff!important;border:1px solid rgba(168,85,247,.32)!important;box-shadow:var(--shadow)}
+.registered-head h3{color:#f5f2ff!important}
+.registered-note{color:#c9c2e0!important}
+.server-card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(168,85,247,.08) 55%,#101018)!important;color:#f5f2ff!important;border:1px solid rgba(168,85,247,.35)!important}
+.server-name{color:#f5f2ff!important}
+.server-badge{background:rgba(168,85,247,.22)!important;color:#e9d5ff!important;border:1px solid rgba(191,90,242,.55)}
+.server-badge.active{background:rgba(48,209,88,.20)!important;color:#86efac!important;border-color:rgba(48,209,88,.55)}
+.server-meta div{background:#0b0b14!important;border:1px solid rgba(168,85,247,.25)}
+.server-meta span{color:#c9c2e0!important}
+.server-meta strong{color:#f5f2ff!important}
+.server-edit-btn{background:linear-gradient(135deg,#bf5af2,#7c3aed)!important;color:#fff!important}
+.server-delete-btn{background:rgba(225,29,72,.16)!important;border:1.5px solid rgba(251,113,133,.65)!important;color:#fda4af!important}
+.server-delete-btn.confirm{background:#e11d48!important;color:#fff!important;border-color:#e11d48!important}
+.edit-server-panel{background:#101018!important;border:1.5px solid rgba(168,85,247,.45)!important;color:#f5f2ff!important}
+.edit-server-panel h4{color:#f5f2ff!important}
+.edit-server-panel p{color:#c9c2e0!important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"APO STREAM","applicationCategory":"MultimediaApplication","operatingSystem":"Android 7.0+, Android TV, Google TV","softwareVersion":"2.2.0","url":"https://apostream.de/","downloadUrl":"https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
@@ -605,10 +628,10 @@ header img.site-logo{display:block!important;visibility:visible!important;opacit
       </div>
 
       <div style="display:flex;gap:12px;margin-top:2px;">
-        <a href="mailto:apostream@web.de" style="flex:1;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;text-decoration:none;color:#374151;box-shadow:var(--shadow);font-size:12px;display:flex;align-items:center;gap:8px;">
+        <a href="mailto:apostream@web.de" style="flex:1;background:#101018;border:1px solid rgba(168,85,247,.40);border-radius:12px;padding:10px 14px;text-decoration:none;color:#f5f2ff;box-shadow:var(--shadow);font-size:12px;display:flex;align-items:center;gap:8px;">
           <span>✉️</span> <span><strong data-i18n="hero_email_support">E-posta Destek</strong><br><span style="color:#7dd3fc;font-weight:700;">apostream@web.de</span></span>
         </a>
-        <div style="flex:1;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;color:#374151;box-shadow:var(--shadow);font-size:12px;display:flex;align-items:center;gap:8px;">
+        <div style="flex:1;background:#101018;border:1px solid rgba(168,85,247,.40);border-radius:12px;padding:10px 14px;color:#f5f2ff;box-shadow:var(--shadow);font-size:12px;display:flex;align-items:center;gap:8px;">
           <span>🤖</span> <span><strong>Android 7.0+</strong><br><span style="color:#7dd3fc;font-weight:700;" data-i18n="hero_android_note">Google & Android TV dâhil</span></span>
         </div>
       </div>
