@@ -1,12 +1,12 @@
 {
-  "versionCode": 33,
-  "versionName": "2.2.0",
+  "versionCode": 34,
+  "versionName": "2.2.1",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "🚀 Apo Stream 2.2.0 — Köklü Güncelleme\n\n✨ Yenilikler\n• 🎨 Tamamen yenilenen siyah zeminli premium tasarım ve Apo moru vurgu\n• 🏠 Yeni ana sayfa: büyük vitrin, Kaldığın Yerden Devam Et ve günlük öneriler\n• 📺 Yeni sol menü: Canlı TV, Filmler, Diziler, Favoriler, Spor ve İndirilenler\n• 👤 Kim İzliyor profilleri ve yeni avatarlar\n• 🏷️ İzleniyor / İzlendi rozetleri afişlerde\n• ⚽ Spor Merkezi yenilendi\n• 📱 TV, telefon ve tablet için dikey + yatay uyumlu tek uygulama\n• 🖼️ Yeni logo, TV bannerı ve açılış introsu\n• 🌍 52 dil desteği\n• ⚡ Hız ve akıcılık iyileştirmeleri, Baseline Profile ile daha hızlı açılış\n• 🔧 Çift ekran, siyah ekran/ses ve eşleştirme düzeltmeleri\n\n📱 Telegram: t.me/apostreamapp\n🌐 Site: apostream.de\n⬇️ Downloader kodu: 4755316",
+  "releaseNotes": "🚀 Apo Stream 2.2.1 — Yeni Güncelleme\n\n✨ Yenilikler\n• 👑 Taçlı yeni Apo Stream logosu ve yenilenen açılış introsu\n• ⚽ Spor Panosu: son hafta, fikstür, puan durumu ve Avrupa tabloları tek ekranda; canlı dakika + skor üstte\n• 🏆 Takım armaları yıldızlarıyla gerçek ve güncel hâlinde, cam gibi net\n• 📺 Çift ekran baştan tasarlandı: aynı anda iki yayın, film + dizi, pano tuşu ve gerçek tam ekran\n• 🌐 Siteden sunucu yönetimi: apostream.de Bağlan'da MAC + güvenlik koduyla kayıtlı sunucuları görme, düzenleme ve silme\n• 🔐 Güvenlik kodu kullanıldıktan sonra otomatik yenileniyor, uygulamada ↻ Yenile butonu da var\n• ⚡ Katalog hızlandı: değişmeyen içerik yeniden işlenmiyor, açılış ve liste yenileme daha hızlı\n• 🎬 Film/dizi detayında açıklama ve oyuncular tek ekrana tam sığıyor\n• 🔍 Arama akıllandı, alakasız öneriler kalktı\n• 🎨 Altın ve buz mavisi vurgu renkleri eklendi\n• 🔧 Canlı yayın donması, bekçi, Favoriler ve sol bar düzeltmeleri\n\n📱 Telegram: t.me/apostreamapp\n🌐 Site: apostream.de\n⬇️ Downloader kodu: 4755316",
   "announcement": {
     "active": false,
-    "id": "guncelleme-2-2-0-2026-12-24",
-    "maxVersionCode": 32,
+    "id": "guncelleme-2-2-1-2026-12-25",
+    "maxVersionCode": 33,
     "expiresAt": "2027-02-28",
     "title": "Güncelleme var! 🚀",
     "message": "Yeni sürüm hazır. Güncelleyerek yenilikleri kullanabilirsiniz.",
@@ -175,6 +175,6 @@
       "UZ": "Hozir yangilash"
     }
   },
-  "forced": true,
+  "forced": false,
   "minVersionCode": 33
 }
