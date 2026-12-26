@@ -1338,6 +1338,7 @@ const TRANSLATIONS = {
     "err_pairing_code": "Lütfen cihazda görünen 6 haneli eşleştirme kodunu girin.",
     "err_pairing_invalid": "Eşleştirme kodu yanlış. Cihazda görünen güncel kodu kontrol edip tekrar deneyin.",
     "err_pairing_expired": "Eşleştirme kodunun süresi dolmuş. Uygulamayı açık bırakıp yeni kodu girin.",
+    "err_update_required": "Bu cihazda eski Apo Stream sürümü var. Önce uygulamayı güncelleyin, sonra yeni güvenlik koduyla tekrar bağlanın.",
     "success_sent": "✅ Başarılı! Oynatma listeniz {mac} cihazına tanımlandı. APO STREAM uygulamanızdan onay verin.",
     "err_save": "❌ Kayıt hatası: Lütfen tekrar deneyin.",
     "err_connection": "❌ Bağlantı hatası oluştu."
@@ -1454,6 +1455,7 @@ const TRANSLATIONS = {
     "err_pairing_code": "Bitte gib den 6-stelligen Verbindungscode vom Gerät ein.",
     "err_pairing_invalid": "Der Verbindungscode ist falsch. Prüfe den aktuellen Code auf dem Gerät und versuche es erneut.",
     "err_pairing_expired": "Der Verbindungscode ist abgelaufen. Lass die App geöffnet und gib den neuen Code ein.",
+    "err_update_required": "Auf diesem Gerät läuft eine alte Apo Stream Version. Aktualisiere zuerst die App und verbinde dich dann mit dem neuen Sicherheitscode erneut.",
     "success_sent": "✅ Erfolgreich! Deine Playlist wurde dem Gerät {mac} zugeordnet. Bestätige sie in der APO STREAM App.",
     "err_save": "❌ Speicherfehler: Bitte versuche es erneut.",
     "err_connection": "❌ Verbindungsfehler."
@@ -1570,6 +1572,7 @@ const TRANSLATIONS = {
     "err_pairing_code": "Please enter the 6-digit pairing code shown on the device.",
     "err_pairing_invalid": "The pairing code is incorrect. Check the current code on the device and try again.",
     "err_pairing_expired": "The pairing code has expired. Keep the app open and enter the new code.",
+    "err_update_required": "This device is running an old Apo Stream version. Update the app first, then connect again with the new security code.",
     "success_sent": "✅ Success! Your playlist has been assigned to device {mac}. Confirm it in the APO STREAM app.",
     "err_save": "❌ Save error: Please try again.",
     "err_connection": "❌ Connection error."
@@ -2483,13 +2486,15 @@ async function sendFinalToDevice() {
     try { result = responseText ? JSON.parse(responseText) : null; } catch (e) { result = responseText; }
     const resultCode = typeof result === 'string' ? result : (result && (result.message || result.code || ''));
 
-    if (response.ok && resultCode !== 'pairing_code_invalid' && resultCode !== 'pairing_code_expired' && resultCode !== 'session_expired' && resultCode !== 'invalid_playlist') {
+    if (response.ok && resultCode !== 'pairing_code_invalid' && resultCode !== 'pairing_code_expired' && resultCode !== 'session_expired' && resultCode !== 'invalid_playlist' && resultCode !== 'update_required') {
       document.getElementById('pairingCode').value = '';
       showMsg('step2Status', t('success_sent').replace('{mac}', preparedConfig.mac_address), true);
       if (webSessionToken) {
         setTimeout(refreshRegisteredServers, 4000);
         setTimeout(refreshRegisteredServers, 12000);
       }
+    } else if (String(resultCode).includes('update_required')) {
+      showMsg('step2Status', t('err_update_required'), false);
     } else if (String(resultCode).includes('session_expired')) {
       changeDevice();
       showMsg('gateStatus', t('err_session_expired'), false);
@@ -2577,6 +2582,8 @@ async function openWebSession() {
       document.getElementById('pairingCode').value = code;
       localStorage.setItem('apo_last_mac', mac);
       unlockConnect(mac, [], true);
+    } else if (data.error === 'update_required') {
+      showMsg('gateStatus', t('err_update_required'), false);
     } else if (data.error === 'pairing_code_expired') {
       showMsg('gateStatus', t('err_pairing_expired'), false);
     } else {
@@ -2698,6 +2705,9 @@ async function refreshRegisteredServers() {
     if (res.ok && data.ok) {
       registeredServers = data.servers || [];
       renderRegisteredServers();
+    } else if (data.error === 'update_required') {
+      changeDevice();
+      showMsg('gateStatus', t('err_update_required'), false);
     } else if (data.error === 'session_expired') {
       changeDevice();
       showMsg('gateStatus', t('err_session_expired'), false);
@@ -2761,6 +2771,10 @@ async function pollServerCommand(id) {
           showMsg('registeredStatus', t('msg_command_failed'), false);
           return;
         }
+      } else if (data.error === 'update_required') {
+        changeDevice();
+        showMsg('gateStatus', t('err_update_required'), false);
+        return;
       } else if (data.error === 'session_expired') {
         changeDevice();
         showMsg('gateStatus', t('err_session_expired'), false);
@@ -2784,7 +2798,10 @@ async function queueServerCommand(serverKey, action, payload) {
     pollServerCommand(data.id);
     return true;
   }
-  if (data.error === 'session_expired') {
+  if (data.error === 'update_required') {
+    changeDevice();
+    showMsg('gateStatus', t('err_update_required'), false);
+  } else if (data.error === 'session_expired') {
     changeDevice();
     showMsg('gateStatus', t('err_session_expired'), false);
   } else {
