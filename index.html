@@ -98,7 +98,7 @@ nav>a:not(.nav-connect):not(.nav-download):hover{color:var(--orange);background:
 .app-cards-5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .app-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:30px 22px 24px;box-shadow:var(--shadow);transition:.25s}
 .app-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
-.app-card .emoji-art{display:block;font-size:56px;line-height:1;margin-bottom:20px;filter:drop-shadow(0 12px 18px rgba(17,24,39,.18))}
+.app-card .emoji-art{display:grid;place-items:center;line-height:1;margin-bottom:20px;filter:drop-shadow(0 12px 18px rgba(17,24,39,.18))}
 .app-card h3{font-size:17px;font-weight:800;margin-bottom:6px}
 .app-card p{font-size:13.5px;color:var(--muted);min-height:40px}
 .app-card .bar{width:38px;height:4px;border-radius:999px;margin-top:16px}
@@ -543,7 +543,7 @@ nav>a:not(.nav-connect):not(.nav-download){font-size:14.5px;padding:10px 14px}
 .mini-pill:hover,.app-card:hover,.feat-box:hover,.device-card:hover{transform:translateY(-3px);border-color:rgba(191,90,242,.6)!important}
 .mini-pill-icon,.emoji-art{display:grid;place-items:center;color:#d8b4fe;background:rgba(168,85,247,.16);border:1px solid rgba(191,90,242,.35)}
 .mini-pill-icon{width:46px;height:46px;flex:0 0 46px;border-radius:14px}
-.mini-pill-icon svg{width:24px;height:24px}
+.mini-pill-icon svg{display:block;width:24px;height:24px}
 .mini-pill h4{font-size:15.5px;margin-bottom:2px}
 .mini-pill span{font-size:13.5px;color:#c9c2e0;line-height:1.45}
 .disclaimer-banner{padding-inline:clamp(18px,4vw,56px)}
@@ -557,7 +557,7 @@ nav>a:not(.nav-connect):not(.nav-download){font-size:14.5px;padding:10px 14px}
 .app-cards-5,.features-12,.devices-3,.steps-3,.specs-grid{gap:16px;align-items:stretch}
 .app-card,.feat-box,.device-card,.spec-item,.start-step{border-radius:24px!important;padding:26px!important;height:100%;transition:transform .18s ease,border-color .18s ease}
 .emoji-art{width:56px;height:56px;border-radius:17px;margin-bottom:16px}
-.emoji-art svg{width:29px;height:29px}
+.emoji-art svg{display:block;width:29px;height:29px}
 .app-card h3,.feat-box h3{font-size:17.5px;letter-spacing:-.01em;margin-bottom:8px}
 .app-card p,.feat-box p,.device-card li,.start-step p{font-size:14.5px;line-height:1.65;color:#c9c2e0}
 .feat-box h3{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -572,7 +572,7 @@ nav>a:not(.nav-connect):not(.nav-download){font-size:14.5px;padding:10px 14px}
 .wizard-steps{gap:12px;flex-wrap:wrap;justify-content:center}
 .step-item{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(168,85,247,.3)}
 .device-head{align-items:center;gap:12px}
-.device-logo-wrap{width:52px;height:52px;flex-basis:52px;margin:0}
+.device-logo-wrap{width:52px;height:52px;flex-basis:52px;margin:0;align-items:center;justify-content:center}
 .device-logo{width:52px!important;height:52px!important;border-radius:15px}
 .device-list{list-style:none;padding:0;margin-top:16px;display:grid;gap:11px}
 .device-list li{position:relative;padding-inline-start:26px}
