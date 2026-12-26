@@ -946,7 +946,7 @@ header img.site-logo{height:76px!important;max-width:min(360px,52vw)!important;p
     <div class="registered-box" id="registeredBox" style="display:none;">
       <div class="registered-head">
         <h3 data-i18n="registered_servers">Kayıtlı sunucular</h3>
-        <button type="button" class="secondary-btn" style="min-height:44px;padding:0 18px;" onclick="refreshRegisteredServers()" data-i18n="btn_refresh">Yenile</button>
+        <button type="button" class="secondary-btn" style="min-height:44px;padding:0 18px;" onclick="refreshRegisteredServers(true)" data-i18n="btn_refresh">Yenile</button>
       </div>
       <p class="registered-note" data-i18n="registered_note">Sunucu adresi, kullanıcı adı ve şifre burada gösterilmez. Düzenlerken yeni bilgileri girmeniz gerekir.</p>
       <div class="server-grid" id="registeredServers"></div>
@@ -2630,6 +2630,7 @@ async function sendFinalToDevice() {
     if (response.ok && resultCode !== 'pairing_code_invalid' && resultCode !== 'pairing_code_expired' && resultCode !== 'session_expired' && resultCode !== 'invalid_playlist' && resultCode !== 'update_required') {
       document.getElementById('pairingCode').value = '';
       showMsg('step2Status', t('success_sent').replace('{mac}', preparedConfig.mac_address), true);
+      sendManualRefreshSignal();
       if (webSessionToken) {
         setTimeout(refreshRegisteredServers, 4000);
         setTimeout(refreshRegisteredServers, 12000);
@@ -2836,8 +2837,42 @@ function renderRegisteredServers() {
   });
 }
 
-async function refreshRegisteredServers() {
+// Manuel yenileme sinyali (26 Aralik 2026): cihaz 5 dk'da bir
+// yokluyor; Yenile'ye basinca Realtime broadcast ile cihaza
+// "simdi cek" denir, liste/komut/ozet aninda tazelenir.
+// Veritabanina dokunmaz, yuk bindirmez.
+async function sendManualRefreshSignal() {
+  const mac = String(webSessionMac || '')
+    .replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+  if (!mac) return;
+  try {
+    await fetch(`${SUPABASE_URL}/realtime/v1/api/broadcast`, {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        messages: [{
+          topic: `apo-device-${mac}`,
+          event: 'refresh',
+          payload: {},
+          private: false
+        }]
+      })
+    });
+  } catch (err) { /* sinyal gitmezse 5 dk yoklama yedek */ }
+}
+
+async function refreshRegisteredServers(manual) {
   if (!webSessionToken) return;
+  if (manual) {
+    await sendManualRefreshSignal();
+    // Cihaz cekip ozeti yazsin diye kisa bekleyip tekrar listele.
+    setTimeout(refreshRegisteredServers, 2500);
+    setTimeout(refreshRegisteredServers, 6000);
+  }
   try {
     const res = await rpcCall('apo_list_device_servers', {
       p_token: webSessionToken
@@ -2936,6 +2971,7 @@ async function queueServerCommand(serverKey, action, payload) {
   });
   const data = res.data || {};
   if (res.ok && data.ok && data.id) {
+    sendManualRefreshSignal();
     pollServerCommand(data.id);
     return true;
   }
