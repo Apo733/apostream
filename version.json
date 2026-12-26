@@ -1,12 +1,12 @@
 {
-  "versionCode": 35,
-  "versionName": "2.2.2",
+  "versionCode": 36,
+  "versionName": "2.2.3",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "🚀 Apo Stream 2.2.2 — Zorunlu Güncelleme\n\n✨ Yenilikler\n• 🏠 Ana sayfa merkez vitrin: 6+1+6 kartlar, sürükleme ve basılı tutunca hızlı akış\n• ⚽ Hangi takımlısın? Maçtan 10 dakika önce bildirim, maç başlayınca kart; basınca kanal otomatik açılır\n• 🎬 Detay ekranı premium: büyük içerik logosu, gerçek kalite rozetleri, Şimdi İzle\n• 🔍 Arama akıllandı, Top 20 güncel ve gerçekten popüler\n• 🏆 Spor: puan/gol-asist iki panel, oyuncu resimleri, gün çizgileri\n• 📱 Telefon/tablet dikey-yatay tam uyumlu, üst bar gizli\n• 🎯 Kumanda odağı kökten düzeltildi; dönüşte odak aynı afişte\n• 💾 Yedek otomatik bulunuyor\n• 🪶 APK hafifledi (20 MB altında), hız korundu\n• 🌍 52 dil\n\n📱 Telegram: t.me/apostreamapp\n🌐 Site: apostream.de\n⬇️ Downloader kodu: 4755316",
+  "releaseNotes": "🚀 Apo Stream 2.2.3 — Zorunlu Güncelleme\n\n✨ Yenilikler\n• ✨ Yeni telefon ve TV introları, APK yaklaşık 16,7 MB\n• 🚀 Zayıf cihazlarda ana ekran ve film daha akıcı\n• 📺 Kanal geçişi takılması ve siyah ekran düzeltildi; bekçi güçlendi\n• ⏪ Catch-up: rehberde geçmiş programlar, sunucu destekliyorsa geri sarma\n• 📱 Telefon oynatıcı butonları kompakt premium, TV aynen\n• 🌍 Ayarlar ve güncelleme ekranı seçili dilde, 52 dil\n• 🖼️ Ekran koruyucu, bildirim penceresi ve Fragman butonu düzeltildi\n\n📱 Telegram: t.me/apostreamapp\n🌐 Site: apostream.de\n⬇️ Downloader kodu: 4755316",
   "announcement": {
     "active": false,
-    "id": "guncelleme-2-2-2-2026-12-26",
-    "maxVersionCode": 34,
+    "id": "guncelleme-2-2-3-2026-12-26",
+    "maxVersionCode": 35,
     "expiresAt": "2027-02-28",
     "title": "Güncelleme var! 🚀",
     "message": "Yeni sürüm hazır. Güncelleyerek yenilikleri kullanabilirsiniz.",
@@ -176,5 +176,5 @@
     }
   },
   "forced": true,
-  "minVersionCode": 35
+  "minVersionCode": 36
 }
