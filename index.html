@@ -1057,6 +1057,214 @@ footer a{color:var(--blue)!important}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
+
+/* ===== 2026-12-27 premium Apple katmani =====
+   Sol ust logo kilidine bilincli olarak hic dokunulmaz:
+   bu katmanda logo secicisi yoktur. */
+:root{
+  --premium-purple:#7d2ae8;--premium-violet:#bf5af2;--premium-blue:#0071e3;
+  --premium-ink:#111114;--premium-muted:#6e6e73;
+  --premium-card:#fff;--premium-soft:#f5f5f7;
+  --premium-line:rgba(0,0,0,.075);
+  --premium-shadow:0 18px 55px rgba(0,0,0,.08),0 2px 10px rgba(0,0,0,.04);
+  --premium-shadow-hover:0 28px 75px rgba(0,0,0,.13),0 4px 16px rgba(0,0,0,.05);
+}
+html{background:#fbfbfd}
+body{background:
+  radial-gradient(900px 520px at 12% -80px,rgba(191,90,242,.13),transparent 62%),
+  radial-gradient(820px 500px at 92% 40px,rgba(0,113,227,.10),transparent 60%),
+  #fbfbfd!important}
+main{background:transparent!important}
+
+/* Buzlu cam ust bar ve hap gezinme */
+header{background:rgba(251,251,253,.72)!important;border-bottom:1px solid rgba(0,0,0,.065)!important;
+  backdrop-filter:saturate(190%) blur(24px)!important;-webkit-backdrop-filter:saturate(190%) blur(24px)!important}
+nav{background:rgba(255,255,255,.58);border:1px solid rgba(0,0,0,.06);border-radius:999px;
+  padding:5px;box-shadow:0 10px 34px rgba(0,0,0,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav>a:not(.nav-connect):not(.nav-download){transition:background .2s ease,color .2s ease}
+.nav-connect{box-shadow:0 8px 24px rgba(0,113,227,.28)!important;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.nav-connect:hover{transform:translateY(-1px)!important;box-shadow:0 12px 30px rgba(0,113,227,.34)!important}
+.lang-btn{transition:background .2s ease,transform .2s ease}
+.lang-btn:hover{transform:translateY(-1px)}
+.lang-menu{border-radius:22px!important;box-shadow:0 28px 80px rgba(0,0,0,.20)!important}
+
+/* Hero: daha buyuk tipografi, cam eylem paneli, yumusak isik */
+.hero{position:relative;padding-top:118px!important;padding-bottom:96px!important}
+.hero::before{display:block!important;content:""!important;position:absolute;inset:36px 50% auto auto;
+  width:min(760px,86vw);height:420px;transform:translateX(50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(191,90,242,.20),rgba(0,113,227,.10) 55%,transparent 76%);
+  filter:blur(28px);z-index:-1}
+.hero-text{animation:apoPremiumRise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes apoPremiumRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-tags{background:rgba(255,255,255,.72)!important;color:var(--premium-purple)!important;
+  border:1px solid rgba(125,42,232,.16)!important;border-radius:999px!important;
+  padding:9px 17px!important;box-shadow:0 10px 32px rgba(125,42,232,.10)!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero-text h1{font-size:clamp(60px,7.6vw,96px)!important;letter-spacing:-.045em!important;
+  background:linear-gradient(100deg,#111114 18%,#3b1d63 58%,#7d2ae8 82%,#0071e3 112%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:#111114!important}
+.hero-text>p{font-size:clamp(20px,2.15vw,26px)!important;line-height:1.38!important;color:#515154!important}
+.hero-actions-stack{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(245,245,247,.88))!important;
+  border:1px solid rgba(255,255,255,.9)!important;outline:1px solid var(--premium-line);
+  border-radius:36px!important;box-shadow:0 34px 100px rgba(45,20,90,.13),0 4px 18px rgba(0,0,0,.05)!important;
+  backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px)}
+.btn{transition:transform .22s ease,background .22s ease,box-shadow .22s ease!important}
+.btn:hover{transform:translateY(-2px)!important}
+.btn-dl{box-shadow:0 14px 36px rgba(0,113,227,.32)!important}
+.btn-dl:hover{box-shadow:0 18px 44px rgba(0,113,227,.40)!important}
+.downloader-card,.telegram-card,.hero-meta-card{border:1px solid var(--premium-line)!important;
+  box-shadow:0 12px 36px rgba(0,0,0,.055)!important;transition:transform .22s ease,box-shadow .22s ease}
+.downloader-card:hover,.telegram-card:hover,.hero-meta-card:hover{transform:translateY(-2px);box-shadow:var(--premium-shadow-hover)!important}
+.downloader-code{background:linear-gradient(135deg,#17171c,#2b174d)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 30px rgba(43,23,77,.28)!important}
+.telegram-logo{background:linear-gradient(145deg,#37aee2,#168acd)!important;
+  box-shadow:0 12px 28px rgba(34,158,217,.34)!important}
+.hero-meta-icon{background:linear-gradient(145deg,rgba(191,90,242,.16),rgba(0,113,227,.13))!important;color:var(--premium-purple)!important}
+
+/* Kisa ozellikler: beyaz bento kartlari */
+.mini-pill{background:rgba(255,255,255,.88)!important;border:1px solid var(--premium-line)!important;
+  border-radius:30px!important;padding:32px!important;box-shadow:0 14px 44px rgba(0,0,0,.055)!important;
+  transition:transform .25s ease,box-shadow .25s ease!important}
+.mini-pill:hover{transform:translateY(-4px)!important;box-shadow:var(--premium-shadow-hover)!important}
+.mini-pill-icon{width:52px!important;height:52px!important;flex-basis:52px!important;
+  background:linear-gradient(145deg,#8b3dff,#5e17eb 55%,#0071e3)!important;color:#fff!important;
+  box-shadow:0 14px 32px rgba(94,23,235,.30)!important}
+.mini-pill h4{font-size:21px!important}
+.disclaimer-inner{background:linear-gradient(145deg,#fff,#f5f5f7)!important;
+  border:1px solid var(--premium-line)!important;border-radius:32px!important;box-shadow:var(--premium-shadow)!important}
+.disclaimer-icon{background:linear-gradient(145deg,#30d158,#248a3d)!important;
+  box-shadow:0 12px 28px rgba(36,138,61,.28)!important}
+
+/* Bolum basliklari */
+.section{padding-top:132px!important}
+.section-kicker{color:var(--premium-purple)!important;text-transform:uppercase;letter-spacing:.11em!important}
+.section-head h2{font-size:clamp(46px,5.4vw,70px)!important;letter-spacing:-.04em!important}
+.section-head p{font-size:20px!important;line-height:1.45!important}
+
+/* Uygulama kartlari */
+.app-card{position:relative;overflow:hidden;background:linear-gradient(165deg,#fff,#f5f5f7)!important;
+  border:1px solid var(--premium-line)!important;border-radius:32px!important;min-height:305px;
+  box-shadow:0 16px 48px rgba(0,0,0,.055)!important;transition:transform .25s ease,box-shadow .25s ease!important}
+.app-card:hover{transform:translateY(-5px)!important;box-shadow:var(--premium-shadow-hover)!important}
+.app-card::before{display:block!important;content:""!important;position:absolute;inset:auto -30% -58% -30%;height:72%;
+  background:radial-gradient(closest-side,rgba(191,90,242,.20),transparent 72%);pointer-events:none}
+.app-card:nth-child(2)::before{background:radial-gradient(closest-side,rgba(0,113,227,.18),transparent 72%)}
+.app-card:nth-child(3)::before{background:radial-gradient(closest-side,rgba(48,209,88,.16),transparent 72%)}
+.app-card:nth-child(4)::before{background:radial-gradient(closest-side,rgba(255,159,10,.18),transparent 72%)}
+.app-card:nth-child(5)::before{background:radial-gradient(closest-side,rgba(255,55,95,.15),transparent 72%)}
+.app-card .emoji-art{width:62px!important;height:62px!important;
+  background:linear-gradient(145deg,#17171c,#3b1d63)!important;color:#fff!important;
+  box-shadow:0 16px 36px rgba(43,23,77,.30)!important}
+.app-card h3{font-size:24px!important}
+
+/* Baglan: koyu premium sahne, beyaz cam panel */
+#baglan{margin-top:132px!important;padding-top:132px!important;padding-bottom:132px!important;
+  background:
+    radial-gradient(760px 460px at 18% 0,rgba(191,90,242,.34),transparent 62%),
+    radial-gradient(700px 440px at 88% 18%,rgba(0,113,227,.28),transparent 60%),
+    linear-gradient(180deg,#111116,#050507)!important;color:#f5f5f7!important}
+#baglan .section-kicker{color:#d8b4fe!important}
+#baglan .section-head h2{color:#fff!important}
+#baglan .section-head p{color:#c7c7cc!important}
+#baglan .step-item{background:rgba(255,255,255,.09)!important;color:#d6d6da!important;
+  border:1px solid rgba(255,255,255,.12)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#baglan .step-item.active{background:#fff!important;color:#111114!important}
+#baglan .step-item .step-num{background:rgba(255,255,255,.14)!important}
+#baglan .step-item.active .step-num{background:#111114!important;color:#fff!important}
+.connect-box,.cat-panel,.registered-box{border-radius:36px!important;
+  box-shadow:0 42px 120px rgba(0,0,0,.42),0 4px 18px rgba(0,0,0,.18)!important}
+.form-input,.cat-search,input,select,textarea,.mac-input{border-radius:16px!important;
+  transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.form-input:hover,.cat-search:hover{border-color:#b9b9c0!important}
+.submit-btn,.server-edit-btn{box-shadow:0 14px 36px rgba(0,113,227,.30)!important;
+  transition:transform .22s ease,background .22s ease,box-shadow .22s ease!important}
+.submit-btn:hover,.server-edit-btn:hover{transform:translateY(-2px)!important;box-shadow:0 18px 44px rgba(0,113,227,.38)!important}
+.mode-tab,.secondary-btn,.input-action-btn{transition:transform .2s ease,background .2s ease,color .2s ease!important}
+.mode-tab:hover,.secondary-btn:hover,.input-action-btn:hover{transform:translateY(-1px)}
+.server-card,.edit-server-panel,.cat-col{border:1px solid var(--premium-line)!important}
+
+/* Ozellikler: acik bento + secili koyu kartlar */
+.feat-box{background:#fff!important;border:1px solid var(--premium-line)!important;border-radius:32px!important;
+  padding:36px!important;box-shadow:0 16px 48px rgba(0,0,0,.05)!important;
+  transition:transform .25s ease,box-shadow .25s ease!important}
+.feat-box:hover{transform:translateY(-4px)!important;box-shadow:var(--premium-shadow-hover)!important}
+.feat-box h3{font-size:23px!important}
+.feat-box:nth-child(4n+1){background:
+  radial-gradient(420px 260px at 90% 0,rgba(191,90,242,.38),transparent 62%),
+  linear-gradient(160deg,#1c1c22,#050507)!important;color:#fff!important}
+.feat-box:nth-child(4n+1) p{color:#c7c7cc!important}
+.feat-box:nth-child(4n+1) .new-badge{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.new-badge{color:var(--premium-purple)!important;background:rgba(191,90,242,.12)!important}
+
+/* Cihazlar ve teknik bilgiler */
+.device-card{background:#fff!important;border:1px solid var(--premium-line)!important;border-radius:32px!important;
+  padding:36px!important;box-shadow:0 16px 48px rgba(0,0,0,.05)!important;
+  transition:transform .25s ease,box-shadow .25s ease!important}
+.device-card:hover{transform:translateY(-4px)!important;box-shadow:var(--premium-shadow-hover)!important}
+.device-tag{background:var(--premium-soft)!important}
+.specs-grid{border-radius:34px!important;background:rgba(255,255,255,.14)!important;
+  box-shadow:0 34px 90px rgba(0,0,0,.18)!important}
+.spec-item{background:linear-gradient(165deg,#1c1c22,#0b0b0f)!important;color:#fff!important;padding:36px!important}
+.spec-label{color:#a1a1a6!important}
+.spec-val{color:#fff!important;font-size:24px!important}
+
+/* Baslangic, SSS, destek */
+.start-step{background:#fff!important;border:1px solid var(--premium-line)!important;border-radius:32px!important;
+  padding:38px 34px!important;box-shadow:0 16px 48px rgba(0,0,0,.05)!important;
+  transition:transform .25s ease,box-shadow .25s ease!important}
+.start-step:hover{transform:translateY(-4px)!important;box-shadow:var(--premium-shadow-hover)!important}
+.start-badge{background:linear-gradient(145deg,#8b3dff,#5e17eb 58%,#0071e3)!important;
+  box-shadow:0 14px 34px rgba(94,23,235,.32)!important}
+.faq-acc{transition:background .2s ease}
+.faq-acc[open]{background:linear-gradient(180deg,rgba(245,245,247,.72),transparent)!important}
+.faq-acc summary{font-size:20px!important}
+.faq-acc summary::after{transition:transform .25s ease,background-color .25s ease}
+.faq-acc[open] summary::after{background-color:#e9e9ee!important;transform:rotate(180deg)}
+.support-card{background:linear-gradient(160deg,#fff,#f5f5f7)!important;
+  border:1px solid var(--premium-line)!important;border-radius:38px!important;box-shadow:var(--premium-shadow)!important}
+.cta-bottom{position:relative;overflow:hidden;border-radius:38px!important;
+  background:
+    radial-gradient(620px 360px at 12% 0,rgba(191,90,242,.48),transparent 62%),
+    radial-gradient(560px 340px at 92% 100%,rgba(0,113,227,.42),transparent 60%),
+    linear-gradient(160deg,#17171d,#050507)!important;
+  box-shadow:0 38px 110px rgba(20,8,45,.30)!important}
+.cta-bottom h2{font-size:clamp(38px,4.6vw,58px)!important}
+.cta-bottom .btn{box-shadow:0 14px 38px rgba(0,113,227,.38)!important}
+
+/* Alt bilgi ve pencere */
+footer{background:#f5f5f7!important;border-top:1px solid var(--premium-line)!important}
+.footer-links a,.footer-links button{border:1px solid var(--premium-line)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.045)!important;transition:transform .2s ease,background .2s ease}
+.footer-links a:hover,.footer-links button:hover{transform:translateY(-1px)}
+.modal-overlay{background:rgba(10,10,14,.48)!important;backdrop-filter:saturate(160%) blur(18px)!important;
+  -webkit-backdrop-filter:saturate(160%) blur(18px)!important}
+.modal-box{border-radius:34px!important;box-shadow:0 38px 120px rgba(0,0,0,.30)!important}
+
+@media(max-width:900px){
+  .hero{padding-top:82px!important}
+  .section{padding-top:96px!important}
+  #baglan{margin-top:96px!important;padding-top:96px!important;padding-bottom:96px!important}
+}
+@media(max-width:640px){
+  nav{padding:4px;box-shadow:0 8px 26px rgba(0,0,0,.06)}
+  .hero{padding-top:64px!important;padding-bottom:70px!important}
+  .hero-text h1{font-size:clamp(48px,13.5vw,62px)!important}
+  .hero-actions-stack{border-radius:30px!important}
+  .mini-pill,.feat-box,.device-card,.start-step{border-radius:28px!important;padding:28px!important}
+  .app-card{min-height:0;border-radius:28px!important}
+  .section{padding-top:82px!important}
+  .section-head h2{font-size:42px!important}
+  #baglan{margin-top:82px!important;padding-top:82px!important;padding-bottom:82px!important}
+  .connect-box,.cat-panel,.registered-box{border-radius:30px!important}
+  .spec-item{padding:28px!important}
+  .support-card,.cta-bottom{border-radius:30px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-text{animation:none!important}
+  .btn,.mini-pill,.app-card,.feat-box,.device-card,.start-step,.downloader-card,.telegram-card,.hero-meta-card{transition:none!important}
+}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"APO STREAM","applicationCategory":"MultimediaApplication","operatingSystem":"Android 7.0+, Android TV, Google TV","softwareVersion":"2.2.3","url":"https://apostream.de/","downloadUrl":"https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
