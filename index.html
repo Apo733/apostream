@@ -617,6 +617,16 @@ footer{padding:44px clamp(18px,4vw,56px) calc(44px + env(safe-area-inset-bottom,
  .support-actions>*{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ===== 2026-12-26 merkezli parlama: halka/buton isigi tam ortali ve simetrik ===== */
+.start-badge,.step-item.active .step-num{background:radial-gradient(circle at 50% 50%,#e9d5ff 0%,#bf5af2 45%,#7c3aed 100%)!important;box-shadow:0 0 0 1px rgba(233,213,255,.55),0 0 26px rgba(168,85,247,.62),0 0 54px rgba(124,58,237,.34)!important;line-height:1}
+.btn-dl,.nav-download,.submit-btn,.telegram-btn-primary,.cta-bottom .btn,.server-edit-btn{box-shadow:0 0 0 1px rgba(233,213,255,.28),0 0 34px rgba(168,85,247,.52),0 0 74px rgba(124,58,237,.30)!important}
+.btn-dl:hover,.nav-download:hover,.submit-btn:hover,.telegram-btn-primary:hover,.cta-bottom .btn:hover,.server-edit-btn:hover{box-shadow:0 0 0 1px rgba(233,213,255,.42),0 0 44px rgba(168,85,247,.66),0 0 92px rgba(124,58,237,.40)!important}
+.btn:hover,.secondary-btn:hover{box-shadow:0 0 0 1px rgba(191,90,242,.45),0 0 36px rgba(168,85,247,.36)!important}
+.telegram-logo{box-shadow:0 0 0 1px rgba(186,230,253,.45),0 0 28px rgba(34,158,217,.48)!important}
+.mode-tab.active{box-shadow:0 0 0 1px rgba(125,211,252,.55),0 0 28px rgba(56,189,248,.42)!important}
+.ver-badge{box-shadow:0 0 16px rgba(0,0,0,.30)!important}
+.app-card .emoji-art{filter:drop-shadow(0 0 14px rgba(168,85,247,.38))}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"APO STREAM","applicationCategory":"MultimediaApplication","operatingSystem":"Android 7.0+, Android TV, Google TV","softwareVersion":"2.2.1","url":"https://apostream.de/","downloadUrl":"https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
