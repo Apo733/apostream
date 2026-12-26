@@ -1,7 +1,7 @@
 {
-  "versionCode": 37,
-  "versionName": "2.2.3",
-  "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
+  "versionCode": 38,
+  "versionName": "2.2.3.2",
+  "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/Apo.Stream.v2.2.3.2.apk",
   "releaseNotes": "🚀 Apo Stream 2.2.3 — Zorunlu Güncelleme\n\n✨ Yenilikler\n• ✨ Yeni telefon ve TV introları, APK yaklaşık 16,7 MB\n• 🚀 Zayıf cihazlarda ana ekran ve film daha akıcı\n• 📺 Kanal geçişi takılması ve siyah ekran düzeltildi; bekçi güçlendi\n• ⏪ Catch-up: rehberde geçmiş programlar, sunucu destekliyorsa geri sarma\n• 📱 Telefon oynatıcı butonları kompakt premium, TV aynen\n• 🌍 Ayarlar ve güncelleme ekranı seçili dilde, 52 dil\n• 🖼️ Ekran koruyucu, bildirim penceresi ve Fragman butonu düzeltildi\n\n📱 Telegram: t.me/apostreamapp\n🌐 Site: apostream.de\n⬇️ Downloader kodu: 4755316",
   "announcement": {
     "active": false,
@@ -11,7 +11,7 @@
     "title": "Güncelleme var! 🚀",
     "message": "Yeni sürüm hazır. Güncelleyerek yenilikleri kullanabilirsiniz.",
     "buttonText": "Şimdi Güncelle",
-    "buttonUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
+    "buttonUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/Apo.Stream.v2.2.3.2.apk",
     "titleI18n": {
       "TR": "Güncelleme var! 🚀",
       "DE": "Update verfügbar! 🚀",
@@ -176,7 +176,7 @@
     }
   },
   "forced": true,
-  "minVersionCode": 37,
+  "minVersionCode": 38,
   "license": {
     "required": false,
     "testRequired": true,
