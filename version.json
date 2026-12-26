@@ -176,5 +176,14 @@
     }
   },
   "forced": true,
-  "minVersionCode": 37
+  "minVersionCode": 37,
+  "license": {
+    "required": false,
+    "testRequired": true,
+    "testMacHashes": [
+      "5da156a6134aafdd5996dd94e4aa1b13eda1037428bc79235a4dd63461973051"
+    ],
+    "testCodeHash": "1a91c39dd1473e732a9f676459d3357459ce80d7053afec3c96db44cb9c57338",
+    "priceText": "1 ay 1,99 / 3 ay 3,99 / 12 ay 6,99 / ömür boyu 18,99 EUR"
+  }
 }
