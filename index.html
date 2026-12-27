@@ -1379,6 +1379,19 @@ html{scroll-padding-top:96px!important}
     padding-bottom:32px!important;
   }
 }
+
+/* ===== 2026-12-27 ana ekran yukari =====
+   Ust barin altindaki buyuk bosluk kalkti; etiket, baslik,
+   aciklama ve indirme paneli birlikte belirgin sekilde yukari cikti.
+   Sol ust logo tasarimina dokunulmaz. */
+.hero{padding-top:28px!important;padding-bottom:64px!important}
+.hero::before{inset:0 50% auto auto!important}
+@media(max-width:900px){
+  .hero{padding-top:34px!important;padding-bottom:60px!important}
+}
+@media(max-width:640px){
+  .hero{padding-top:28px!important;padding-bottom:52px!important}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"APO STREAM","applicationCategory":"MultimediaApplication","operatingSystem":"Android 7.0+, Android TV, Google TV","softwareVersion":"2.2.3","url":"https://apostream.de/","downloadUrl":"https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
