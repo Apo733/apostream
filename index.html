@@ -1265,6 +1265,95 @@ footer{background:#f5f5f7!important;border-top:1px solid var(--premium-line)!imp
   .btn,.mini-pill,.app-card,.feat-box,.device-card,.start-step,.downloader-card,.telegram-card,.hero-meta-card{transition:none!important}
 }
 
+
+
+/* ===== 2026-12-27 kontrast + Baglan hizasi =====
+   Eski koyu temadan kalan acik renk yazilar acik kartlarda
+   gorunmuyordu. Bu katman yalniz yazi kontrastini ve ust bar
+   tus hizasini duzeltir; sol ust logo secicisi yoktur. */
+:root{--ink:#1d1d1f;--muted:#515154;--secondary:#515154;--tertiary:#6e6e73}
+body{color:#1d1d1f!important}
+
+/* Ust bar: Baglan, dil ve indirme ayni yukseklik ve merkezde */
+nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:4px!important}
+nav>a,.lang-dropdown{display:inline-flex!important;align-items:center!important;align-self:center!important;vertical-align:middle!important}
+nav>a,.lang-btn{box-sizing:border-box!important;height:40px!important;min-height:40px!important;
+  padding-top:0!important;padding-bottom:0!important;line-height:1!important}
+nav>a{justify-content:center!important;text-align:center!important}
+.lang-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.lang-btn img{display:block!important;flex:0 0 auto!important}
+.nav-connect,.nav-download{transform:none!important}
+.nav-connect:hover,.nav-download:hover{transform:none!important}
+@media(max-width:640px){
+  nav{flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:6px!important}
+  .lang-dropdown{order:1!important;width:100%!important;align-self:stretch!important}
+  .nav-connect{order:2!important;width:100%!important;align-self:stretch!important}
+  .lang-btn,.nav-connect{width:100%!important;height:40px!important;min-height:40px!important;
+    justify-content:center!important;text-align:center!important}
+}
+
+/* Acik kart basliklari */
+.mini-pill h4,.disclaimer-inner h4,.app-card h3,.feat-box h3,.device-card h3,
+.start-step h3,.support-card h2,.registered-head h3,.cat-panel h3,
+.modal-box h3,.modal-box h4,.edit-server-panel h4,.server-name{
+  color:#1d1d1f!important}
+/* Koyu kart basliklari beyaz kalir */
+.feat-box:nth-child(4n+1) h3,.cta-bottom h2,#baglan .section-head h2{color:#fff!important}
+
+/* Acik zemin govde yazilari */
+.mini-pill span,.disclaimer-inner p,.app-card p,.feat-box p,.device-card li,
+.start-step p,.support-card p,.faq-acc p,.registered-note,.edit-server-panel p,
+.modal-box p,.connect-box p,.cat-panel p,.hero-meta-sub,
+.telegram-card-head span span,.server-meta span{color:#515154!important}
+.feat-box:nth-child(4n+1) p{color:#d6d6da!important}
+#baglan .section-head p{color:#c7c7cc!important}
+.cta-bottom p{color:#e8e8ed!important}
+.spec-label{color:#c7c7cc!important}
+.spec-val{color:#fff!important}
+
+/* Baglan paneli: etiketler, ipuclari, kategori isimleri */
+.form-label,.select-all-row,.cat-row,.cat-col-title,.connected-bar{
+  color:#1d1d1f!important}
+.connected-bar{background:#eaf6ec!important}
+.connected-bar button{background:#fff!important;color:#14532d!important}
+.cat-row:hover,.select-all-row:hover{background:#ececf1!important}
+.form-input,.cat-search,input,select,textarea,.mac-input{color:#1d1d1f!important}
+.form-input::placeholder,.cat-search::placeholder,input::placeholder,textarea::placeholder{
+  color:#6e6e73!important;opacity:1!important}
+.mode-tab{color:#424245!important}
+.mode-tab.active,.submit-btn,.server-edit-btn{color:#fff!important}
+.input-action-btn,.secondary-btn{color:#005bb5!important}
+.fallback-notice{color:#7a4a00!important}
+.status-success{color:#14532d!important}
+.status-error{color:#8f1d1d!important}
+
+/* Kayitli sunucular */
+.registered-box,.server-card,.edit-server-panel{background:#fff!important;color:#1d1d1f!important}
+.server-meta div{background:#f5f5f7!important;border:1px solid rgba(0,0,0,.06)!important}
+.server-meta strong{color:#1d1d1f!important}
+.server-badge{color:#5e17eb!important;background:rgba(125,42,232,.12)!important}
+.server-badge.active{color:#146c2e!important;background:#dcf5e3!important}
+.server-delete-btn{color:#b42318!important;background:#fff1f0!important;border-color:#f3b8b3!important}
+.server-delete-btn.confirm{color:#fff!important;background:#b42318!important}
+
+/* Rozetler, SSS isareti, alt bilgi ve pencereler */
+.device-tag{color:#424245!important;background:#ececf1!important}
+.new-badge{color:#5e17eb!important;background:rgba(125,42,232,.12)!important}
+.feat-box:nth-child(4n+1) .new-badge{color:#fff!important;background:rgba(255,255,255,.16)!important}
+.faq-acc summary{color:#1d1d1f!important}
+.faq-acc summary::after{background-color:#ececf1!important;
+  background-image:linear-gradient(#1d1d1f,#1d1d1f),linear-gradient(#1d1d1f,#1d1d1f)!important}
+footer{color:#515154!important}
+footer strong{color:#1d1d1f!important}
+footer a{color:#005bb5!important}
+.footer-links a,.footer-links button{color:#1d1d1f!important;background:#fff!important}
+.modal-box{color:#1d1d1f!important}
+.modal-close{color:#1d1d1f!important;background:#ececf1!important}
+.lang-option{color:#1d1d1f!important}
+.lang-option:hover,.lang-option.active{color:#1d1d1f!important;background:#ececf1!important}
+.hero-meta-card,.telegram-card-head strong,.downloader-card{color:#1d1d1f!important}
+.downloader-code{color:#fff!important}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"APO STREAM","applicationCategory":"MultimediaApplication","operatingSystem":"Android 7.0+, Android TV, Google TV","softwareVersion":"2.2.3","url":"https://apostream.de/","downloadUrl":"https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
