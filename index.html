@@ -1354,6 +1354,31 @@ footer a{color:#005bb5!important}
 .hero-meta-card,.telegram-card-head strong,.downloader-card{color:#1d1d1f!important}
 .downloader-code{color:#fff!important}
 
+
+/* ===== 2026-12-27 cihaz logosu + Baglan tam ortalama =====
+   TV/tablet/telefon kartlarindaki kanatli logo beyaz zeminli ayri
+   emblemi kullanir; sol ust logo ve favicon degismez.
+   Baglan bolumu, yapiskan ust barin altinda kalan ekran alaninin
+   tam ortasina hizalanir. */
+html{scroll-padding-top:96px!important}
+#baglan{
+  min-height:calc(100svh - 96px)!important;
+  display:grid!important;
+  align-content:center!important;
+  scroll-margin-top:0!important;
+  padding-top:40px!important;
+  padding-bottom:40px!important;
+}
+#baglan .wizard-wrapper{width:min(980px,100%)!important}
+.device-logo{background:#fff!important}
+@media(max-width:640px){
+  html{scroll-padding-top:114px!important}
+  #baglan{
+    min-height:calc(100svh - 114px)!important;
+    padding-top:32px!important;
+    padding-bottom:32px!important;
+  }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"APO STREAM","applicationCategory":"MultimediaApplication","operatingSystem":"Android 7.0+, Android TV, Google TV","softwareVersion":"2.2.3","url":"https://apostream.de/","downloadUrl":"https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
@@ -1824,7 +1849,7 @@ footer a{color:#005bb5!important}
   </div>
   <div class="devices-3">
     <div class="device-card">
-      <div class="device-head"><span class="device-logo-wrap"><svg class="device-logo-orbit" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path class="orbit-base" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-trail" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-head" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/></svg><img class="device-logo" src="emblem.svg" alt="APO STREAM" loading="lazy" decoding="async"></span><h3 data-i18n="device_tv">Televizyon</h3><span class="device-tag">Android TV / Google TV</span></div>
+      <div class="device-head"><span class="device-logo-wrap"><svg class="device-logo-orbit" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path class="orbit-base" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-trail" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-head" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/></svg><img class="device-logo" src="emblem-white.svg" alt="APO STREAM" loading="lazy" decoding="async"></span><h3 data-i18n="device_tv">Televizyon</h3><span class="device-tag">Android TV / Google TV</span></div>
       <ul class="device-list">
         <li data-i18n="device_item1">Kategoriler, kanallar ve oynatıcı aynı anda görünür</li>
         <li data-i18n="device_item2">Tek ekranlı gezinme, alışılmış geri hareketi</li>
@@ -1835,7 +1860,7 @@ footer a{color:#005bb5!important}
       </ul>
     </div>
     <div class="device-card">
-      <div class="device-head"><span class="device-logo-wrap"><svg class="device-logo-orbit" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path class="orbit-base" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-trail" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-head" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/></svg><img class="device-logo" src="emblem.svg" alt="APO STREAM" loading="lazy" decoding="async"></span><h3 data-i18n="device_tablet">Tablet</h3><span class="device-tag">7" – 13"</span></div>
+      <div class="device-head"><span class="device-logo-wrap"><svg class="device-logo-orbit" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path class="orbit-base" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-trail" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-head" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/></svg><img class="device-logo" src="emblem-white.svg" alt="APO STREAM" loading="lazy" decoding="async"></span><h3 data-i18n="device_tablet">Tablet</h3><span class="device-tag">7" – 13"</span></div>
       <ul class="device-list">
         <li data-i18n="device_item7">Favorilere eklemek için kanala uzun basın</li>
         <li data-i18n="device_item8">Bir paketi tek bakışta taramak için logo ızgarası</li>
@@ -1844,7 +1869,7 @@ footer a{color:#005bb5!important}
       </ul>
     </div>
     <div class="device-card">
-      <div class="device-head"><span class="device-logo-wrap"><svg class="device-logo-orbit" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path class="orbit-base" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-trail" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-head" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/></svg><img class="device-logo" src="emblem.svg" alt="APO STREAM" loading="lazy" decoding="async"></span><h3 data-i18n="device_phone">Telefon</h3><span class="device-tag">Android 7+</span></div>
+      <div class="device-head"><span class="device-logo-wrap"><svg class="device-logo-orbit" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><path class="orbit-base" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-trail" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/><path class="orbit-head" pathLength="100" d="M24 13.6 L45 26.4 Q51 30 45 33.6 L24 46.4 Q18 50 18 43 L18 17 Q18 10 24 13.6 Z"/></svg><img class="device-logo" src="emblem-white.svg" alt="APO STREAM" loading="lazy" decoding="async"></span><h3 data-i18n="device_phone">Telefon</h3><span class="device-tag">Android 7+</span></div>
       <ul class="device-list">
         <li data-i18n="device_item11">Pil için hafifletilmiş logolar ve akıcı animasyonlar</li>
         <li data-i18n="device_item12">Kanal, film ve dizilerde tek yerden hızlı arama</li>
