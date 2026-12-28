@@ -1,0 +1,36 @@
+name: 2.2.5 duyuru yenile
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  yenile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Duyuru kimligini yenile
+        run: |
+          python3 - <<'PY'
+          import json, datetime
+          now = datetime.datetime.now(datetime.timezone.utc)
+          end = datetime.datetime(2027, 1, 6, 19, 0, tzinfo=datetime.timezone.utc)
+          if now >= end:
+              print("Sure doldu, duyuru yenilenmiyor.")
+              raise SystemExit(0)
+          v = json.load(open("version.json", encoding="utf-8"))
+          a = v["announcement"]
+          a["id"] = "guncelleme-2-2-5-" + now.strftime("%Y%m%d%H%M%S")
+          a["active"] = True
+          a["maxVersionCode"] = 39
+          json.dump(v, open("version.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          print("Yeni duyuru kimligi:", a["id"])
+          PY
+      - name: Degisikligi gonder
+        run: |
+          git config user.name "apo-duyuru-bot"
+          git config user.email "apostream@web.de"
+          git add version.json
+          git diff --cached --quiet || git commit -m "2.2.5 duyurusu yenilendi (guncelleyemeyenlere tekrar ciksin)"
+          git push
