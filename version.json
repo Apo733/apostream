@@ -1,8 +1,8 @@
 {
-  "versionCode": 40,
-  "versionName": "2.2.5",
+  "versionCode": 39,
+  "versionName": "2.2.4",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "🚀 Apo Stream 2.2.5 — Zorunlu Güncelleme\n\n✨ Yenilikler\n• ⚡ Açılış ve ana sayfa çok daha hızlı, afişler anında geliyor\n• 🎬 Film/dizi detay ekranı yenilendi, bölüm kartları ve animasyonlar premium oldu\n• 🔍 Oyuncu adıyla arama geldi\n• 📺 Canlı TV, Spor ve Sporlar ekranları hızlandı\n• 🧭 Kumanda odağı düzeltildi\n• ⬇️ İndirme tekrar basınca duruyor\n• 🖥️ Sunucu sınırı: 3 kayıtlı + 1 aktif\n• 🌍 52 dil desteği\n\n📱 Telegram: t.me/apostreamapp\n🌐 Site: apostream.de\n⬇️ Downloader kodu: 4755316",
+  "releaseNotes": "Apo Stream 2.2.4",
   "announcement": {
     "active": false,
     "id": "guncelleme-2-2-5-2026-12-28",
@@ -175,8 +175,8 @@
       "UZ": "Hozir yangilash"
     }
   },
-  "forced": true,
-  "minVersionCode": 40,
+  "forced": false,
+  "minVersionCode": 39,
   "license": {
     "required": false,
     "testRequired": true,
