@@ -1,4 +1,4 @@
-name: 2.2.5 duyuru yenile
+name: 2.2.5.1 duyuru yenile
 on:
   schedule:
     - cron: "*/10 * * * *"
@@ -21,9 +21,9 @@ jobs:
               raise SystemExit(0)
           v = json.load(open("version.json", encoding="utf-8"))
           a = v["announcement"]
-          a["id"] = "guncelleme-2-2-5-" + now.strftime("%Y%m%d%H%M%S")
+          a["id"] = "guncelleme-2-2-5-1-" + now.strftime("%Y%m%d%H%M%S")
           a["active"] = True
-          a["maxVersionCode"] = 39
+          a["maxVersionCode"] = 40
           json.dump(v, open("version.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
           print("Yeni duyuru kimligi:", a["id"])
           PY
@@ -32,5 +32,5 @@ jobs:
           git config user.name "apo-duyuru-bot"
           git config user.email "apostream@web.de"
           git add version.json
-          git diff --cached --quiet || git commit -m "2.2.5 duyurusu yenilendi (guncelleyemeyenlere tekrar ciksin)"
+          git diff --cached --quiet || git commit -m "2.2.5.1 duyurusu yenilendi (guncelleyemeyenlere tekrar ciksin)"
           git push
