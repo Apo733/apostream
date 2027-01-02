@@ -1392,6 +1392,23 @@ html{scroll-padding-top:96px!important}
 @media(max-width:640px){
   .hero{padding-top:28px!important;padding-bottom:52px!important}
 }
+
+/* 2027-01-02 acil: Baglan kutulari odak/otomatik doldurmada siyah olmasin,
+   kategoriler sikisik, ekrana daha cok sigsin */
+#baglan input,#baglan select,#baglan textarea{color-scheme:light!important;background:#fff!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;caret-color:#1d1d1f!important}
+#baglan input:focus,#baglan select:focus,#baglan textarea:focus{background:#fff!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;border-color:#0071e3!important;box-shadow:0 0 0 4px rgba(0,113,227,.18)!important;outline:none!important}
+#baglan input:-webkit-autofill,#baglan input:-webkit-autofill:hover,#baglan input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #fff inset!important;box-shadow:0 0 0 1000px #fff inset!important;-webkit-text-fill-color:#1d1d1f!important;caret-color:#1d1d1f!important;transition:background-color 9999s ease-in-out 0s}
+.cat-panel{padding:22px!important}
+.cat-columns{gap:10px!important;margin-top:12px!important}
+.cat-col{padding:10px!important;border-radius:14px!important}
+.cat-col-head{margin-bottom:6px!important}
+.cat-col-title{font-size:13px!important}
+.cat-search{min-height:36px!important;padding:7px 10px!important;font-size:13px!important;margin-bottom:6px!important;border-radius:10px!important}
+.select-all-row,.cat-row{gap:7px!important;padding:4px 7px!important;font-size:12.5px!important;line-height:1.25!important;border-radius:7px!important}
+.select-all-row{margin-bottom:4px!important}
+.cat-row input,.select-all-row input{width:14px!important;height:14px!important}
+.cat-scroll{max-height:min(52vh,520px)!important}
+.cat-actions{gap:10px!important;margin-top:14px!important}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"APO STREAM","applicationCategory":"MultimediaApplication","operatingSystem":"Android 7.0+, Android TV, Google TV","softwareVersion":"2.2.5.2","url":"https://apostream.de/","downloadUrl":"https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 </head>
