@@ -326,9 +326,9 @@ nav>a:not(.nav-connect):not(.nav-download):hover{color:#fff;background:rgba(255,
 .step-item.active .step-num{background:linear-gradient(135deg,#00e5ff,#a855f7);box-shadow:0 8px 20px rgba(0,229,255,.45)}
 .connect-box,.cat-panel{background:rgba(91,63,168,.5);border:1px solid rgba(255,255,255,.22);border-radius:26px;backdrop-filter:blur(10px)}
 .form-label{color:#fff}
-.form-input{border:1.5px solid rgba(255,255,255,.30);border-radius:999px;background:rgba(34,9,74,.55);color:#fff}
+.form-input{border:1.5px solid #d2d2d7;border-radius:999px;background:#fff;color:#1d1d1f}
 .form-input::placeholder{color:#b7a6e8}
-.form-input:focus{border-color:#00e5ff;background:rgba(34,9,74,.75);box-shadow:0 0 0 4px rgba(0,229,255,.25)}
+.form-input:focus{border-color:#0071e3;background:#fff;color:#1d1d1f;box-shadow:0 0 0 4px rgba(0,113,227,.18)}
 .input-action-btn{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;border-radius:999px}
 .input-action-btn:hover{background:#fff;color:#3d1678}
 .mode-tabs{background:rgba(34,9,74,.55);border-radius:999px;border:1px solid rgba(255,255,255,.20)}
@@ -390,8 +390,8 @@ header{background:rgba(16,18,22,.90);border-bottom-color:var(--border)}
 .lang-option{color:var(--ink)} .lang-option:hover,.lang-option.active{background:#17384a;color:#7dd3fc}
 .section-kicker,.device-tag,.cat-count{color:#7dd3fc;background:#17384a}
 .downloader-code{color:#7dd3fc;background:#122b3a;border-color:#38bdf8}
-.form-input,.cat-search{background:#14161c!important;color:var(--ink)!important;border-color:var(--border)!important}
-.form-input:focus,.cat-search:focus{border-color:#38bdf8!important;background:#171a20!important;box-shadow:0 0 0 4px rgba(56,189,248,.18)}
+.form-input,.cat-search{background:#fff!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;border-color:#d2d2d7!important}
+.form-input:focus,.cat-search:focus{border-color:#0071e3!important;background:#fff!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;box-shadow:0 0 0 4px rgba(0,113,227,.18)}
 .input-action-btn{background:#23262e;color:#7dd3fc;border-color:var(--border)}
 .btn-dl,.nav-download,.submit-btn,.mode-tab.active{background:linear-gradient(135deg,#0ea5e9,#7c3aed)!important;color:#fff!important}
 .hero-showcase img,.promo-video-wrap video,.gallery-item{border:1px solid #343945;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(56,189,248,.12)}
@@ -406,7 +406,7 @@ header{position:sticky!important;top:0!important;z-index:1000!important}
    dokunulmadi; sol ust donen logo halkasi korundu, parlamasi
    guclendirildi. ===== */
 :root{--bg:#050508;--surface:#101018;--surface2:#151522;--ink:#f5f2ff;--text:#f5f2ff;--muted:#c9c2e0;--border:rgba(168,85,247,.30);--orange:#a855f7;--orange2:#bf5af2;--orange-soft:rgba(168,85,247,.16);--purple:#a855f7;--shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 1px rgba(168,85,247,.08);--shadow-lg:0 26px 64px rgba(124,58,237,.35),0 12px 32px rgba(0,0,0,.60)}
-html{color-scheme:dark}
+html{color-scheme:light}
 body{background:#050508!important;color:#f5f2ff;background-image:radial-gradient(1000px 520px at 88% -5%,rgba(191,90,242,.20),transparent 60%),radial-gradient(760px 460px at -10% 18%,rgba(124,58,237,.16),transparent 60%),radial-gradient(640px 420px at 50% 110%,rgba(168,85,247,.10),transparent 65%)!important}
 ::selection{background:#a855f7;color:#fff}
 header{background:rgba(5,5,10,.86)!important;border-bottom:1px solid rgba(168,85,247,.35)!important;box-shadow:0 10px 34px rgba(0,0,0,.55)}
@@ -428,7 +428,7 @@ p,li,label{color:#ddd6f5}
 .app-card,.device-card,.feat-box,.step-card,.faq-item,.modal-box,.connect-box,.cat-panel,.downloader-card,.support-card,.telegram-card,.cta-bottom,.spec-item,.gallery-item,.mini-pill,.wizard-wrapper,.disclaimer-inner{background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(168,85,247,.075) 55%,rgba(16,16,24,.96))!important;color:#f5f2ff!important;border:1px solid rgba(168,85,247,.32)!important;box-shadow:var(--shadow)}
 .mode-tab{background:#101018!important;color:#c9c2e0!important;border-color:rgba(168,85,247,.35)!important}
 .mode-tab.active{background:linear-gradient(135deg,#bf5af2,#7c3aed)!important;color:#fff!important}
-input,select,textarea,.form-input,.mac-input{background:#0b0b14!important;color:#f5f2ff!important;border-color:rgba(168,85,247,.45)!important}
+input,select,textarea,.form-input,.mac-input{background:#fff!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;border-color:#d2d2d7!important}
 input::placeholder,textarea::placeholder{color:#9d94bd!important}
 input:focus,select:focus,textarea:focus{outline:2px solid #bf5af2!important;outline-offset:1px;border-color:#bf5af2!important}
 .cat-row{color:#f5f2ff!important;border-color:rgba(168,85,247,.20)!important}
@@ -1395,9 +1395,12 @@ html{scroll-padding-top:96px!important}
 
 /* 2027-01-02 acil: Baglan kutulari odak/otomatik doldurmada siyah olmasin,
    kategoriler sikisik, ekrana daha cok sigsin */
-#baglan input,#baglan select,#baglan textarea{color-scheme:light!important;background:#fff!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;caret-color:#1d1d1f!important}
-#baglan input:focus,#baglan select:focus,#baglan textarea:focus{background:#fff!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;border-color:#0071e3!important;box-shadow:0 0 0 4px rgba(0,113,227,.18)!important;outline:none!important}
-#baglan input:-webkit-autofill,#baglan input:-webkit-autofill:hover,#baglan input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #fff inset!important;box-shadow:0 0 0 1000px #fff inset!important;-webkit-text-fill-color:#1d1d1f!important;caret-color:#1d1d1f!important;transition:background-color 9999s ease-in-out 0s}
+html{color-scheme:light!important}
+#baglan input:not([type=checkbox]),#baglan select,#baglan textarea,input.form-input,input.cat-search{color-scheme:light!important;background-color:#fff!important;background-image:none!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;caret-color:#1d1d1f!important}
+#baglan input:not([type=checkbox]):focus,#baglan input:not([type=checkbox]):focus-visible,#baglan input:not([type=checkbox]):active,#baglan select:focus,#baglan textarea:focus,input.form-input:focus,input.cat-search:focus{background-color:#fff!important;background-image:none!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;border-color:#0071e3!important;box-shadow:0 0 0 4px rgba(0,113,227,.18)!important;outline:none!important}
+#baglan input::placeholder,input.form-input::placeholder{color:#6e6e73!important;-webkit-text-fill-color:#6e6e73!important;opacity:1!important}
+#baglan input::selection{background:#b3d7ff!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important}
+#baglan input:-webkit-autofill,#baglan input:-webkit-autofill:hover,#baglan input:-webkit-autofill:focus,#baglan input:-webkit-autofill:active{-webkit-box-shadow:0 0 0 1000px #fff inset!important;box-shadow:0 0 0 1000px #fff inset!important;background-color:#fff!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;caret-color:#1d1d1f!important;transition:background-color 9999s ease-in-out 0s}
 .cat-panel{padding:22px!important}
 .cat-columns{gap:10px!important;margin-top:12px!important}
 .cat-col{padding:10px!important;border-radius:14px!important}
@@ -1573,14 +1576,14 @@ html{scroll-padding-top:96px!important}
     <div class="connect-box" id="gateBox">
       <label class="form-label" for="macAddress" data-i18n="lbl_mac">Cihazın APO STREAM MAC adresi *</label>
       <div class="input-group">
-        <input type="text" id="macAddress" class="form-input mac-input" autocomplete="off" spellcheck="false" placeholder="00:1A:E1:XX:XX:XX" maxlength="17" oninput="formatMac(this)">
+        <input type="text" id="macAddress" class="form-input mac-input" style="background:#fff!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;color-scheme:light" autocomplete="off" spellcheck="false" placeholder="00:1A:E1:XX:XX:XX" maxlength="17" oninput="formatMac(this)">
         <button type="button" class="input-action-btn" onclick="pasteMac()" data-i18n="btn_paste">Yapıştır</button>
       </div>
       <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:2px;margin-bottom:20px;" data-i18n="mac_hint">Uygulamada görünür: Ayarlar > Hesaplar ve listeler, en altta. Cihazın donanım MAC adresi değildir.</p>
 
       <label class="form-label" for="gatePairingCode" data-i18n="lbl_pairing_code">Eşleştirme kodu *</label>
       <div class="input-group">
-        <input type="text" id="gatePairingCode" class="form-input mac-input gate-code" placeholder="123456" maxlength="6" inputmode="numeric" autocomplete="one-time-code" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
+        <input type="text" id="gatePairingCode" class="form-input mac-input gate-code" style="background:#fff!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;color-scheme:light" placeholder="123456" maxlength="6" inputmode="numeric" autocomplete="one-time-code" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
       </div>
       <p style="color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:2px;margin-bottom:0;" data-i18n="pairing_hint">Uygulamada Ayarlar > Hesaplar ve listeler kısmında MAC adresinin altında görünen 6 haneli kodu girin. Kod kısa süre geçerlidir.</p>
 
