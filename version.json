@@ -188,13 +188,11 @@
     "priceText": "1 ay 1,99 / 3 ay 3,99 / 12 ay 6,99 / ömür boyu 18,99 EUR"
   },
   "updateTest": {
-    "active": true,
+    "active": false,
     "versionCode": 42,
     "versionName": "2.2.5.2",
     "apkUrl": "https://github.com/Apo733/apostream/releases/download/v2.2.5.2-test/apostream.apk",
-    "deviceHashes": [
-      "9fb9564a60d5adbb4a443dfda372009d4ff611d313fc0e512a62268895b28908"
-    ],
+    "deviceHashes": [],
     "apkSha256": "e650520a58ab18c9bb6733ba96db2788fbdf713e6cc7a4b73ee8b8cc9d9412d8",
     "apkSizeBytes": 18241111,
     "minVersionCode": 42,
