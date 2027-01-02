@@ -1,12 +1,12 @@
 {
-  "versionCode": 42,
+  "versionCode": 43,
   "versionName": "2.2.5.2",
   "apkUrl": "https://github.com/Apo733/apostream/releases/download/v1.0/apostream.apk",
-  "releaseNotes": "Apo Stream 2.2.5.2\n• Ana sayfa vitrini güncel ve popüler içeriklerle yenilendi, kartlar 8 saniyede bir değişiyor\n• İzle kaldığın yerden devam ediyor, Bilgi detay ekranını açıyor\n• Mısır Premier Ligi eklendi, Spor yayıncı eşleştirmesi düzeltildi\n• Stalker kanalları ve EPG'de geçmişe gitme düzeltildi\n• Kumanda odağı ve güncelleme ekranı iyileştirildi, yeni avatar eklendi\n• Eski sürümler kapatıldı, bu sürümü kullanın. Listeleriniz ve ayarlarınız korunur.",
+  "releaseNotes": "Apo Stream 2.2.5.2\n• Ana sayfa vitrini güncel ve popüler içeriklerle yenilendi, kartlar 8 saniyede bir değişiyor\n• İzle kaldığın yerden devam ediyor, Bilgi detay ekranını açıyor\n• Mısır Premier Ligi eklendi, Spor yayıncı eşleştirmesi düzeltildi\n• Stalker kanalları ve EPG'de geçmişe gitme düzeltildi\n• Kumanda odağı ve güncelleme ekranı iyileştirildi, yeni avatar eklendi, avatar seçimi düzeltildi\n• Eski sürümler kapatıldı, bu sürümü kullanın. Listeleriniz ve ayarlarınız korunur.",
   "announcement": {
     "active": true,
-    "id": "guncelleme-2-2-5-2-20270102003452",
-    "maxVersionCode": 41,
+    "id": "guncelleme-2-2-5-2-43-20270102040200",
+    "maxVersionCode": 42,
     "expiresAt": "2027-03-31",
     "title": "Güncelleme gerekli! 🚀",
     "message": "Apo Stream 2.2.5.2 hazır. Eski sürümler kapatıldı, kullanmaya devam etmek için şimdi güncelleyin. Listeleriniz ve ayarlarınız korunur. Açılmazsa Downloader uygulamasında 4755316 kodunu girin.",
@@ -195,7 +195,7 @@
     "deviceHashes": []
   },
   "forcedMinVersionCode": 40,
-  "forcedMaxVersionCode": 41,
-  "apkSha256": "e306c9774f01ca3e76364f18b281395d81d6644660dc8c5bb4e66d09de306536",
-  "apkSizeBytes": 18259915
+  "forcedMaxVersionCode": 42,
+  "apkSha256": "761dc24def5e551ea8986eba0d29a39798f3d56526585087a810bb5c1b67ab28",
+  "apkSizeBytes": 18259911
 }
